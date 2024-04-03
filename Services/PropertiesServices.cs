@@ -1,4 +1,5 @@
 ﻿using Contracts;
+using Dapper;
 using Entities.NonPersistentTypes;
 using Microsoft.Data.SqlClient;
 using System;
@@ -16,51 +17,84 @@ namespace Services
         {
         }
 
+        /// <summary>
+        /// Construye el filtro SQL dinámicamente basado en los parámetros proporcionados.
+        /// </summary>
+        /// <param name="direccion">Dirección de la propiedad.</param>
+        /// <param name="annoFiscalInicial">Año fiscal inicial.</param>
+        /// <param name="annoFiscalFinal">Año fiscal final.</param>
+        /// <param name="distrito">Distrito de la propiedad.</param>
+        /// <param name="barrio">Barrio de la propiedad.</param>
+        /// <param name="manzana">Manzana de la propiedad.</param>
+        /// <param name="userId">ID del usuario.</param>
+        /// <returns>Una cadena que representa el filtro SQL y un objeto DynamicParameters con los valores de los parámetros.</returns>
+        private (string, DynamicParameters) BuildSqlFilter(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
+        {
+            var parameters = new DynamicParameters();
+            var conditions = new List<string>();
+
+            if (!string.IsNullOrEmpty(direccion))
+            {
+                conditions.Add("P.Direccion_comun LIKE @Direccion");
+                parameters.Add("@Direccion", direccion);
+            }
+
+            if (annoFiscalInicial.HasValue && annoFiscalFinal.HasValue && annoFiscalFinal != annoFiscalInicial)
+            {
+                conditions.Add("P.AnnoFiscal BETWEEN @AnnoFiscalInicial AND @AnnoFiscalFinal");
+                parameters.Add("@AnnoFiscalInicial", annoFiscalInicial.Value);
+                parameters.Add("@AnnoFiscalFinal", annoFiscalFinal.Value);
+            } else if (annoFiscalInicial.HasValue) {
+                conditions.Add("P.AnnoFiscal = @AnnoFiscalInicial");
+                parameters.Add("@AnnoFiscalInicial", annoFiscalInicial.Value);
+            }
+
+            if (distrito.HasValue)
+            {
+                conditions.Add("P.Distrito = @Distrito");
+                parameters.Add("@Distrito", distrito.Value);
+            }
+
+            if (barrio.HasValue)
+            {
+                conditions.Add("P.IdBarrio = @Barrio");
+                parameters.Add("@Barrio", barrio.Value);
+            }
+
+            if (manzana.HasValue)
+            {
+                conditions.Add("P.IdManzana = @Manzana");
+                parameters.Add("@Manzana", manzana.Value);
+            }
+
+            var sqlFilter = string.Join(" AND ", conditions);
+            return (sqlFilter, parameters);
+        }
+
         public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedades(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
         {
-            // Retorna las propiedades que cumplan con el filtro de los años y un cierto estado (o todos) pertenecientes a un barrio, a una manzana y/o asociadas a una cierta direccion
-
-            string sqlFilter = string.Empty;
-
-            // Condicines de filtrado. Delimita espacio de busqueda y pueden combinarse todos
-            if (distrito != null) { sqlFilter += string.Format(@" Distrito = {0}", distrito); }
-            if (barrio != null) { sqlFilter += string.Format(@" AND IdBarrio = {0}", barrio); }
-            if (manzana != null) { sqlFilter += string.Format(@" AND IdManzana = {0}", manzana); }
-            if (annoFiscalInicial != null && annoFiscalFinal != null && annoFiscalFinal != annoFiscalInicial) //hay dos annos!
-            {
-                sqlFilter += string.Format(@" AND AnnoFiscal BETWEEN {0} AND {1}", annoFiscalInicial, annoFiscalFinal);
-            }
-            else if (annoFiscalInicial != null) { sqlFilter += string.Format(@" AND AnnoFiscal = {0}", annoFiscalInicial); }
-            //else //anno final solo no tiene sentido , se ignora
-
-            if (!string.IsNullOrEmpty(sqlFilter))
-            {
-                if (sqlFilter.Substring(0, 4) == " AND") sqlFilter = sqlFilter.Substring(4, sqlFilter.Length - 4);
-            }
-
-            // El tratamiento de la direccion puede ser mas sofisticado, por ejemplo buscando palabras aisladas y no todo con un LIKE
-            // pero esperemos a presentarlo a los de ventanilla para pasar ese trabajo (YAGNI)
-            sqlFilter += (direccion == null ? "" : string.Format(@" Direccion_comun LIKE '%{0}%' ", direccion));
-
             try
             {
-                //if (sqlStmt.Substring(0, 4) == " AND") sqlStmt = sqlStmt.Substring(4, sqlStmt.Length - 4);
-                //if (sqlStmt.Substring(sqlStmt.Length - 4, 4) == " AND") sqlStmt = sqlStmt.Substring(0, sqlStmt.Length - 4);
-                if (string.IsNullOrEmpty(sqlFilter)) return null;
+                // Construir la consulta SQL dinámicamente basada en los parámetros proporcionados.
+                var (sqlFilter, parameters) = BuildSqlFilter(direccion, annoFiscalInicial, annoFiscalFinal, distrito, barrio, manzana, userId);
 
-                string sqlStmt = string.Format(@"
-                            SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.AnnoFiscal, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.NAP
-                                , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
-                            FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
-                            WHERE {0}", sqlFilter);
+                // Consulta SQL para buscar propiedades.
+                string sqlStmt = $@"
+            SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.AnnoFiscal, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.NAP
+                , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
+            FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
+            WHERE {sqlFilter}";
 
-                // Console.WriteLine(sqlStmt);
-                IEnumerable<myTypes.clsEncontradas>? result = null;
-                result = await this.ExecuteQueryAsync(sqlStmt, null);
+                // Ejecutar la consulta y obtener los resultados.
+                IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlStmt, parameters);
+
                 return result;
             }
-            catch (Exception ex) { 
-                // TODO addd log de miscleaneos queries
+            catch (Exception ex)
+            {
+                // TODO: Agregar log de errores.
+                // Log.Error($"Error al buscar propiedades: {ex.Message}");
+                Console.WriteLine($"Error al buscar propiedades: {ex.Message}");
                 return null;
             }
         }
