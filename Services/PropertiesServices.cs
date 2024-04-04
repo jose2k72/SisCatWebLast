@@ -73,30 +73,18 @@ namespace Services
 
         public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedades(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
         {
-            try
-            {
-                // Construir la consulta SQL dinámicamente basada en los parámetros proporcionados.
-                var (sqlFilter, parameters) = BuildSqlFilter(direccion, annoFiscalInicial, annoFiscalFinal, distrito, barrio, manzana, userId);
+            var (sqlFilter, parameters) = BuildSqlFilter(direccion, annoFiscalInicial, annoFiscalFinal, distrito, barrio, manzana, userId);
 
-                // Consulta SQL para buscar propiedades.
-                string sqlStmt = $@"
+            // Consulta SQL para buscar propiedades.
+            string sqlQuery = $@"
             SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.AnnoFiscal, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.NAP
                 , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
             FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
             WHERE {sqlFilter}";
 
-                // Ejecutar la consulta y obtener los resultados.
-                IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlStmt, parameters);
+            IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlQuery, parameters);
 
-                return result;
-            }
-            catch (Exception ex)
-            {
-                // TODO: Agregar log de errores de miscelaneous
-                // Log.Error($"Error al buscar propiedades: {ex.Message}");
-                Console.WriteLine($"Error al buscar propiedades: {ex.Message}");
-                return null;
-            }
+            return result;
         }
 
   /*      public async Task<PaginatedResult<myTypes.clsEncontradas>> GetPaginatedData(int pageSize, int pageNumber)

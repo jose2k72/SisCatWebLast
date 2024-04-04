@@ -27,11 +27,20 @@ namespace SisCatV5Api.Controllers
             try
             {
                 _logger.LogInfo($"Returned all properties from database b");
-                var propertiesResult = await _service.Properties.SearchPropiedades(null, 2023, null, null, 4, 3, "");
+                var propertiesResult = await _service.Properties.SearchPropiedades(
+                    propertyParameters.Address,
+                    propertyParameters.InitialFiscalYear,
+                    propertyParameters.FinalFiscalYear, 
+                    propertyParameters.District, 
+                    propertyParameters.NeighborhoodId,
+                    propertyParameters.BlockId,
+                    ""
+                 );
                 return Ok(propertiesResult);
             }
             catch (Exception ex)
             {
+                // TODO: add miscleaneous log
                 _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
                 return StatusCode(500, "Internal server error");
             }
