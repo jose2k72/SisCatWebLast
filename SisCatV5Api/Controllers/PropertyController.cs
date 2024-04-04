@@ -2,6 +2,8 @@ using Contracts;
 using Microsoft.AspNetCore.Mvc;
 using SisCatV5Api.DapperQueries;
 using Entities.NonPersistentTypes;
+using Entities.Parameters;
+using Dapper.Extensions;
 
 namespace SisCatV5Api.Controllers
 {
@@ -20,20 +22,19 @@ namespace SisCatV5Api.Controllers
 
 
         [HttpGet(Name = "SearchProperties")]
-        public async Task<IEnumerable<myTypes.clsEncontradas>> Get()
+        public async Task<IActionResult> Get([FromQuery] PropertyParameters propertyParameters)
         {
-            var asd = await _service.Properties.SearchPropiedades(null, 2023, null, null, 4, 3, "");
-            return asd;
+            try
+            {
+                _logger.LogInfo($"Returned all properties from database b");
+                var propertiesResult = await _service.Properties.SearchPropiedades(null, 2023, null, null, 4, 3, "");
+                return Ok(propertiesResult);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
         }
-
-        /*        [HttpGet(Name = "GetWeatherForecast")]
-                public IEnumerable<string> Get()
-                {
-                    _logger.LogInfo("Here is info message from the controller.");
-                    _logger.LogDebug("Here is debug message from the controller.");
-                    _logger.LogWarn("Here is warn message from the controller.");
-                    _logger.LogError("Here is error message from the controller.");
-                    return new string[] { "value1", "value2" };
-                }*/
     }
 }

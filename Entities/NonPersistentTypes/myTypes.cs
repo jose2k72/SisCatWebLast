@@ -55,14 +55,14 @@ namespace Entities.NonPersistentTypes
         //Informacion a mostrar como resultado de una busqueda de propiedad en el datagrid
         public class clsEncontradas
         {
-            public int Id;
-            public string? CodigoSisCat;
-            public string? CodigoSisCat_SCN4;
-            public string? MPIneter;
-            public string? NCIneter;
-            public string? NAP;
-            public string? Estado;
-            public string? NombreContribuyente;
+            public int Id {  get; set; }
+            public string? CodigoSisCat { get; set; }
+            public string? CodigoSisCat_SCN4 { get; set; }
+            public string? MPIneter {  get; set; }
+            public string? NCIneter {  get; set; }
+            public string? NAP {  get; set; }
+            public string? Estado {  get; set; }
+            public string? NombreContribuyente {  get; set; }
         }
 
         //Informacion a mostrar en el preview (detalle) de la busqueda
@@ -195,16 +195,16 @@ namespace Entities.NonPersistentTypes
 
         public class clsEstadisticasResumen
         {
-            public string? Item;
-            public double? Cantidad;
-            public double? Total;
-            public double? Minimo;
-            public double? Maximo;
-            public double? Promedio;
-            public double? DevEstandar;
-            public double? Varianza;
-            public double? Moda;
-            public int? CantModa;
+            public string? Item {  get; set; }
+            public double? Cantidad {  get; set; }
+            public double? Total {  get; set; }
+            public double? Minimo {  get; set; }
+            public double? Maximo {  get; set; }
+            public double? Promedio {  get; set; }
+            public double? DevEstandar {  get; set; }
+            public double? Varianza {  get; set; }
+            public double? Moda {  get; set; }
+            public int? CantModa {  get; set; }
         }
 
     }

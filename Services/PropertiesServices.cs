@@ -27,7 +27,7 @@ namespace Services
         /// <param name="barrio">Barrio de la propiedad.</param>
         /// <param name="manzana">Manzana de la propiedad.</param>
         /// <param name="userId">ID del usuario.</param>
-        /// <returns>Una cadena que representa el filtro SQL y un objeto DynamicParameters con los valores de los parámetros.</returns>
+        /// <returns> Una cadena que representa el filtro SQL y un objeto DynamicParameters con los valores de los parámetros.</returns>
         private (string, DynamicParameters) BuildSqlFilter(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
         {
             var parameters = new DynamicParameters();
@@ -92,11 +92,36 @@ namespace Services
             }
             catch (Exception ex)
             {
-                // TODO: Agregar log de errores.
+                // TODO: Agregar log de errores de miscelaneous
                 // Log.Error($"Error al buscar propiedades: {ex.Message}");
                 Console.WriteLine($"Error al buscar propiedades: {ex.Message}");
                 return null;
             }
         }
+
+  /*      public async Task<PaginatedResult<myTypes.clsEncontradas>> GetPaginatedData(int pageSize, int pageNumber)
+        {
+            var offset = (pageNumber - 1) * pageSize;
+            var sql = $@"
+                PAGINATED QUERIES
+                ORDER BY Id
+                OFFSET @Offset ROWS
+                FETCH NEXT @PageSize ROWS ONLY";
+
+            return await ExecuteDbAction<PaginatedResult<myTypes.clsEncontradas>> (async conn =>
+            {
+                var multi = await conn.QueryMultipleAsync(sql, new { Offset = offset, PageSize = pageSize });
+                var totalRowCount = multi.Read<int>().Single();
+                var rows = multi.Read<myTypes.clsEncontradas>().ToList();
+
+                var result = new PaginatedResult<myTypes.clsEncontradas>
+                {
+                    TotalRowCount = totalRowCount,
+                    Rows = rows
+                };
+
+                return result;
+            });
+        }*/
     }
 }
