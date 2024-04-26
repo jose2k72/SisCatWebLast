@@ -11,7 +11,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LoggerService", "LoggerServ
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Entities", "Entities\Entities.csproj", "{EEC002BA-0A57-4999-A3C1-324BE68FC11D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Services", "Services\Services.csproj", "{848E9057-B6BD-4136-BE6C-AE10FA496507}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DapperQueries", "Services\DapperQueries.csproj", "{848E9057-B6BD-4136-BE6C-AE10FA496507}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Nomenclators", "GlobalFilters\Nomenclators.csproj", "{43BBB633-2172-4781-9977-811C7729D1ED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{848E9057-B6BD-4136-BE6C-AE10FA496507}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{848E9057-B6BD-4136-BE6C-AE10FA496507}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{848E9057-B6BD-4136-BE6C-AE10FA496507}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43BBB633-2172-4781-9977-811C7729D1ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43BBB633-2172-4781-9977-811C7729D1ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43BBB633-2172-4781-9977-811C7729D1ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43BBB633-2172-4781-9977-811C7729D1ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

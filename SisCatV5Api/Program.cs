@@ -20,6 +20,7 @@ builder.Services.ConfigureCors();
 builder.Services.ConfigureIISIntegration();
 builder.Services.ConfigureLoggerService();
 builder.Services.ConfigureServiceWrapper();
+builder.Services.ConfigureNomenclators();
 
 builder.Services.AddControllers();
 
@@ -27,9 +28,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var connectionString = builder.Configuration.GetConnectionString("SQLDB");
-Console.WriteLine(connectionString);
-Console.WriteLine("HOLAAAAAAAAAAAAAAAAAAAAAAAAA");
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

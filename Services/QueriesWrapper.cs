@@ -1,4 +1,5 @@
 ﻿using Contracts;
+using DapperQueries;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -8,36 +9,36 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    public class ServiceWrapper: IServiceWrapper
+    public class QueriesWrapper: IQueriesWrapper
     {
         private readonly string? _connectionString;
-        private ITestServcie _testService;
-        private IPropertiesServices _propertiesService;
+        private IStaticsQueries _staticsQueries;
+        private IPropertiesQueries _propertiesService;
 
-        public ServiceWrapper(IConfiguration configuration)
+        public QueriesWrapper(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("SQLDB");
         }
 
-        public ITestServcie Test
+        public IStaticsQueries Statics
         {
             get
             {
-                if (_testService == null)
+                if (_staticsQueries == null)
                 {
-                    _testService = new TestService(_connectionString);
+                    _staticsQueries = new StaticsQueriess(_connectionString);
                 }
-                return _testService;
+                return _staticsQueries;
             }
         }
 
-        public IPropertiesServices Properties
+        public IPropertiesQueries Properties
         {
             get
             {
                 if (_propertiesService == null)
                 {
-                    _propertiesService = new PropertiesServices(_connectionString);
+                    _propertiesService = new PropertiesQueries(_connectionString);
                 }
                 return _propertiesService;
             }

@@ -1,6 +1,5 @@
 using Contracts;
 using Microsoft.AspNetCore.Mvc;
-using SisCatV5Api.DapperQueries;
 using Entities.NonPersistentTypes;
 using Entities.Parameters;
 using Dapper.Extensions;
@@ -12,17 +11,18 @@ namespace SisCatV5Api.Controllers
     public class PropertyController : ControllerBase
     {
         private readonly ILoggerManager _logger;
-        private IServiceWrapper _service;
+        private IQueriesWrapper _service;
 
-        public PropertyController(IServiceWrapper serviceWrapper, ILoggerManager logger)
+        public PropertyController(IQueriesWrapper serviceWrapper, ILoggerManager logger)
         {
             _logger = logger;
             _service = serviceWrapper;
         }
 
 
-        [HttpGet(Name = "SearchProperties")]
-        public async Task<IActionResult> Get([FromQuery] PropertyParameters propertyParameters)
+        [HttpGet]
+        [Route("SearchPropiedades")]
+        public async Task<IActionResult> SearchPropiedades([FromQuery] PropertyParameters propertyParameters)
         {
             try
             {
@@ -36,6 +36,24 @@ namespace SisCatV5Api.Controllers
                     propertyParameters.BlockId,
                     ""
                  );
+                return Ok(propertiesResult);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadPreview/{id}")]
+        public async Task<IActionResult> Get(int id)
+        {
+            try
+            {
+                _logger.LogInfo($"Returned all properties from database b");
+                var propertiesResult = await _service.Properties.GetPropiedadPreview(id, null);
                 return Ok(propertiesResult);
             }
             catch (Exception ex)

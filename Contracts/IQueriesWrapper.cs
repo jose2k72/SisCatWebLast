@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Contracts
 {
-    public interface IServiceWrapper
+    public interface IQueriesWrapper
     {
-        ITestServcie Test { get; }
-        IPropertiesServices Properties { get;  }
+        IPropertiesQueries Properties { get;  }
+        IStaticsQueries Statics { get;  }
     }
 }

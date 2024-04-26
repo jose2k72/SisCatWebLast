@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Contracts
 {
-    public interface IServiceBase<T>
+    public interface IQueriesBase<T>
     {
         Task<IEnumerable<T>> ExecuteQueryAsync(string sql, object? parameters );
         Task<T> ExecuteDbAction<R>(Func<IDbConnection, Task<T>> action);

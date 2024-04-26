@@ -1,6 +1,7 @@
 ﻿using Contracts;
 using LoggerService;
 using Services;
+using Nomenclators;
 
 namespace SisCatV5Api.Extensions
 {
@@ -31,7 +32,13 @@ namespace SisCatV5Api.Extensions
 
         public static void ConfigureServiceWrapper(this IServiceCollection services)
         {
-            services.AddScoped<IServiceWrapper, ServiceWrapper>();
+            services.AddScoped<IQueriesWrapper, QueriesWrapper>();
+        }
+
+
+        public static void ConfigureNomenclators(this IServiceCollection services)
+        {
+            services.AddSingleton<INomenclators, GlobalFilters>();
         }
     }
 }
