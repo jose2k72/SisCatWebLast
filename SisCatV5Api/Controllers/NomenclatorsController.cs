@@ -23,7 +23,7 @@ namespace SisCatV5Api.Controllers
 
         [HttpGet]
         [Route("neighborhood")]
-        [ProducesResponseType(typeof(MZ_Barrios), 200)]
+        [ProducesResponseType(typeof(MZ_Barrios), 200)] 
         public async Task<IActionResult> GetNeighborhoods()
         {
             try
