@@ -22,7 +22,7 @@ namespace SisCatV5Api.Controllers
 
 
         [HttpGet]
-        [Route("GetEstadisticasIBI")]
+        [Route("IBI")]
         [ProducesResponseType(typeof(myTypes.clsEstadisticasResumen), 200)]
         public async Task<IActionResult> GetEstadisticasIBI([FromQuery] StaticsIBIParameters statticsIBIParameters)
         {
@@ -48,7 +48,7 @@ namespace SisCatV5Api.Controllers
 
 
         [HttpGet]
-        [Route("GetEstadisticasDeudas")]
+        [Route("Deudas")]
         [ProducesResponseType(typeof(myTypes.clsEstadisticasResumen), 200)]
         public async Task<IActionResult> GetEstadisticasDeudas([FromQuery] StaticsIBIParameters statticsIBIParameters)
         {
@@ -61,6 +61,202 @@ namespace SisCatV5Api.Controllers
                     statticsIBIParameters.FinalFiscalYear,
                     statticsIBIParameters.StateId,
                     statticsIBIParameters.UserId
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetCBUTerrenoHelp")]
+        public async Task<IActionResult> GetCBUTerrenoHelp([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetCBUTerrenoHelp(
+                    statticsIBIParameters.NeighborhoodId ?? 4,
+                    statticsIBIParameters.BlockId,
+                    statticsIBIParameters.Interval,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetCBUEdifHelp")]
+        public async Task<IActionResult> GetCBUEdifHelp([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetCBUEdifHelp(
+                    statticsIBIParameters.NeighborhoodId ?? 4,
+                    statticsIBIParameters.BlockId,
+                    statticsIBIParameters.Interval,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetTypeEdifHelp")]
+        public async Task<IActionResult> GetTypeEdifHelp([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetTypeEdifHelp(
+                    statticsIBIParameters.NeighborhoodId ?? 4,
+                    statticsIBIParameters.BlockId,
+                    statticsIBIParameters.Amplitud ?? 0,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadIBI")]
+        public async Task<IActionResult> GetPropiedadIBI([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadIBI(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.InitialFiscalYear ?? 2015,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadDeudas")]
+        public async Task<IActionResult> GetPropiedadDeudas([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadDeudas(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.InitialFiscalYear ?? 2015,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadCatastrales")]
+        public async Task<IActionResult> GetPropiedadCatastrales([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadCatastrales(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.InitialFiscalYear ?? 2015,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadEvolucionCBU")]
+        public async Task<IActionResult> GetPropiedadEvolucionCBU([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadEvolucionCBU(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.InitialFiscalYear ?? 2015,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadHistoria")]
+        public async Task<IActionResult> GetPropiedadHistoria([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadHistoria(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
+                 );
+                return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetPropiedadCambiosFisicos")]
+        public async Task<IActionResult> GetPropiedadCambiosFisicos([FromQuery] StaticsIBIParameters statticsIBIParameters)
+        {
+            try
+            {
+                var staticsIBI = await _queries.Statics.GetPropiedadCambiosFisicos(
+                    statticsIBIParameters.SisCat,
+                    statticsIBIParameters.FinalFiscalYear ?? 2023,
+                    ""
                  );
                 return Ok(staticsIBI);
             }

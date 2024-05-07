@@ -8,11 +8,15 @@ namespace Entities.Parameters
 {
     public class StaticsIBIParameters
     {
+        public string? SisCat {  get; set; }
         public int? InitialFiscalYear { get; set; }
         public int? FinalFiscalYear { get; set; }
         public int? StateId { get; set; }
         public int? NeighborhoodId { get; set; }
         public int? BlockId { get; set; }
         public string? UserId { get; set; }
+
+        public string? Interval { get; set; }
+        public int? Amplitud { get; set; }
     }
 }

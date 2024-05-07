@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Entities.Models;
 using Entities.NonPersistentTypes;
 
 namespace Contracts
@@ -15,5 +16,14 @@ namespace Contracts
         Task<IEnumerable<myTypes.clsEstadisticasResumen>>? GetEstadisticasDeudas(List<string> propiedades, int annoInicial, int? annoFinal, string? userId);
         Task<IEnumerable<myTypes.clsEstadisticasResumen>>? GetEstadisticasDeudas(List<int> propiedades, string? userId);
         Task<IEnumerable<myTypes.clsEstadisticasResumen>>? GetEstadisticasDeudas(int? barrio, int? manzana, int? annoFiscalInicial, int? annoFiscalFinal, int? estado, string? userId);
+        Task<IEnumerable<VCalc_IBI>>? GetPropiedadIBI(string siscat, int annoInicial, int annoFinal, string? userId);
+        Task<IEnumerable<V_SUAM_Deudas>>? GetPropiedadDeudas(string siscat, int annoInicial, int annoFinal, string? userId);
+        Task<IEnumerable<myTypes.clsPropiedadValoresCatastrales>>? GetPropiedadCatastrales(string siscat, int annoInicial, int annoFinal, string? userId);
+        Task<IEnumerable<myTypes.clsPropiedadCBU>>? GetPropiedadEvolucionCBU(string siscat, int annoInicial, int annoFinal, string? userId);
+        Task<IEnumerable<PD_Historia>>? GetPropiedadHistoria(string siscat, int annoFiscal, string? userId);
+        Task<IEnumerable<myTypes.clsCambioFisico>>? GetPropiedadCambiosFisicos(string siscat, int annoFiscal, string? userId);
+        Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUTerrenoHelp(int idBarrio, int? idManzana, string interval, int annoFiscal);
+        Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUEdifHelp(int idBarrio, int? idManzana, string interval, int annoFiscal);
+        Task<IEnumerable<myTypes.clsTypeEdifHelpInfo>>? GetTypeEdifHelp(int idBarrio, int? idManzana, double amplitud, int annoFiscal);
     }
 }

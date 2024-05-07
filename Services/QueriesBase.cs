@@ -23,6 +23,15 @@ namespace Services
             return result;
         }
 
+        public async Task<IEnumerable<K>> ExecuteQueryAsync<K>(string sql, object? parameters)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+            var result = await connection.QueryAsync<K>(sql, parameters, null, 300);
+            await connection.CloseAsync();
+            return result;
+        }
+
         public async Task<K> ExecuteQueryFirstAsync<K>(string sql, object? parameters)
         {
             using var connection = new SqlConnection(_connectionString);

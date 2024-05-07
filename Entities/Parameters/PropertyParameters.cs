@@ -30,6 +30,14 @@ namespace Entities.Parameters
         public int? NeighborhoodId { get; set; }
         public int? BlockId { get; set; }
         public string? UserId { get; set; }
+        public string? Name { get; set; }
+        public string? Id { get; set; }
+        public int? StateId { get; set; }
+        public string? SisCat { get; set; }
+        public string? Siscat4 { get; set;}
+        public string? MP {  get; set; }
+        public string? NC{ get; set;}
+        public string? NAP { get; set; }
 
     }
 }

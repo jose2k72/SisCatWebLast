@@ -2,6 +2,7 @@
 using LoggerService;
 using Services;
 using Nomenclators;
+using Cache;
 
 namespace SisCatV5Api.Extensions
 {
@@ -38,7 +39,12 @@ namespace SisCatV5Api.Extensions
 
         public static void ConfigureNomenclators(this IServiceCollection services)
         {
-            services.AddSingleton<INomenclators, GlobalFilters>();
+            services.AddScoped<INomenclators, GlobalFilters>();
+        }
+
+        public static void ConfigureCacheService(this IServiceCollection services)
+        {
+            services.AddSingleton<ICacheService, CacheService>();
         }
     }
 }

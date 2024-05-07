@@ -13,22 +13,30 @@ namespace SisCatV5Api.Controllers
     {
         private readonly ILoggerManager _logger;
         private INomenclators _nomenclatorsService;
+        private ICacheService _cache;
 
-        public NomenclatorsController(INomenclators nomenclatorsService, ILoggerManager logger)
+        public NomenclatorsController(INomenclators nomenclatorsService, ILoggerManager logger, ICacheService cache)
         {
             _logger = logger;
             _nomenclatorsService = nomenclatorsService;
+            _cache = cache;
         }
 
 
         [HttpGet]
         [Route("neighborhood")]
-        [ProducesResponseType(typeof(MZ_Barrios), 200)] 
+        // [ProducesResponseType(typeof(IEnumerable<MZ_Barrios>), 200)] 
         public async Task<IActionResult> GetNeighborhoods()
         {
+            IEnumerable<MZ_Barrios>? models = (IEnumerable<MZ_Barrios>?)_cache.Get("barrios");
             try
             {
-                return Ok(await _nomenclatorsService.GetNeighborhoods());
+                if (models is null) 
+                {
+                    models = await _nomenclatorsService.GetNeighborhoods();
+                    _cache.Add("barrios", models);
+                }
+                return Ok(models);
             }
             catch (Exception ex)
             {
@@ -40,12 +48,18 @@ namespace SisCatV5Api.Controllers
 
         [HttpGet]
         [Route("blocks")]
-        [ProducesResponseType(typeof(MZ_Manzanas), 200)]
+        // [ProducesResponseType(typeof(IEnumerable<MZ_Manzanas>), 200)]
         public async Task<IActionResult> GetBlocks()
         {
+            IEnumerable<MZ_Manzanas>? models = (IEnumerable<MZ_Manzanas>?)_cache.Get("blocks");
             try
             {
-                return Ok(await _nomenclatorsService.GetBlocks());
+                if (models is null)
+                {
+                    models = await _nomenclatorsService.GetBlocks();
+                    _cache.Add("blocks", models);
+                }
+                return Ok(models);
             }
             catch (Exception ex)
             {
@@ -57,12 +71,18 @@ namespace SisCatV5Api.Controllers
 
         [HttpGet]
         [Route("states")]
-        [ProducesResponseType(typeof(REF_EstadoPropiedad), 200)]
+        // [ProducesResponseType(typeof(IEnumerable<REF_EstadoPropiedad>), 200)]
         public async Task<IActionResult> GetStates()
         {
+            IEnumerable<REF_EstadoPropiedad>? models = (IEnumerable<REF_EstadoPropiedad>?)_cache.Get("states");
             try
             {
-                return Ok(await _nomenclatorsService.GetStates());
+                if (models is null)
+                {
+                    models = await _nomenclatorsService.GetStates();
+                    _cache.Add("states", models);
+                }
+                return Ok(models);
             }
             catch (Exception ex)
             {

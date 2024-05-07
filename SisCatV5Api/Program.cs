@@ -21,6 +21,7 @@ builder.Services.ConfigureIISIntegration();
 builder.Services.ConfigureLoggerService();
 builder.Services.ConfigureServiceWrapper();
 builder.Services.ConfigureNomenclators();
+builder.Services.ConfigureCacheService();
 
 builder.Services.AddControllers();
 

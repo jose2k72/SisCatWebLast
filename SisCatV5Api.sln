@@ -15,6 +15,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DapperQueries", "Services\D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Nomenclators", "GlobalFilters\Nomenclators.csproj", "{43BBB633-2172-4781-9977-811C7729D1ED}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cache", "Cache\Cache.csproj", "{7DE83AF6-CA05-45B9-BD34-8578088FBA55}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,10 @@ Global
 		{43BBB633-2172-4781-9977-811C7729D1ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{43BBB633-2172-4781-9977-811C7729D1ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{43BBB633-2172-4781-9977-811C7729D1ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
