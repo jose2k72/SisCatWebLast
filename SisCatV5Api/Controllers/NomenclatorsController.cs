@@ -9,7 +9,7 @@ namespace SisCatV5Api.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class NomenclatorsController : Controller
+    public class NomenclatorsController : ControllerBase
     {
         private readonly ILoggerManager _logger;
         private INomenclators _nomenclatorsService;

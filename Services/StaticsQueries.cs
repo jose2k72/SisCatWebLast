@@ -282,7 +282,8 @@ namespace DapperQueries
             try
             {
                 var sqlQuery = string.Format(
-                            @"SELECT * FROM V_SUAM_Deudas SD WHERE SD.codigosiscat = '{0}' AND SD.AnnoFiscal BETWEEN {1} AND {2}", siscat, annoInicial, annoFinal);
+                            @"SELECT * FROM Vcalc_IBI I INNER JOIN PD_Propiedades P ON P.Id = I.IdPropiedad WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
+                            , siscat, annoInicial, annoFinal);
                 return await this.ExecuteQueryAsync<VCalc_IBI>(sqlQuery, null);
             }
             catch (Exception ex)
@@ -314,7 +315,7 @@ namespace DapperQueries
                 var sqlQuery = string.Format(@"                         
                                 SELECT P.Id AS IdPropiedad, P.AnnoFiscal, V.ValorCatastral, V.ValorTerrenoNeto AS ValorTerreno, V.ValorMejoras, V.ValorEdificaciones, V.ValorMejoras_Edificaciones, V.ValorMaquinarias
                                 FROM VCalc_Propiedades V INNER JOIN PD_Propiedades P ON P.Id = V.IdPropiedad 
-                                WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0"
+                                WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
                             , siscat, annoInicial, annoFinal);
                 return await this.ExecuteQueryAsync<myTypes.clsPropiedadValoresCatastrales>(sqlQuery, null);
             }
@@ -334,7 +335,7 @@ namespace DapperQueries
 	                                , CASE WHEN V.SuperficieCalculo = 0 THEN 0 ELSE V.ValorTerrenoNeto/V.SuperficieCalculo END AS CBUTerreno
 	                                , CASE WHEN V.Superficie_Edificada = 0 THEN 0 ELSE V.ValorEdificaciones/V.Superficie_Edificada END AS CBUEdificacion
                                 FROM VCalc_Propiedades V INNER JOIN PD_Propiedades P ON P.Id = V.IdPropiedad 
-                                WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0"
+                                WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
                             , siscat, annoInicial, annoFinal);
                 return await this.ExecuteQueryAsync<myTypes.clsPropiedadCBU>(sqlQuery, null);
             }
@@ -350,7 +351,7 @@ namespace DapperQueries
             try
             {
                 var sqlQuery = string.Format(
-                        @"SELECT * FROM PD_Historia PH INNER JOIN PD_Propiedades P ON P.Id = PH.IdPropiedad WHERE codigosiscat = '{0}' AND AnnoFiscal = {1} AND EsIndemnizacion = 0"
+                        @"SELECT * FROM PD_Historia PH INNER JOIN PD_Propiedades P ON P.Id = PH.IdPropiedad WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal = {1} AND P.EsIndemnizacion = 0"
                         , siscat, annoFiscal);
                 return await this.ExecuteQueryAsync<PD_Historia>(sqlQuery, null);
             }

@@ -191,6 +191,7 @@ namespace Services
                             LEFT OUTER JOIN VCALC_IBI I ON I.IdPropiedad = P.ID
                             LEFT OUTER JOIN SUAM.V_IBI_DEUDAS D ON D.CodigoSisCat = P.CodigoSisCat COLLATE SQL_Latin1_General_CP1_CI_AI AND D.AnnoFiscal = P.AnnoFiscal 
                         WHERE P.Id = {0}", id);
+                Console.WriteLine(sqlQuery);
                
                 return await this.ExecuteQueryFirstAsync<myTypes.clsPreviewPropiedad>(sqlQuery, null);
             }

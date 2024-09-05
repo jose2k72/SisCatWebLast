@@ -81,7 +81,7 @@ namespace SisCatV5Api.Controllers
                 var staticsIBI = await _queries.Statics.GetCBUTerrenoHelp(
                     statticsIBIParameters.NeighborhoodId ?? 4,
                     statticsIBIParameters.BlockId,
-                    statticsIBIParameters.Interval,
+                    "100",
                     statticsIBIParameters.FinalFiscalYear ?? 2023
                  );
                 return Ok(staticsIBI);
@@ -103,7 +103,7 @@ namespace SisCatV5Api.Controllers
                 var staticsIBI = await _queries.Statics.GetCBUEdifHelp(
                     statticsIBIParameters.NeighborhoodId ?? 4,
                     statticsIBIParameters.BlockId,
-                    statticsIBIParameters.Interval,
+                    "100",
                     statticsIBIParameters.FinalFiscalYear ?? 2023
                  );
                 return Ok(staticsIBI);
@@ -125,7 +125,7 @@ namespace SisCatV5Api.Controllers
                 var staticsIBI = await _queries.Statics.GetTypeEdifHelp(
                     statticsIBIParameters.NeighborhoodId ?? 4,
                     statticsIBIParameters.BlockId,
-                    statticsIBIParameters.Amplitud ?? 0,
+                    statticsIBIParameters.Amplitud ?? 180,
                     statticsIBIParameters.FinalFiscalYear ?? 2023
                  );
                 return Ok(staticsIBI);
