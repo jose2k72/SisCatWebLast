@@ -21,6 +21,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService", "ReportServ
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCN5.Reports", "..\SCN5.ReportLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj", "{D8356AFB-6401-4F5F-93BA-73504664B60A}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Utils", "Utils\Utils.csproj", "{69208FEE-23F5-421F-996C-455EFEDF50E9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +65,10 @@ Global
 		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
