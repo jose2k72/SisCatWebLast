@@ -7,18 +7,16 @@ using Telerik.Reporting.Services;
 using Telerik.WebReportDesigner.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
 
-
+var curDir = Directory.GetCurrentDirectory();
+var now = DateTime.Now;
+var logFileName = $@"LOG_{now.Year:0000}{now.Month:00}{now.Day:00}_{now.Hour:00}{now.Minute:00}{now.Second:00}.log";
+logFileName = Path.Combine(curDir, "LOGDIR", logFileName);
+builder.Logging.AddCustomFileLogger(logFileName);
 
 LogManager.LoadConfiguration(string.Concat(Directory.GetCurrentDirectory(), "/nlog.config"));
-
-/*
-builder.WebHost.UseKestrel(options =>
-{
-    options.Limits.MaxConcurrentConnections = 100;
-    options.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(60000);
-});*/
-
 
 // Add services to the container.
 builder.Services.ConfigureCors();
@@ -27,6 +25,8 @@ builder.Services.ConfigureLoggerService();
 builder.Services.ConfigureServiceWrapper();
 builder.Services.ConfigureNomenclators();
 builder.Services.ConfigureCacheService();
+
+
 
 builder.Services.AddControllers().AddNewtonsoftJson();
 
@@ -79,7 +79,12 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 } else
 {
-    app.UseHsts();
+    // quitar para publicar
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    app.UseDeveloperExceptionPage();
+    // quitado momentaneamente
+    //app.UseHsts();
 }
 
 app.UseStaticFiles();

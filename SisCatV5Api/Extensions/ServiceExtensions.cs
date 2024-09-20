@@ -23,6 +23,12 @@ namespace SisCatV5Api.Extensions
         {
             services.Configure<IISOptions>(options =>
             {
+                options.AutomaticAuthentication = false;
+            });
+
+            services.Configure<IISServerOptions>(options =>
+            {
+                options.AutomaticAuthentication = false;
             });
         }
 

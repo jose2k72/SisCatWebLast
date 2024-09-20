@@ -4,16 +4,19 @@ using Dapper;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace Nomenclators
 {
     public class GlobalFilters : INomenclators
     {
         private readonly string? _connectionString;
+        private readonly ILogger _logger;
 
-        public GlobalFilters(IConfiguration configuration)
+        public GlobalFilters(IConfiguration configuration, ILogger<GlobalFilters> logger)
         {
             _connectionString = configuration.GetConnectionString("SQLDB");
+            _logger = logger;
         }
         public async Task<IEnumerable<MZ_Manzanas>> GetBlocks()
         {
@@ -26,6 +29,9 @@ namespace Nomenclators
                 return result;
             } catch (Exception ex)  {
                 // MiscelaneousQueries.write2SisCatLog("GetBlocks", string.Format(@"Falló al leer barrios. Error {0}", ex.Message), userId);
+                //Console.WriteLine($"GetBlocks - Falló al leer barrios. Error {ex.Message}");
+                _logger.LogError($"GetBlocks - Falló al leer barrios. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
+                //_logger.LogError($"CSTR: {_connectionString}");
                 return null;
             }
 
@@ -44,6 +50,9 @@ namespace Nomenclators
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetNeighborhood", string.Format(@"Falló al leer barrios. Error {0}", ex.Message), userId);
+                //Console.WriteLine($@"GetNeighborhood - Falló al leer barrios. Error {ex.Message}");
+                _logger.LogError($"GetNeighborhood - Falló al leer barrios. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
+                _logger.LogError($"CSTR: {_connectionString}");
                 return null;
             }
         }
@@ -61,6 +70,9 @@ namespace Nomenclators
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetStates", string.Format(@"Falló al leer barrios. Error {0}", ex.Message), userId);
+                //Console.WriteLine($@"GetStates - Falló al leer barrios. Error {ex.Message}");
+                _logger.LogError($"GetNeighborhood - Falló al leer barrios. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
+                _logger.LogError($"CSTR: {_connectionString}");
                 return null;
             }
         }

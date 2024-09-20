@@ -11,13 +11,19 @@ using Dapper;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Entities.Models;
+using Microsoft.Extensions.Logging;
+using System.Threading;
 
 namespace DapperQueries
 {
     public class StaticsQueriess : QueriesBase<myTypes.clsEstadisticasResumen>, IStaticsQueries
     {
-        public StaticsQueriess(string? connectionString) : base(connectionString)
+        private readonly ILogger _logger;
+
+        public StaticsQueriess(string? connectionString, ILogger logger) 
+            : base(connectionString)
         {
+            _logger = logger;
         }
 
         public async Task<IEnumerable<myTypes.clsEstadisticasResumen>>? GetEstadisticasIBI(List<string> propiedades, int annoInicial, int? annoFinal, string? userId)
@@ -47,6 +53,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetEstadisticasIBI", string.Format(@"Falló al calcular estadisticas de IBI de propiedades. Error {0}", ex.Message), userId.ToString());
+                _logger.LogError($"GetEstadisticasIBI - Falló al calcular estadisticas de IBI de propiedades. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -80,6 +87,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetEstadisticasIBI", string.Format(@"Falló al calcular estadisticas del IBI de propiedades. Error {0}", ex.Message), userId.ToString());
+                _logger.LogError($"GetEstadisticasIBI - Falló al calcular estadisticas de IBI de propiedades. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -130,7 +138,8 @@ namespace DapperQueries
             }
             catch (Exception ex)
             {
-               // MiscelaneousQueries.write2SisCatLog("GetEstadisticasIBI", string.Format(@"Falló al buscar estadísticas de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                // MiscelaneousQueries.write2SisCatLog("GetEstadisticasIBI", string.Format(@"Falló al buscar estadísticas de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetEstadisticasIBI - Falló al buscar estadísticas de barrio/manzana {barrio} {manzana}. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -172,6 +181,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al calcular estadisticas de las deudas de IBI de propiedades. Error {0}", ex.Message), userId.ToString());
+                _logger.LogError($"GetEstadisticasDeudas - Falló al calcular estadisticas de las deudas de IBI de propiedades. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -215,6 +225,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al calcular estadisticas de las deudas de IBI de propiedades. Error {0}", ex.Message), userId.ToString());
+                _logger.LogError($"GetEstadisticasDeudas - Falló al calcular estadisticas de las deudas de IBI de propiedades. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -273,14 +284,14 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetEstadisticasDeudas - Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {barrio} {manzana}. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
 
         public async Task<IEnumerable<VCalc_IBI>>? GetPropiedadIBI(string siscat, int annoInicial, int annoFinal, string? userId)
         {
-            try
-            {
+            try {
                 var sqlQuery = string.Format(
                             @"SELECT * FROM Vcalc_IBI I INNER JOIN PD_Propiedades P ON P.Id = I.IdPropiedad WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
                             , siscat, annoInicial, annoFinal);
@@ -289,6 +300,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadIBI - Falló al buscar IBI de propiedad. Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -304,6 +316,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadDeudas - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -322,6 +335,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadCatastrales - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -342,6 +356,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadEvolucionCBU - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -358,6 +373,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadHistoria - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -469,6 +485,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetPropiedadCambiosFisicos - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -478,9 +495,9 @@ namespace DapperQueries
             try
             {
                 var sqlQueryMinmax = string.Format(@"SELECT CAST(0 AS INT) AS Orden, COUNT(*) AS Cantidad
-                                                        , AVG(ValorTerrenoNeto/Superficie) AS CBU
-                                                        , MIN(ValorTerrenoNeto/Superficie) AS Min
-                                                        , MAX(ValorTerrenoNeto/Superficie) AS Max
+                                                        , AVG(ValorTerrenoNeto/SuperficieCalculo) AS CBU
+                                                        , MIN(ValorTerrenoNeto/SuperficieCalculo) AS Min
+                                                        , MAX(ValorTerrenoNeto/SuperficieCalculo) AS Max
                                                     FROM VCalc_Propiedades V INNER JOIN PD_Propiedades  P ON P.Id = V.IdPropiedad
                                                     WHERE {0} AND P.AnnoFiscal = {1} AND ValorTerrenoNeto > 0"
                                     , (idManzana == null ? "idBarrio = " + idBarrio.ToString() : "idManzana = " + idManzana.ToString()), annoFiscal);
@@ -502,17 +519,17 @@ namespace DapperQueries
                                 FROM   [RANGES]  WHERE  [To] < @end 
                             )
                             SELECT CAST(0 AS INT) AS Orden, COUNT(*) AS Cantidad
-                                    , AVG(ValorTerrenoNeto/Superficie) AS CBU
-                                    , MIN(ValorTerrenoNeto/Superficie) AS Min
-                                    , MAX(ValorTerrenoNeto/Superficie) AS Max
+                                    , AVG(ValorTerrenoNeto/SuperficieCalculo) AS CBU
+                                    , MIN(ValorTerrenoNeto/SuperficieCalculo) AS Min
+                                    , MAX(ValorTerrenoNeto/SuperficieCalculo) AS Max
                             FROM VCalc_Propiedades V INNER JOIN PD_Propiedades  P ON P.Id = V.IdPropiedad
-                            WHERE {3} AND P.AnnoFiscal = {4} AND ValorNeto > 0
+                            WHERE {3} AND P.AnnoFiscal = {4} AND ValorTerrenoNeto > 0
                             UNION
                             SELECT 1, COUNT(*) [RecordCount], R.[To], R.[From], NULL
                             FROM [RANGES] R
-	                            LEFT JOIN VCalc_Propiedades V ON ValorNeto/Superficie >= R.[From] AND ValorNeto/Superficie < R.[To]
+	                            LEFT JOIN VCalc_Propiedades V ON ValorTerrenoNeto/SuperficieCalculo >= R.[From] AND ValorTerrenoNeto/SuperficieCalculo < R.[To]
 	                            INNER JOIN PD_Propiedades  P ON P.Id = V.IdPropiedad
-                            WHERE {3} AND P.AnnoFiscal = {4} AND ValorNeto > 0
+                            WHERE {3} AND P.AnnoFiscal = {4} AND ValorTerrenoNeto > 0
                             GROUP BY R.[From], R.[To] HAVING COUNT(*) > 2
                             ORDER BY 2 DESC
                             OPTION (maxrecursion 0)", minmax.Min, minmax.Max, interval, (idManzana == null ? "idBarrio = " + idBarrio.ToString() : "idManzana = " + idManzana.ToString()), annoFiscal);
@@ -521,6 +538,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetCBUTerrenoHelp - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -532,7 +550,7 @@ namespace DapperQueries
                 var sqlQueryMinmax = string.Format(@"SELECT CAST(0 AS INT) AS Orden, COUNT(*) AS Cantidad, AVG(ValorEdificaciones/Superficie_Edificada) AS CBU
                                                         , MIN(ValorEdificaciones/Superficie_Edificada) AS Min, MAX(ValorEdificaciones/Superficie_Edificada) AS Max
                                                     FROM VCalc_Propiedades V INNER JOIN PD_Propiedades  P ON P.Id = V.IdPropiedad
-                                                    WHERE {0} AND AnnoFiscal = {1} AND ValorEdificaciones > 0 AND Superficie_Edificada > 0"
+                                                    WHERE {0} AND P.AnnoFiscal = {1} AND ValorEdificaciones > 0 AND Superficie_Edificada > 0"
                                     , (idManzana == null ? "idBarrio = " + idBarrio.ToString() : "idManzana = " + idManzana.ToString()), annoFiscal);
 
                 var minmax = await this.ExecuteQueryFirstAsync<myTypes.clsCBUEdifHelpInfo>(sqlQueryMinmax, null);
@@ -572,6 +590,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetCBUEdifHelp - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -629,6 +648,7 @@ namespace DapperQueries
             catch (Exception ex)
             {
                 // sMiscelaneousQueries.write2SisCatLog("GetEstadisticasDeudas", string.Format(@"Falló al buscar estadísticas de las deudas de IBI de barrio/manzana {0} {1}. Error {2}", barrio, manzana, ex.Message), userId);
+                _logger.LogError($"GetTypeEdifHelp - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }

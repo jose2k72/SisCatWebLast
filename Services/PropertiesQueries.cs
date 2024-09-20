@@ -3,6 +3,7 @@ using Dapper;
 using Entities.NonPersistentTypes;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +15,12 @@ namespace Services
 {
     public class PropertiesQueries: QueriesBase<myTypes.clsEncontradas>, IPropertiesQueries
     {
-        public PropertiesQueries(string? connectionString): base(connectionString)
+        private readonly ILogger _logger;
+
+        public PropertiesQueries(string? connectionString, ILogger logger)
+            : base(connectionString)
         {
+            _logger = logger;
         }
 
         /// <summary>
@@ -198,6 +203,7 @@ namespace Services
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetPropiedadPreview", string.Format(@"Falló al leer datos resumen de propiedad {0}. Error {1}", id, ex.Message), userId.ToString());
+                _logger.LogError($"GetPropiedadPreview - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -251,6 +257,7 @@ namespace Services
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetPropiedadPreview", string.Format(@"Falló al leer datos resumen de propiedad {0}. Error {1}", id, ex.Message), userId.ToString());
+                _logger.LogError($"SearchPropiedadPorContribuyente - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -306,6 +313,7 @@ namespace Services
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetPropiedadPreview", string.Format(@"Falló al leer datos resumen de propiedad {0}. Error {1}", id, ex.Message), userId.ToString());
+                _logger.LogError($"SearchPropiedadPorPropietario - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
@@ -367,6 +375,7 @@ namespace Services
             catch (Exception ex)
             {
                 // MiscelaneousQueries.write2SisCatLog("GetPropiedadPreview", string.Format(@"Falló al leer datos resumen de propiedad {0}. Error {1}", id, ex.Message), userId.ToString());
+                _logger.LogError($"SearchPropiedadPorContribyenteORPropietario - Error {ex.InToString(deepSearch: true, includeStackTrace: true)}");
                 return null;
             }
         }
