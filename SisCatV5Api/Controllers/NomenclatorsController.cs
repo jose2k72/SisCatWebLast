@@ -41,7 +41,7 @@ namespace SisCatV5Api.Controllers
             catch (Exception ex)
             {
                 // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                Console.WriteLine($"Something went wrong inside Neighborhoods action: {ex.Message}");
                 return StatusCode(500, "Internal server error");
             }
         }
