@@ -665,6 +665,7 @@ namespace DapperQueries
             catch (Exception exe)
             {
                 var message = string.Format("Error recuperando info resumen sobre propiedades seleccionadas.  Error {0} {1}", exe.Message, exe.StackTrace);
+                _logger.LogError(message);
                 return null;
             }
         }

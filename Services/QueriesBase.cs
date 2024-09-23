@@ -18,7 +18,7 @@ namespace Services
         {
             using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync();
-            var result = await connection.QueryAsync<T>(sql, parameters);
+            var result = await connection.QueryAsync<T>(sql, parameters, null, 300);
             await connection.CloseAsync();
             return result;
         }
@@ -27,7 +27,7 @@ namespace Services
         {
             using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync();
-            var result = await connection.QueryAsync<K>(sql, parameters);
+            var result = await connection.QueryAsync<K>(sql, parameters, null, 300);
             await connection.CloseAsync();
             return result;
         }
