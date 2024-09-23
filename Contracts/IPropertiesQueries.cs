@@ -26,6 +26,7 @@ namespace Contracts
             // para bitacora y permisos
             , string? userId);
 
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId);
         Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(
                 //contrib a buscar
                 string? nombre, string? identificacion

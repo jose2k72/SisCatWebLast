@@ -14,7 +14,7 @@ namespace Cache
 
         public void Add(string key, object value)
         {
-            _cache.Set(key, value, DateTimeOffset.Now.AddDays(10));
+            _cache.Set(key, value, DateTimeOffset.Now.AddMinutes(5));
         }
 
         public void Remove(string key)

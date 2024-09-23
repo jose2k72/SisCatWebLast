@@ -2,6 +2,7 @@
 using Dapper;
 using Entities.NonPersistentTypes;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Logging;
 using System;
@@ -89,6 +90,23 @@ namespace Services
             WHERE {sqlFilter}";
 
             IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlQuery, parameters);
+
+            return result;
+        }
+
+        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId)
+        {
+            if (string.IsNullOrEmpty(ltnids)) return null;
+
+            var sqlQuery = string.Format(@"
+                        SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal
+                            , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
+                            , P.LtnId
+                        FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
+                        WHERE P.LtnId IN {0} AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0 "
+            , ltnids, aInicial, aFinal);
+
+            IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlQuery, null);
 
             return result;
         }

@@ -269,6 +269,8 @@ namespace SisCatV5Api.Controllers
             }
         }
 
+
+
         [HttpGet]
         [Route("GetBarrioResumen")]
         public async Task<IActionResult> GetPropiedadCambiosFisicos([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
@@ -277,7 +279,7 @@ namespace SisCatV5Api.Controllers
             {
                 var summary = await _queries.Statics.GetBarrioResumen(
                     queryParameters.IdProps,
-                    queryParameters.AnnoFiscal
+                    queryParameters.AnnoFiscal ?? 2023
                  );
 
                 return Ok(summary);
