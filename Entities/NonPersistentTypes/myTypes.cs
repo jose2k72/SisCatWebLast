@@ -231,5 +231,41 @@ namespace Entities.NonPersistentTypes
             public int? CantModa { get; set; }
         }
 
+        public class clsInfoResumenBarrio
+        {
+            public string? Nombre { get; set; }
+            public int? CantTotal { get; set; }
+            public double? CBUPredominante { get; set; }
+
+            public int? CBUPredominanteCant { get; set; }
+            public int? CBUNoCalculado { get; set; }
+            public int? CBUTerrenoBajo { get; set; }
+            public int? CBUTerrenoMedio { get; set; }
+            public int? CBUTerrenoAlto { get; set; }
+            public int? Baldios { get; set; }
+            public double? CBUEdifPredominante { get; set; }
+            public int? CBUEdifPredominanteCant { get; set; }
+            public int? CBUEdificioBajo { get; set; }
+            public int? CBUEdificioMedio { get; set; }
+            public int? CBUEdificioAlto { get; set; }
+            public double? ValorTotalTerreno { get; set; }
+            public double? ValorTotalEdificaciones { get; set; }
+            public double? ValorTotalMaquinarias { get; set; }
+            public double? ValorTotalIBI { get; set; }
+            public double? ValorTotalIBIPotencial { get; set; }
+
+            public int? CantJubilados { get; set; }
+            public int? CantCasaHabitacion { get; set; }
+            public int? CantExentos { get; set; }
+
+            public double? DeudaTotal { get; set; }
+            public int? CantDeudores { get; set; }
+            public int? CantSolventes { get; set; }
+
+            public int? CantViviendas { get; set; }
+            public int? CantOtrosUsos { get; set; }
+            public int? CantUnknown { get; set; }
+        }
+
     }
 }

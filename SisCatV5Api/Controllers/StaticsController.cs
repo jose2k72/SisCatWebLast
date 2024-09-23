@@ -28,6 +28,7 @@ namespace SisCatV5Api.Controllers
         {
             try
             {
+                Console.WriteLine(statticsIBIParameters.InitialFiscalYear);
                 var staticsIBI = await _queries.Statics.GetEstadisticasIBI(
                     statticsIBIParameters.NeighborhoodId,
                     statticsIBIParameters.BlockId,
@@ -259,6 +260,27 @@ namespace SisCatV5Api.Controllers
                     ""
                  );
                 return Ok(staticsIBI);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioResumen")]
+        public async Task<IActionResult> GetPropiedadCambiosFisicos([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioResumen(
+                    queryParameters.IdProps,
+                    queryParameters.AnnoFiscal
+                 );
+
+                return Ok(summary);
             }
             catch (Exception ex)
             {

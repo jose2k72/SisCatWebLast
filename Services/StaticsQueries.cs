@@ -117,22 +117,23 @@ namespace DapperQueries
 
             try
             {
-               var sqlQuery = string.Format(@"
-                        SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(IBI) AS Total, MIN(IBI) AS Minimo, MAX(IBI) AS Maximo
-                            , AVG(IBI) AS Promedio, STDEV(IBI) AS DevEstandar, VAR(IBI) AS Varianza
-                        FROM PD_PROPIEDADES P
-                            INNER JOIN VCALC_IBI I ON I.IDPropiedad = P.Id
-	                        CROSS JOIN (SELECT 'IBI' AS D) D
-                        WHERE {0} AND I.IBI > 0
-                        GROUP BY D.D, P.AnnoFiscal
-                        UNION
-                        SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(Valor_Catastral*0.8*0.01) AS Total, MIN(Valor_Catastral*0.8*0.01) AS Minimo, MAX(Valor_Catastral*0.8*0.01) AS Maximo
-                            , AVG(Valor_Catastral*0.8*0.01) AS Promedio, STDEV(Valor_Catastral*0.8*0.01) AS DevEstandar, VAR(Valor_Catastral*0.8*0.01) AS Varianza
-                        FROM PD_PROPIEDADES P
-                            INNER JOIN VCALC_IBI I ON I.IDPropiedad = P.Id
-	                        CROSS JOIN (SELECT 'IBI Potencial' AS D) D
-                        WHERE {0}
-                        GROUP BY D.D, P.AnnoFiscal ", sqlFilter);
+                var sqlQuery = string.Format(@"
+                            SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(IBI) AS Total, MIN(IBI) AS Minimo, MAX(IBI) AS Maximo
+                                , AVG(IBI) AS Promedio, STDEV(IBI) AS DevEstandar, VAR(IBI) AS Varianza
+                            FROM PD_PROPIEDADES P
+                                INNER JOIN VCALC_IBI I ON I.IDPropiedad = P.Id
+	                            CROSS JOIN (SELECT 'IBI' AS D) D
+                            WHERE {0} AND I.IBI > 0
+                            GROUP BY D.D, P.AnnoFiscal
+                            UNION
+                            SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(Valor_Catastral*0.8*0.01) AS Total, MIN(Valor_Catastral*0.8*0.01) AS Minimo, MAX(Valor_Catastral*0.8*0.01) AS Maximo
+                                , AVG(Valor_Catastral*0.8*0.01) AS Promedio, STDEV(Valor_Catastral*0.8*0.01) AS DevEstandar, VAR(Valor_Catastral*0.8*0.01) AS Varianza
+                            FROM PD_PROPIEDADES P
+                                INNER JOIN VCALC_IBI I ON I.IDPropiedad = P.Id
+	                            CROSS JOIN (SELECT 'IBI Potencial' AS D) D
+                            WHERE {0}
+                            GROUP BY D.D, P.AnnoFiscal ", sqlFilter);
+                Console.WriteLine(sqlQuery);
                 return await this.ExecuteQueryAsync(sqlQuery, null);
 
             }
@@ -652,5 +653,21 @@ namespace DapperQueries
                 return null;
             }
         }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioResumen(List<int> idProps, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                      @"SELECT TOP 1 * FROM dbo.udtf_DatosEstadisticosGrupo( '{0}', {1} )", string.Join(",", idProps), annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info resumen sobre propiedades seleccionadas.  Error {0} {1}", exe.Message, exe.StackTrace);
+                return null;
+            }
+        }
+
     }
 }

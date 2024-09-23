@@ -19,4 +19,10 @@ namespace Entities.Parameters
         public string? Interval { get; set; }
         public int? Amplitud { get; set; }
     }
+
+    public class NeighborhoodSummaryQueryParameters
+    {
+        public List<int> IdProps { get; set; }
+        public int AnnoFiscal { get; set; }
+    }
 }
