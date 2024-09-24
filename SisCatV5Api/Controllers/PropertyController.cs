@@ -215,15 +215,13 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
-        [Route("Map/{ids}")]
-        public async Task<IActionResult> GetMap(string ids)
+        [HttpPost]
+        [Route("Map")]
+        public async Task<IActionResult> GetMap([FromBody] MapParams map)
         {
-            // TODO: add cache
-            
             try
             {
-                var models = await _service.Properties.SearchPropiedadesPorLtnId(ids, 2023, 2024, "0");
+                var models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, 2023, 2024, "0");
                 return Ok(models);
             }
             catch (Exception ex)

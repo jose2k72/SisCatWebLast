@@ -40,4 +40,9 @@ namespace Entities.Parameters
         public string? NAP { get; set; }
 
     }
+
+    public class MapParams
+    {
+        public string ids { get; set; }
+    }
 }
