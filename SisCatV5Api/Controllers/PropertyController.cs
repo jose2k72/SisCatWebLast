@@ -221,13 +221,16 @@ namespace SisCatV5Api.Controllers
         {
             try
             {
-                var models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, 2023, 2024, "0");
+                int currentYear = DateTime.Now.Year;
+                int previousYear = currentYear - 1;
+
+                var models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, currentYear, currentYear, "0");
                 return Ok(models);
             }
             catch (Exception ex)
             {
                 // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.LogError($"Something went wrong inside GetMap action: {ex.Message}");
                 return StatusCode(500, "Internal server error");
             }
         }
