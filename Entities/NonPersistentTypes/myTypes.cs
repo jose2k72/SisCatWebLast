@@ -267,5 +267,17 @@ namespace Entities.NonPersistentTypes
             public int? CantUnknown { get; set; }
         }
 
+        public class clsPropsBarrioInfo
+        {
+            public string Nombre { get; set; }
+            public int AnnoFiscal { get; set; }
+            public string CodigoSisCat { get; set; }
+            public string NombreContrib { get; set; }
+            public float IBIDeuda { get; set; }
+            public string Cedula { get; set; }
+            public string RUC { get; set; }
+            public string Direccion { get; set; }
+        }
+
     }
 }

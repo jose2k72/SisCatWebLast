@@ -103,7 +103,7 @@ namespace Services
                             , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
                             , P.LtnId
                         FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
-                        WHERE P.LtnId IN {0} AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0 "
+                        WHERE P.LtnId IN {0} AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0"
             , ltnids, aInicial, aFinal);
 
             IEnumerable<myTypes.clsEncontradas>? result = await this.ExecuteQueryAsync(sqlQuery, null);

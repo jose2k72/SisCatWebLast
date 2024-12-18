@@ -22,7 +22,8 @@ namespace Entities.Parameters
 
     public class NeighborhoodSummaryQueryParameters
     {
-        public List<int> IdProps { get; set; }
-        public int? AnnoFiscal { get; set; }
+        public List<int>? IdProps { get; set; }
+        public int? IdBarrio { get; set; }
+        public int AnnoFiscal { get; set; }
     }
 }

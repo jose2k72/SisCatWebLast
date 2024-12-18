@@ -270,7 +270,6 @@ namespace SisCatV5Api.Controllers
         }
 
 
-
         [HttpGet]
         [Route("GetBarrioResumen")]
         public async Task<IActionResult> GetBarrioResumen([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
@@ -279,7 +278,7 @@ namespace SisCatV5Api.Controllers
             {
                 var summary = await _queries.Statics.GetBarrioResumen(
                     queryParameters.IdProps,
-                    queryParameters.AnnoFiscal ?? 2023
+                    queryParameters.AnnoFiscal
                  );
 
                 return Ok(summary);
@@ -291,5 +290,229 @@ namespace SisCatV5Api.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        [HttpGet]
+        [Route("GetBarriosGenerales")]
+        public async Task<IActionResult> GetBarriosGenerales([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioGenerales(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                 );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                // TODO: add miscleaneous log
+                _logger.LogError($"Something went wrong inside GetBarrioResumen action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioIBIInfo")]
+        public async Task<IActionResult> GetBarrioIBIInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioIBIInfo(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioIBIInfo action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioTerrenoInfo")]
+        public async Task<IActionResult> GetBarrioTerrenoInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioTerrenoInfo(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioTerrenoInfo action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioEdificaciones1Info")]
+        public async Task<IActionResult> GetBarrioEdificaciones1Info([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioEdificaciones1Info(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioEdificaciones1Info action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioEdificaciones2Info")]
+        public async Task<IActionResult> GetBarrioEdificaciones2Info([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioEdificaciones2Info(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioEdificaciones2Info action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioEdificaciones3Info")]
+        public async Task<IActionResult> GetBarrioEdificaciones3Info([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioEdificaciones3Info(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioEdificaciones3Info action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioEdificaciones4Info")]
+        public async Task<IActionResult> GetBarrioEdificaciones4Info([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioEdificaciones4Info(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioEdificaciones4Info action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioDeudasInfo")]
+        public async Task<IActionResult> GetBarrioDeudasInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioDeudasInfo(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioDeudasInfo action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioDeudores")]
+        public async Task<IActionResult> GetBarrioDeudores([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioDeudores(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioDeudores action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioSolventes")]
+        public async Task<IActionResult> GetBarrioSolventes([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioSolventes(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioSolventes action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("GetBarrioPropsAltoValor")]
+        public async Task<IActionResult> GetBarrioPropsAltoValor([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        {
+            try
+            {
+                var summary = await _queries.Statics.GetBarrioPropsAltoValor(
+                    (int)queryParameters.IdBarrio,
+                    queryParameters.AnnoFiscal
+                );
+
+                return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetBarrioPropsAltoValor action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+
+
     }
 }

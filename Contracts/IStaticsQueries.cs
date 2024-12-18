@@ -26,5 +26,16 @@ namespace Contracts
         Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUEdifHelp(int idBarrio, int? idManzana, string interval, int annoFiscal);
         Task<IEnumerable<myTypes.clsTypeEdifHelpInfo>>? GetTypeEdifHelp(int idBarrio, int? idManzana, double amplitud, int annoFiscal);
         Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioResumen(List<int> idProps, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioGenerales(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioIBIInfo(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioTerrenoInfo(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones1Info(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones2Info(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones3Info(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones4Info(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioDeudasInfo(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioDeudores(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioSolventes(int idBarrio, int annoFiscal);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioPropsAltoValor(int idBarrio, int annoFiscal);
     }
 }

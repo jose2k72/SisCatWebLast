@@ -20,7 +20,7 @@ namespace DapperQueries
     {
         private readonly ILogger _logger;
 
-        public StaticsQueriess(string? connectionString, ILogger logger) 
+        public StaticsQueriess(string? connectionString, ILogger logger)
             : base(connectionString)
         {
             _logger = logger;
@@ -34,7 +34,7 @@ namespace DapperQueries
             var csvProps = string.Join("','", propiedades);
             try
             {
-                    var sqlQuery = string.Format(@"
+                var sqlQuery = string.Format(@"
                             SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(IBI) AS Total, MIN(IBI) AS Minimo, MAX(IBI) AS Maximo
                                 , AVG(IBI) AS Promedio, STDEV(IBI) AS DevEstandar, VAR(IBI) AS Varianza
                             FROM VCALC_IBI I INNER JOIN PD_PROPIEDADES P ON P.ID = I.IDPROPIEDAD
@@ -48,7 +48,7 @@ namespace DapperQueries
                                 CROSS APPLY (SELECT 'IBI Potencial' AS D) D 
                             WHERE P.CodigoSisCat IN ( {0} ) AND I.AnnoFiscal BETWEEN {1} AND {2}
                             GROUP BY D.D, P.AnnoFiscal", csvProps, annoInicial, annoFinal);
-               return await this.ExecuteQueryAsync(sqlQuery, null);
+                return await this.ExecuteQueryAsync(sqlQuery, null);
             }
             catch (Exception ex)
             {
@@ -68,7 +68,7 @@ namespace DapperQueries
             var csvProps = string.Join("','", propiedades); //EN ESTE CASO NO HAY ' INTERNOS, SI LO HUBIESE string.Join("','", propiedades.Select(p => p.Replace("'", "''")));
             try
             {
-                    var sqlQuery = string.Format(@"
+                var sqlQuery = string.Format(@"
                             SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(IBI) AS Total, MIN(IBI) AS Minimo, MAX(IBI) AS Maximo
                                 , AVG(IBI) AS Promedio, STDEV(IBI) AS DevEstandar, VAR(IBI) AS Varianza
                             FROM VCALC_IBI I INNER JOIN PD_PROPIEDADES P ON P.ID = I.IDPROPIEDAD
@@ -82,7 +82,7 @@ namespace DapperQueries
                                 CROSS APPLY (SELECT 'IBI Potencial' AS D) D 
                             WHERE P.CodigoSisCat IN ( {0} ) 
                             GROUP BY D.D, P.AnnoFiscal", csvProps);
-                    return await this.ExecuteQueryAsync(sqlQuery, null);
+                return await this.ExecuteQueryAsync(sqlQuery, null);
             }
             catch (Exception ex)
             {
@@ -153,7 +153,7 @@ namespace DapperQueries
             var csvProps = string.Join("','", propiedades);
             try
             {
-                    var sqlQuery = string.Format(@"
+                var sqlQuery = string.Format(@"
                             SELECT D.D AS Item, P.AnnoFiscal, COUNT(*) AS Cantidad, SUM(I.deuda) AS Total, MIN(deuda) AS Minimo, MAX(deuda) AS Maximo
                                 , AVG(deuda) AS Promedio, STDEV(deuda) AS DevEstandar, VAR(deuda) AS Varianza
                             FROM PD_PROPIEDADES P
@@ -177,7 +177,7 @@ namespace DapperQueries
 	                            CROSS JOIN (SELECT 'Deuda Total' AS D) D
                             WHERE {0} AND P.AnnoFiscal BETWEEN {1} AND {2}
                             GROUP BY D.D, P.AnnoFiscal", csvProps, annoInicial, annoFinal);
-                    return await this.ExecuteQueryAsync(sqlQuery, null);
+                return await this.ExecuteQueryAsync(sqlQuery, null);
             }
             catch (Exception ex)
             {
@@ -292,7 +292,8 @@ namespace DapperQueries
 
         public async Task<IEnumerable<VCalc_IBI>>? GetPropiedadIBI(string siscat, int annoInicial, int annoFinal, string? userId)
         {
-            try {
+            try
+            {
                 var sqlQuery = string.Format(
                             @"SELECT * FROM Vcalc_IBI I INNER JOIN PD_Propiedades P ON P.Id = I.IdPropiedad WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
                             , siscat, annoInicial, annoFinal);
@@ -665,6 +666,183 @@ namespace DapperQueries
             catch (Exception exe)
             {
                 var message = string.Format("Error recuperando info resumen sobre propiedades seleccionadas.  Error {0} {1}", exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioGenerales(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                        @"SELECT TOP 1 * FROM dbo.udtf_DatosGeneralesBarrio( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioGenerales {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioIBIInfo(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosIBIBarrio( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioIBIInfo {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioTerrenoInfo(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosCatastralesTerrenoBarrio( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioTerrenoInfo {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        // Para maximizar el rendimiento por ejecucion asincrona se separan las 4 consultas sobre edificios 
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones1Info(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosEdificacionesBarrio1( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioEdificaciones1Info {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones2Info(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosEdificacionesBarrio2( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioEdificaciones2Info {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones3Info(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosEdificacionesBarrio3( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioEdificaciones3Info {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioEdificaciones4Info(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosEdificacionesBarrio4( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioEdificaciones4Info {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioDeudasInfo(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT TOP 1 * FROM dbo.udtf_DatosDeudasBarrio( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsInfoResumenBarrio>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioDeudasInfo {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioDeudores(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT * FROM dbo.udtf_GetBarrioDeudores( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsPropsBarrioInfo>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioDeudores {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioSolventes(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT * FROM dbo.udtf_GetBarrioSolventes( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsPropsBarrioInfo>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioSolventes {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
+                _logger.LogError(message);
+                return null;
+            }
+        }
+
+        public async Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioPropsAltoValor(int idBarrio, int annoFiscal)
+        {
+            try
+            {
+                var sqlQuery = string.Format(
+                          @"SELECT * FROM dbo.udtf_GetBarrioPrediosAltoValor( {0}, {1} )", idBarrio, annoFiscal);
+                return await this.ExecuteQueryAsync<myTypes.clsPropsBarrioInfo>(sqlQuery, null);
+            }
+            catch (Exception exe)
+            {
+                var message = string.Format("Error recuperando info GetBarrioPropsAltoValor {0}.  Error {1} {2}", idBarrio, exe.Message, exe.StackTrace);
                 _logger.LogError(message);
                 return null;
             }
