@@ -1,10 +1,8 @@
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.OpenApi.Models;
 using NLog;
 using SisCatV5Api.Extensions;
-using Telerik.Reporting.Cache.File;
-using Telerik.Reporting.Services;
-using Telerik.WebReportDesigner.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
@@ -28,22 +26,22 @@ builder.Services.ConfigureCacheService();
 
 
 
-builder.Services.AddControllers().AddNewtonsoftJson();
+builder.Services.AddControllers();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-
-builder.Services.AddSwaggerGen(c => {
-    c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-    c.IgnoreObsoleteActions();
-    c.IgnoreObsoleteProperties();
-    c.CustomSchemaIds(type => type.FullName);
+builder.Services.AddEndpointsApiExplorer(); 
+builder.Services.AddSwaggerGen(c => { 
+    c.SwaggerDoc("v1", new OpenApiInfo { 
+        Title = "API V1",
+        Version = "v1",
+        Description = "Descripción de tu API",
+    }); 
 });
 
-var reportsPath = Path.Combine(builder.Environment.ContentRootPath, "..", "..", "..", "..", "Report Designer", "Examples");
+// var reportsPath = Path.Combine(builder.Environment.ContentRootPath, "..", "..", "..", "..", "Report Designer", "Examples");
 
 // Configure dependencies for ReportsController.
-builder.Services.TryAddSingleton<IReportServiceConfiguration>(sp =>
+/*builder.Services.TryAddSingleton<IReportServiceConfiguration>(sp =>
     new ReportServiceConfiguration
     {
         // The default ReportingEngineConfiguration will be initialized from appsettings.json or appsettings.{EnvironmentName}.json:
@@ -67,7 +65,7 @@ builder.Services.TryAddSingleton<IReportDesignerServiceConfiguration>(sp => new 
     ResourceStorage = new ResourceStorage(Path.Combine(reportsPath, "Resources")),
     SharedDataSourceStorage = new FileSharedDataSourceStorage(Path.Combine(reportsPath, "Shared Data Sources")),
     SettingsStorage = new FileSettingsStorage(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Telerik Reporting"))
-});
+});*/
 
 var app = builder.Build();
 
@@ -98,5 +96,7 @@ app.UseCors("CorsPolicy");
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapFallbackToFile("/index.html");
 
 app.Run();

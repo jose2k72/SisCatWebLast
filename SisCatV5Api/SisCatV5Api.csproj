@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+	<PackageReference Include="NextjsStaticHosting.AspNetCore" Version="0.9.3-preview" />
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="8.0.11" />
     <PackageReference Include="Slapper.AutoMapper" Version="2.0.5" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
@@ -22,7 +23,7 @@
     <ProjectReference Include="..\GlobalFilters\Nomenclators.csproj" />
     <ProjectReference Include="..\LoggerService\LoggerService.csproj" />
     <ProjectReference Include="..\Services\DapperQueries.csproj" />
-	  <ProjectReference Include="..\sis-cat-v5-web-app\sis-cat-v5-web-app.esproj" >
+	  <ProjectReference Include="..\sis-cat-v5-web-app\sis-cat-v5-web-app.esproj">
 		  <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
 	  </ProjectReference>
   </ItemGroup>
