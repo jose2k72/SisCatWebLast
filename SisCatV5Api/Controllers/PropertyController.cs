@@ -29,7 +29,12 @@ namespace SisCatV5Api.Controllers
         [Route("properties")]
         public async Task<IActionResult> SearchPropiedades([FromQuery] PropertyParameters propertyParameters)
         {
-            var joinedParams = "propiedades" + propertyParameters.BlockId.ToString()+ propertyParameters.NeighborhoodId.ToString()+ propertyParameters.District.ToString();
+            var joinedParams = "propiedades"
+                + propertyParameters.InitialFiscalYear.ToString()
+                + propertyParameters.FinalFiscalYear.ToString()
+                + propertyParameters.BlockId.ToString()
+                + propertyParameters.NeighborhoodId.ToString()
+                + propertyParameters.District.ToString();
             Console.WriteLine(joinedParams);
             IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
             try
