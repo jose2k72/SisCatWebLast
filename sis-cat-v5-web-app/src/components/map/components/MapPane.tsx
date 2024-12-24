@@ -26,12 +26,12 @@ let cartoMap: Map;
 
 let isfenceActive = false;
 // let mapServerBase = "http://76.233.87.163:60950/";
-let mapServerBase = "https://visor.cadicconsultores.com:8094/MapServer/";
-let ortoName = "2024";
+const mapServerBase = "https://visor.cadicconsultores.com/WebTileServer/";
+const ortoName = "2024";
 
 let Fence: Draw;
 
-let ortoLayer = new TileLayer({
+const ortoLayer = new TileLayer({
   source: new OSM({
     maxZoom: 22,
     // este localhost : 7561 deberia venir de alguna configuracion y ademas en este en particular el nombre de la orto puede salir de un drop down
@@ -39,7 +39,7 @@ let ortoLayer = new TileLayer({
   }),
 });
 
-let cartoFromPool = new TileLayer({
+const cartoFromPool = new TileLayer({
   source: new OSM({
     maxZoom: 22,
     // este localhost : 7561 deberia venir de alguna configuracion
@@ -47,7 +47,7 @@ let cartoFromPool = new TileLayer({
   }),
 });
 
-let hoverStyle = new Style({
+const hoverStyle = new Style({
   fill: new Fill({
     color: "rgba(255, 255, 255)",
   }),
@@ -92,25 +92,25 @@ const selectionStyles: { [key: string]: Style } = {
     }),
   }),
 };
-let fenceSource = new VectorSource({ wrapX: false });
+const fenceSource = new VectorSource({ wrapX: false });
 
-let fenceLayer = new VectorLayer({
+const fenceLayer = new VectorLayer({
   source: fenceSource,
 });
 
-let geoMarker = new Feature({
+const geoMarker = new Feature({
   type: "geoMarker",
 });
 
-let bigGeoMarker = new Feature({
+const bigGeoMarker = new Feature({
   type: "bigGeoMarker",
 });
 
-let boxMarker = new Feature({
+const boxMarker = new Feature({
   type: "route",
 });
 
-let selectionLayer = new VectorLayer({
+const selectionLayer = new VectorLayer({
   source: new VectorSource({
     features: [geoMarker, bigGeoMarker, boxMarker],
   }),
@@ -126,9 +126,9 @@ export function removeFence(): void {
 
 export async function fetchData() {
   try {
-    var fenceFeature = fenceSource.getFeatures()[0] as Feature<Polygon>;
+    const fenceFeature = fenceSource.getFeatures()[0] as Feature<Polygon>;
 
-    var coordinatesStr =
+    const coordinatesStr =
       fenceFeature.getGeometry()?.getCoordinates()?.toString() ?? "";
 
     //el layername es el nombre de la capa decartografica configurada,
