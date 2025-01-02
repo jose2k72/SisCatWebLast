@@ -5,7 +5,7 @@ pueden existir otras mas.
 
 En fase de publicacion de la applicacion debe garantizarse que el target sea x64
 
-En fase de deployment debe crearse primero en el IIS un Application Pool para la aplicacion, este debe ser exclusivo, culla version de .NET CLR 
+En fase de deployment debe crearse primero en el IIS un Application Pool para la aplicacion, este debe ser exclusivo, cuya version de .NET CLR 
 este puesta a "No Managed Code" y el Managed pipeline mode este puesta a "Integrated".
 Este Application Pool en la configuracion avanzada Identity debe estar relacionado con un usuario del server que tenga derechos sobre la DB, 
 en nuestro caso el susario que estamos utilizando es "mssql_iu" al cual como usuario de windows importado en sql le dimos permisos en el 
