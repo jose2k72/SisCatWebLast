@@ -54,7 +54,7 @@ export default defineConfig({
                 target,
                 changeOrigin: true,
                 secure: false,
-                rewrite: (path) => path.replace(/^\/api/, BASE_PATH)
+                rewrite: (path) => path.replace(/^\/api/, '')
             }
         },
         port: 5173,
