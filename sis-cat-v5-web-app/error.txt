@@ -1,0 +1,199 @@
+src/components/app-app-bar.tsx(1,20): error TS2307: Cannot find module '@mui/material/AppBar' or its corresponding type declarations.
+src/components/app-app-bar.tsx(2,17): error TS2307: Cannot find module '@mui/material/Box' or its corresponding type declarations.
+src/components/app-app-bar.tsx(3,21): error TS2307: Cannot find module '@mui/material/Toolbar' or its corresponding type declarations.
+src/components/app-app-bar.tsx(4,24): error TS2307: Cannot find module '@mui/material/Typography' or its corresponding type declarations.
+src/components/app-app-bar.tsx(5,20): error TS2307: Cannot find module '@mui/material/Button' or its corresponding type declarations.
+src/components/app-app-bar.tsx(6,19): error TS2307: Cannot find module '@mui/material/Stack' or its corresponding type declarations.
+src/components/app-app-bar.tsx(7,48): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/components/app-app-bar.tsx(8,48): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/components/app-app-bar.tsx(23,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/app-app-bar.tsx(28,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/custom-autocomplete.tsx(1,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(2,23): error TS2307: Cannot find module '@mui/material/TextField' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(3,26): error TS2307: Cannot find module '@mui/material/Autocomplete' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(4,30): error TS2307: Cannot find module '@mui/material/CircularProgress' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(5,42): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(6,17): error TS2307: Cannot find module '@mui/material/Box' or its corresponding type declarations.
+src/components/custom-autocomplete.tsx(24,5): error TS7031: Binding element 'id' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(25,5): error TS7031: Binding element 'label' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(27,5): error TS7031: Binding element 'options' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(28,5): error TS7031: Binding element 'loading' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(29,5): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(30,5): error TS7031: Binding element 'onChange' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(41,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/custom-autocomplete.tsx(49,32): error TS7006: Parameter 'option' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(49,40): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(50,26): error TS7006: Parameter 'option' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(51,24): error TS7006: Parameter 'props' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(51,31): error TS7006: Parameter 'option' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(64,23): error TS7006: Parameter 'params' implicitly has an 'any' type.
+src/components/custom-autocomplete.tsx(86,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/map/components/MapPane.tsx(1,17): error TS2307: Cannot find module 'ol/Map' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(2,18): error TS2307: Cannot find module 'ol/View' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(3,8): error TS2307: Cannot find module 'ol/ol.css' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(4,45): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(11,8): error TS2307: Cannot find module 'ol/control' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(12,23): error TS2307: Cannot find module 'ol/layer/Tile' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(14,17): error TS2307: Cannot find module 'ol/source/OSM' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(15,40): error TS2307: Cannot find module 'ol/source.js' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(16,39): error TS2307: Cannot find module 'ol/layer.js' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(17,37): error TS2307: Cannot find module 'ol/style.js' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(18,30): error TS2307: Cannot find module 'ol/style.js' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(19,21): error TS2307: Cannot find module 'ol/Feature.js' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(20,22): error TS2307: Cannot find module 'ol/interaction' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(21,25): error TS2307: Cannot find module 'ol/geom' or its corresponding type declarations.
+src/components/map/components/MapPane.tsx(117,20): error TS7006: Parameter 'feature' implicitly has an 'any' type.
+src/components/map/components/MapPane.tsx(162,24): error TS7006: Parameter 'evt' implicitly has an 'any' type.
+src/components/map/components/MapPane.tsx(218,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/map/components/MapPane.tsx(218,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/map/components/MapPane.tsx(222,6): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/map/components/Text.tsx(16,10): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/map/components/Text.tsx(16,10): error TS2879: Using JSX fragments requires fragment factory 'React' to be in scope, but it could not be found.
+src/components/property/detailed-view.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/property/detailed-view.tsx(12,8): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/property/detailed-view.tsx(20,8): error TS2307: Cannot find module '@mui/icons-material' or its corresponding type declarations.
+src/components/property/detailed-view.tsx(21,22): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/components/property/detailed-view.tsx(30,50): error TS7031: Binding element 'label' implicitly has an 'any' type.
+src/components/property/detailed-view.tsx(30,57): error TS7031: Binding element 'value' implicitly has an 'any' type.
+src/components/property/detailed-view.tsx(30,64): error TS7031: Binding element 'icon' implicitly has an 'any' type.
+src/components/property/detailed-view.tsx(61,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/property/drawer-filters.tsx(1,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(2,17): error TS2307: Cannot find module '@mui/material/Box' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(3,20): error TS2307: Cannot find module '@mui/material/Drawer' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(4,20): error TS2307: Cannot find module '@mui/material/Button' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(5,65): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(7,42): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/components/property/drawer-filters.tsx(19,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/property/nomenclators-fields.tsx(2,18): error TS2307: Cannot find module '@mui/material/Grid' or its corresponding type declarations.
+src/components/property/nomenclators-fields.tsx(4,26): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/property/nomenclators-fields.tsx(5,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/components/property/nomenclators-fields.tsx(7,26): error TS2307: Cannot find module 'remeda' or its corresponding type declarations.
+src/components/property/nomenclators-fields.tsx(19,47): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/nomenclators-fields.tsx(20,61): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/nomenclators-fields.tsx(21,47): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/nomenclators-fields.tsx(24,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/property/nomenclators-fields.tsx(29,38): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/nomenclators-fields.tsx(39,45): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/nomenclators-fields.tsx(49,38): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/property/properties-table.tsx(1,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/property/properties-table.tsx(7,8): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/property/properties-table.tsx(8,35): error TS2307: Cannot find module '@mui/icons-material/KeyboardArrowDown' or its corresponding type declarations.
+src/components/property/properties-table.tsx(9,33): error TS2307: Cannot find module '@mui/icons-material/KeyboardArrowUp' or its corresponding type declarations.
+src/components/property/properties-table.tsx(25,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/property/properties-table.tsx(157,38): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/components/property/properties-table.tsx(157,51): error TS2322: Type '{ key: any; row: any; }' is not assignable to type 'RowProps'.
+  Property 'key' does not exist on type 'RowProps'.
+src/components/property/property-filter-form.tsx(3,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(4,18): error TS2307: Cannot find module '@mui/material/Grid' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(5,23): error TS2307: Cannot find module '@mui/material/TextField' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(6,20): error TS2307: Cannot find module '@mui/material/Button' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(7,22): error TS2307: Cannot find module '@mui/material/Checkbox' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(8,23): error TS2307: Cannot find module '@mui/material/FormGroup' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(9,30): error TS2307: Cannot find module '@mui/material/FormControlLabel' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(10,25): error TS2307: Cannot find module '@mui/material/FormControl' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(11,24): error TS2307: Cannot find module '@mui/material/Typography' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(12,30): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(13,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/components/property/property-filter-form.tsx(47,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/report/page.tsx(1,43): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/report/page.tsx(3,41): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/components/report/page.tsx(14,8): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/report/page.tsx(15,22): error TS2307: Cannot find module '@mui/icons-material/Menu' or its corresponding type declarations.
+src/components/report/page.tsx(16,23): error TS2307: Cannot find module '@mui/icons-material/Close' or its corresponding type declarations.
+src/components/report/page.tsx(22,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/report/pdf-viewer.tsx(2,32): error TS2307: Cannot find module '@react-pdf-viewer/core' or its corresponding type declarations.
+src/components/report/pdf-viewer.tsx(3,8): error TS2307: Cannot find module '@react-pdf-viewer/default-layout/lib/styles/index.css' or its corresponding type declarations.
+src/components/report/pdf-viewer.tsx(4,8): error TS2307: Cannot find module '@react-pdf-viewer/core/lib/styles/index.css' or its corresponding type declarations.
+src/components/report/pdf-viewer.tsx(5,37): error TS2307: Cannot find module '@react-pdf-viewer/default-layout' or its corresponding type declarations.
+src/components/report/pdf-viewer.tsx(6,21): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/report/pdf-viewer.tsx(16,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/report/report-header.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/report/report-header.tsx(2,24): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/components/report/report-header.tsx(3,83): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/components/report/report-header.tsx(4,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/components/report/report-header.tsx(23,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/report/report-header.tsx(44,22): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/lib/api/request.ts(1,70): error TS2307: Cannot find module 'axios' or its corresponding type declarations.
+src/lib/api/services/nomenclator-service/queries.ts(1,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/lib/api/services/property-service/queries.ts(1,39): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/lib/api/services/property-service/queries.ts(13,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/lib/api/services/report/queries.ts(1,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/lib/api/services/report/queries.ts(4,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/lib/hooks/use-local-storage.ts(1,26): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/lib/theme/index.ts(1,29): error TS2307: Cannot find module '@mui/material/styles' or its corresponding type declarations.
+src/lib/utils/property-search-params.ts(1,103): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/lib/utils/report-params.ts(1,68): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/main.tsx(1,28): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/main.tsx(2,28): error TS2307: Cannot find module 'react-dom/client' or its corresponding type declarations.
+src/main.tsx(3,46): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/main.tsx(4,50): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/main.tsx(5,31): error TS2307: Cannot find module '@mui/material/styles' or its corresponding type declarations.
+src/main.tsx(6,29): error TS2307: Cannot find module 'nuqs/adapters/react' or its corresponding type declarations.
+src/main.tsx(9,25): error TS2307: Cannot find module '@mui/material/CssBaseline' or its corresponding type declarations.
+src/main.tsx(31,16): error TS2664: Invalid module name in augmentation, module '@tanstack/react-router' cannot be found.
+src/main.tsx(38,3): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/__root.tsx(1,41): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/__root.tsx(2,40): error TS2307: Cannot find module '@tanstack/router-devtools' or its corresponding type declarations.
+src/routes/__root.tsx(3,36): error TS2307: Cannot find module '@tanstack/react-query-devtools' or its corresponding type declarations.
+src/routes/__root.tsx(11,7): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/__root.tsx(11,7): error TS2879: Using JSX fragments requires fragment factory 'React' to be in scope, but it could not be found.
+src/routes/_privates.tsx(1,41): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates.tsx(2,21): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/routes/_privates.tsx(11,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/home.lazy.tsx(1,24): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(2,17): error TS2307: Cannot find module '@mui/material/Box' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(3,18): error TS2307: Cannot find module '@mui/material/Card' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(4,18): error TS2307: Cannot find module '@mui/material/Grid' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(5,37): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(6,24): error TS2307: Cannot find module '@mui/material/Typography' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(7,33): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(8,50): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/home.lazy.tsx(19,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/home.lazy.tsx(64,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/map-search.lazy.tsx(1,37): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/map-search.lazy.tsx(8,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/map-search.lazy.tsx(8,10): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/map-search.lazy.tsx(8,45): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/map.lazy.tsx(1,50): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(2,26): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(3,56): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(4,55): error TS2307: Cannot find module '@mui/icons-material' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(5,24): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(6,26): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/routes/_privates/map.lazy.tsx(33,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/report.lazy.tsx(1,37): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(1,37): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(2,32): error TS2307: Cannot find module 'nuqs' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(3,46): error TS2307: Cannot find module '@mui/material' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(4,24): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(8,24): error TS2307: Cannot find module '@mui/icons-material/Search' or its corresponding type declarations.
+src/routes/_privates/search.lazy.tsx(20,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/statics-property.lazy.tsx(1,37): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/statics-property.lazy.tsx(8,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/statics-property.lazy.tsx(8,10): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/statics-property.lazy.tsx(8,52): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/statics.lazy.tsx(1,37): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/_privates/statics.lazy.tsx(8,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/_privates/statics.lazy.tsx(8,10): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/_privates/statics.lazy.tsx(8,42): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/routes/index.lazy.tsx(1,50): error TS2307: Cannot find module '@tanstack/react-router' or its corresponding type declarations.
+src/routes/index.lazy.tsx(2,20): error TS2307: Cannot find module '@mui/material/Button' or its corresponding type declarations.
+src/routes/index.lazy.tsx(3,23): error TS2307: Cannot find module '@mui/material/TextField' or its corresponding type declarations.
+src/routes/index.lazy.tsx(4,19): error TS2307: Cannot find module '@mui/material/Paper' or its corresponding type declarations.
+src/routes/index.lazy.tsx(5,18): error TS2307: Cannot find module '@mui/material/Grid' or its corresponding type declarations.
+src/routes/index.lazy.tsx(6,17): error TS2307: Cannot find module '@mui/material/Box' or its corresponding type declarations.
+src/routes/index.lazy.tsx(7,24): error TS2307: Cannot find module '@mui/material/Typography' or its corresponding type declarations.
+src/routes/index.lazy.tsx(8,24): error TS2307: Cannot find module 'framer-motion' or its corresponding type declarations.
+src/routes/index.lazy.tsx(16,38): error TS2503: Cannot find namespace 'React'.
+src/routes/index.lazy.tsx(30,5): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/routes/index.lazy.tsx(79,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+vite.config.ts(1,36): error TS2307: Cannot find module 'node:url' or its corresponding type declarations.
+vite.config.ts(3,30): error TS2307: Cannot find module 'vite' or its corresponding type declarations.
+vite.config.ts(4,19): error TS2307: Cannot find module '@vitejs/plugin-react' or its corresponding type declarations.
+vite.config.ts(5,16): error TS2307: Cannot find module 'fs' or its corresponding type declarations.
+vite.config.ts(6,18): error TS2307: Cannot find module 'path' or its corresponding type declarations.
+vite.config.ts(7,27): error TS2307: Cannot find module 'child_process' or its corresponding type declarations.
+vite.config.ts(8,21): error TS2307: Cannot find module 'process' or its corresponding type declarations.
+vite.config.ts(9,36): error TS2307: Cannot find module '@tanstack/router-plugin/vite' or its corresponding type declarations.
+vite.config.ts(45,61): error TS2339: Property 'url' does not exist on type 'ImportMeta'.
+vite.config.ts(54,27): error TS7006: Parameter 'path' implicitly has an 'any' type.
