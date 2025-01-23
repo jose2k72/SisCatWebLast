@@ -1,0 +1,1 @@
+export const MAP_URL = 'https://visor.cadicconsultores.com/WebTileServer/';
