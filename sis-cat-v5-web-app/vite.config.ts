@@ -34,8 +34,11 @@ if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
 const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
     env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'https://localhost:5032';
 
+const BASE_PATH = '/SisCat5Web/';
+
 // https://vitejs.dev/config/
 export default defineConfig({
+    base: BASE_PATH,
     plugins: [
         react(),
         TanStackRouterVite(),
@@ -51,7 +54,7 @@ export default defineConfig({
                 target,
                 changeOrigin: true,
                 secure: false,
-                rewrite: (path) => path.replace(/^\/api/, '')
+                rewrite: (path) => path.replace(/^\/api/, BASE_PATH)
             }
         },
         port: 5173,
