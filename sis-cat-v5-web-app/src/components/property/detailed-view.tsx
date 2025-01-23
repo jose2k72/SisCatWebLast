@@ -127,7 +127,7 @@ export default function DetailedView({ id }: { id: number }) {
           />
         </Link>
         <Link
-          to={`/statics-property?SisCat=${detailedPreview?.codigoSisCat}&FiscalYearProperty=${detailedPreview?.annoFiscal}`}
+          to={`/statics-property?SisCat=${detailedPreview?.codigoSisCat}&FinalFiscalYear=${detailedPreview?.annoFiscal}`}
           style={{ textDecoration: 'none', width: isMobile ? '100%' : 'auto' }}
         >
           <Chip

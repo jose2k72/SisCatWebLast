@@ -1,33 +1,40 @@
-import { createLazyFileRoute, useNavigate } from '@tanstack/react-router'
+import { createLazyFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Button, Typography, Grid, Stack, Paper } from '@mui/material';
 import { Search, AddLocation, LocationDisabled } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { SaveIcon } from 'lucide-react';
-import MapPane, { addFence, removeFence, fetchData } from '../../components/map/components/MapPane';
-import useLocalStorage from '../../lib/hooks/use-local-storage';
+import MapPane, {
+  addFence,
+  removeFence,
+  fetchData,
+} from '@/components/map/components/MapPane';
+import { useLocalStorage } from 'usehooks-ts';
 
 export const Route = createLazyFileRoute('/_privates/map')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  const navigate = useNavigate();
-  const [isLoading, setIsLoading] = useState(false);
-  const [, setLocationIdentifiers] = useLocalStorage<number[]>('locationIdentifiers', []);
+  const navigate = useNavigate()
+  const [isLoading, setIsLoading] = useState(false)
+  const [, setLocationIdentifiers] = useLocalStorage<number[]>(
+    'locationIdentifiers',
+    [],
+  )
 
   const findLocationIds = async () => {
-    setIsLoading(true);
-    const ids = await fetchData();
+    setIsLoading(true)
+    const ids = await fetchData()
 
-    setIsLoading(false);
+    setIsLoading(false)
     if (!ids) {
-      alert('Error obteniendo las propiedades');
-      return;
+      alert('Error obteniendo las propiedades')
+      return
     }
-    setLocationIdentifiers(ids);
-    navigate({ to: '/map-search' });
-  };
+    setLocationIdentifiers(ids)
+    navigate({ to: '/map-search' })
+  }
 
   return (
     <Grid container sx={{ height: '100vh' }}>
@@ -86,5 +93,5 @@ function RouteComponent() {
         <MapPane />
       </Grid>
     </Grid>
-  );
+  )
 }

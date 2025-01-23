@@ -21,12 +21,14 @@ const IndexLazyImport = createFileRoute('/')()
 const PrivatesStaticsPropertyLazyImport = createFileRoute(
   '/_privates/statics-property',
 )()
-const PrivatesStaticsLazyImport = createFileRoute('/_privates/statics')()
 const PrivatesSearchLazyImport = createFileRoute('/_privates/search')()
 const PrivatesReportLazyImport = createFileRoute('/_privates/report')()
 const PrivatesMapSearchLazyImport = createFileRoute('/_privates/map-search')()
 const PrivatesMapLazyImport = createFileRoute('/_privates/map')()
 const PrivatesHomeLazyImport = createFileRoute('/_privates/home')()
+const PrivatesGroupStaticsLazyImport = createFileRoute(
+  '/_privates/group-statics',
+)()
 
 // Create/Update Routes
 
@@ -49,14 +51,6 @@ const PrivatesStaticsPropertyLazyRoute =
   } as any).lazy(() =>
     import('./routes/_privates/statics-property.lazy').then((d) => d.Route),
   )
-
-const PrivatesStaticsLazyRoute = PrivatesStaticsLazyImport.update({
-  id: '/statics',
-  path: '/statics',
-  getParentRoute: () => PrivatesRoute,
-} as any).lazy(() =>
-  import('./routes/_privates/statics.lazy').then((d) => d.Route),
-)
 
 const PrivatesSearchLazyRoute = PrivatesSearchLazyImport.update({
   id: '/search',
@@ -96,6 +90,14 @@ const PrivatesHomeLazyRoute = PrivatesHomeLazyImport.update({
   import('./routes/_privates/home.lazy').then((d) => d.Route),
 )
 
+const PrivatesGroupStaticsLazyRoute = PrivatesGroupStaticsLazyImport.update({
+  id: '/group-statics',
+  path: '/group-statics',
+  getParentRoute: () => PrivatesRoute,
+} as any).lazy(() =>
+  import('./routes/_privates/group-statics.lazy').then((d) => d.Route),
+)
+
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
@@ -113,6 +115,13 @@ declare module '@tanstack/react-router' {
       fullPath: ''
       preLoaderRoute: typeof PrivatesImport
       parentRoute: typeof rootRoute
+    }
+    '/_privates/group-statics': {
+      id: '/_privates/group-statics'
+      path: '/group-statics'
+      fullPath: '/group-statics'
+      preLoaderRoute: typeof PrivatesGroupStaticsLazyImport
+      parentRoute: typeof PrivatesImport
     }
     '/_privates/home': {
       id: '/_privates/home'
@@ -149,13 +158,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivatesSearchLazyImport
       parentRoute: typeof PrivatesImport
     }
-    '/_privates/statics': {
-      id: '/_privates/statics'
-      path: '/statics'
-      fullPath: '/statics'
-      preLoaderRoute: typeof PrivatesStaticsLazyImport
-      parentRoute: typeof PrivatesImport
-    }
     '/_privates/statics-property': {
       id: '/_privates/statics-property'
       path: '/statics-property'
@@ -169,22 +171,22 @@ declare module '@tanstack/react-router' {
 // Create and export the route tree
 
 interface PrivatesRouteChildren {
+  PrivatesGroupStaticsLazyRoute: typeof PrivatesGroupStaticsLazyRoute
   PrivatesHomeLazyRoute: typeof PrivatesHomeLazyRoute
   PrivatesMapLazyRoute: typeof PrivatesMapLazyRoute
   PrivatesMapSearchLazyRoute: typeof PrivatesMapSearchLazyRoute
   PrivatesReportLazyRoute: typeof PrivatesReportLazyRoute
   PrivatesSearchLazyRoute: typeof PrivatesSearchLazyRoute
-  PrivatesStaticsLazyRoute: typeof PrivatesStaticsLazyRoute
   PrivatesStaticsPropertyLazyRoute: typeof PrivatesStaticsPropertyLazyRoute
 }
 
 const PrivatesRouteChildren: PrivatesRouteChildren = {
+  PrivatesGroupStaticsLazyRoute: PrivatesGroupStaticsLazyRoute,
   PrivatesHomeLazyRoute: PrivatesHomeLazyRoute,
   PrivatesMapLazyRoute: PrivatesMapLazyRoute,
   PrivatesMapSearchLazyRoute: PrivatesMapSearchLazyRoute,
   PrivatesReportLazyRoute: PrivatesReportLazyRoute,
   PrivatesSearchLazyRoute: PrivatesSearchLazyRoute,
-  PrivatesStaticsLazyRoute: PrivatesStaticsLazyRoute,
   PrivatesStaticsPropertyLazyRoute: PrivatesStaticsPropertyLazyRoute,
 }
 
@@ -195,24 +197,24 @@ const PrivatesRouteWithChildren = PrivatesRoute._addFileChildren(
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
   '': typeof PrivatesRouteWithChildren
+  '/group-statics': typeof PrivatesGroupStaticsLazyRoute
   '/home': typeof PrivatesHomeLazyRoute
   '/map': typeof PrivatesMapLazyRoute
   '/map-search': typeof PrivatesMapSearchLazyRoute
   '/report': typeof PrivatesReportLazyRoute
   '/search': typeof PrivatesSearchLazyRoute
-  '/statics': typeof PrivatesStaticsLazyRoute
   '/statics-property': typeof PrivatesStaticsPropertyLazyRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '': typeof PrivatesRouteWithChildren
+  '/group-statics': typeof PrivatesGroupStaticsLazyRoute
   '/home': typeof PrivatesHomeLazyRoute
   '/map': typeof PrivatesMapLazyRoute
   '/map-search': typeof PrivatesMapSearchLazyRoute
   '/report': typeof PrivatesReportLazyRoute
   '/search': typeof PrivatesSearchLazyRoute
-  '/statics': typeof PrivatesStaticsLazyRoute
   '/statics-property': typeof PrivatesStaticsPropertyLazyRoute
 }
 
@@ -220,12 +222,12 @@ export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexLazyRoute
   '/_privates': typeof PrivatesRouteWithChildren
+  '/_privates/group-statics': typeof PrivatesGroupStaticsLazyRoute
   '/_privates/home': typeof PrivatesHomeLazyRoute
   '/_privates/map': typeof PrivatesMapLazyRoute
   '/_privates/map-search': typeof PrivatesMapSearchLazyRoute
   '/_privates/report': typeof PrivatesReportLazyRoute
   '/_privates/search': typeof PrivatesSearchLazyRoute
-  '/_privates/statics': typeof PrivatesStaticsLazyRoute
   '/_privates/statics-property': typeof PrivatesStaticsPropertyLazyRoute
 }
 
@@ -234,34 +236,34 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | ''
+    | '/group-statics'
     | '/home'
     | '/map'
     | '/map-search'
     | '/report'
     | '/search'
-    | '/statics'
     | '/statics-property'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | ''
+    | '/group-statics'
     | '/home'
     | '/map'
     | '/map-search'
     | '/report'
     | '/search'
-    | '/statics'
     | '/statics-property'
   id:
     | '__root__'
     | '/'
     | '/_privates'
+    | '/_privates/group-statics'
     | '/_privates/home'
     | '/_privates/map'
     | '/_privates/map-search'
     | '/_privates/report'
     | '/_privates/search'
-    | '/_privates/statics'
     | '/_privates/statics-property'
   fileRoutesById: FileRoutesById
 }
@@ -296,14 +298,18 @@ export const routeTree = rootRoute
     "/_privates": {
       "filePath": "_privates.tsx",
       "children": [
+        "/_privates/group-statics",
         "/_privates/home",
         "/_privates/map",
         "/_privates/map-search",
         "/_privates/report",
         "/_privates/search",
-        "/_privates/statics",
         "/_privates/statics-property"
       ]
+    },
+    "/_privates/group-statics": {
+      "filePath": "_privates/group-statics.lazy.tsx",
+      "parent": "/_privates"
     },
     "/_privates/home": {
       "filePath": "_privates/home.lazy.tsx",
@@ -323,10 +329,6 @@ export const routeTree = rootRoute
     },
     "/_privates/search": {
       "filePath": "_privates/search.lazy.tsx",
-      "parent": "/_privates"
-    },
-    "/_privates/statics": {
-      "filePath": "_privates/statics.lazy.tsx",
       "parent": "/_privates"
     },
     "/_privates/statics-property": {

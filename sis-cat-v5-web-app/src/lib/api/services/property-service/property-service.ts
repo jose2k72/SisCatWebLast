@@ -57,11 +57,11 @@ export class PropertyService {
     });
   };
 
-  public static readonly getMap = (mapParams: number[]): Promise<Property[]> => {
+  public static readonly getMapProperties = (ids: string): Promise<Property[]> => {
     return request({
-      url: PropertyEndpoints.getMap(),
+      url: PropertyEndpoints.getMapProperties(),
       method: 'POST',
-      data: mapParams,
+      data: { ids },
     });
   };
 }

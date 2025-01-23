@@ -11,9 +11,9 @@ import FormControl from '@mui/material/FormControl';
 import Typography from '@mui/material/Typography';
 import { Box, Divider } from '@mui/material';
 import { useQueryStates } from 'nuqs';
-import { propertySearchParams, PropertySearchParams } from '../../lib/utils/property-search-params';
+import { propertySearchParams, PropertySearchParams } from '@/lib/utils/property-search-params';
 import { NomenclatorsFields } from './nomenclators-fields';
-import { isNotEmpty } from '../../lib/utils/is-not-empty';
+import { isNotEmpty } from '@/lib/utils/is-not-empty';
 
 interface PropertiesFiltersFormProps {
   onClose: () => void;

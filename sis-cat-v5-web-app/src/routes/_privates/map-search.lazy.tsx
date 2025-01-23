@@ -1,3 +1,5 @@
+import MapSearchTable from '@/components/property/map-search-table';
+import Grid from '@mui/material/Grid';
 import { createLazyFileRoute } from '@tanstack/react-router'
 
 export const Route = createLazyFileRoute('/_privates/map-search')({
@@ -5,5 +7,11 @@ export const Route = createLazyFileRoute('/_privates/map-search')({
 })
 
 function RouteComponent() {
-  return <div>Error "/_privates/map-search"!</div>
+  return (
+    <Grid container sx={{ height: '100vh' }}>
+      <Grid item xs={12}>
+        <MapSearchTable />
+      </Grid>
+    </Grid>
+  );
 }

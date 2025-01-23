@@ -19,14 +19,13 @@ import { Circle, Icon } from "ol/style.js";
 import Feature from "ol/Feature.js";
 import { Draw } from "ol/interaction";
 import { Polygon } from "ol/geom";
+import { MAP_URL } from "@/environment";
 
 const WEB_MERCATOR_COORDINATE_SYSTEM_ID = "EPSG:4326";
 const geojsonObject = mapConfig.geojsonObject;
 let cartoMap: Map;
 
 let isfenceActive = false;
-// let mapServerBase = "http://76.233.87.163:60950/";
-const mapServerBase = "https://visor.cadicconsultores.com/WebTileServer/";
 const ortoName = "2024";
 
 let Fence: Draw;
@@ -35,7 +34,7 @@ const ortoLayer = new TileLayer({
   source: new OSM({
     maxZoom: 22,
     // este localhost : 7561 deberia venir de alguna configuracion y ademas en este en particular el nombre de la orto puede salir de un drop down
-    url: mapServerBase + "Tile/GetNamedECWTileFromUTM?z={z}&x={x}&y={y}&ortoName=" + ortoName + "&tileSize=256",
+    url: MAP_URL + "Tile/GetNamedECWTileFromUTM?z={z}&x={x}&y={y}&ortoName=" + ortoName + "&tileSize=256",
   }),
 });
 
@@ -43,7 +42,7 @@ const cartoFromPool = new TileLayer({
   source: new OSM({
     maxZoom: 22,
     // este localhost : 7561 deberia venir de alguna configuracion
-    url: mapServerBase + "Tile/GetCartoFromPool?z={z}&x={x}&y={y}&layerName=Cartografia&tileSize=256&filter=",
+    url: MAP_URL + "Tile/GetCartoFromPool?z={z}&x={x}&y={y}&layerName=Cartografia&tileSize=256&filter=",
   }),
 });
 
@@ -131,11 +130,11 @@ export async function fetchData() {
     const coordinatesStr =
       fenceFeature.getGeometry()?.getCoordinates()?.toString() ?? "";
 
-    //el layername es el nombre de la capa decartografica configurada,
-    //el layer es el id de la capa en la base de datos
-    //el fence es el poligono que se dibujo en el mapa
+    // el layername es el nombre de la capa decartografica configurada,
+    // el layer es el id de la capa en la base de datos
+    // el fence es el poligono que se dibujo en el mapa
     const response = await fetch(
-      "http://76.233.87.163:60950/Search/FindGeoElesFromLayerByFence?layerName=Cartografia&layer=24&fence=" + coordinatesStr,
+      MAP_URL + "Search/FindGeoElesFromLayerByFence?layerName=Cartografia&layer=24&fence=" + coordinatesStr,
       {
         method: "GET",
       }
@@ -144,7 +143,7 @@ export async function fetchData() {
       const result = await response.json();
       //aqui viene una lista de geoeleresult que son los elementos que estan dentro del poligono
 
-      return result.map((item: any) => item.LtnId as number)
+      return result.map((item: { LtnId: number }) => item.LtnId)
     }
   } catch (error) {
     console.error("Error fetching data:", error);

@@ -6,12 +6,13 @@ import Grid from '@mui/material/Grid'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { motion } from 'framer-motion'
+import { getImageUrl } from '@/lib/utils/get-image-url'
 
 export const Route = createLazyFileRoute('/')({
   component: HomeComponent,
 })
 
-function HomeComponent() {
+export function HomeComponent() {
   const navigate = useNavigate()
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -22,7 +23,7 @@ function HomeComponent() {
       data.get('username') === 'Admin' &&
       data.get('password') === 'password'
     ) {
-      navigate({ to: "/home" });
+      navigate({ to: '/home' })
     }
   }
 
@@ -77,7 +78,7 @@ function HomeComponent() {
               }}
             >
               <img
-                src="/logo.jpg"
+                src={getImageUrl("logo.jpg")}
                 alt="Escudo de Managua"
                 style={{
                   width: '100%',

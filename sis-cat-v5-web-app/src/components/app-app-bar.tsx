@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import { Link, useNavigate, useLocation } from '@tanstack/react-router';
 import { MapIcon, SearchIcon, GroupIcon } from 'lucide-react';
+import { getImageUrl } from '@/lib/utils/get-image-url';
 
 export function ResponsiveAppBar() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export function ResponsiveAppBar() {
           <Link to="/home">
             <Box sx={{ position: 'relative', width: 80, height: 40 }}>
               <img
-                src="/logo.jpg"
+                src={getImageUrl("logo.jpg")}
                 alt="Sis Cat Logo"
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />

@@ -23,7 +23,7 @@ export const client = (() => {
    * Makes an HTTP request using the provided Axios configuration options.
    *
    * @param {AxiosRequestConfig} options - The Axios request configuration options.
-   * @returns {Promise<any>} - A promise that resolves with the response data or rejects with an error object.
+   * @returns A promise that resolves with the response data or rejects with an error object.
    *
    * @example
    * ```typescript

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { PropertyService } from "./property-service";
 import { 
   SearchPropertiesParams, 
@@ -11,6 +11,7 @@ import {
 import { getPropertyQueryType } from "../../../utils/get-property-query-type";
 import { isNotEmpty } from "../../../utils/is-not-empty";
 import { useQueryStates } from "nuqs";
+import { useLocalStorage } from "usehooks-ts";
 
 export const PROPERTIES_QUERY_KEY = "PROPERTIES_QUERY_KEY";
 export const PROPERTY_PREVIEW_QUERY_KEY = "PROPERTY_PREVIEW_QUERY_KEY";
@@ -81,7 +82,7 @@ export function useProperties() {
  * fetch the data.
  *
  * @param {number} id - The ID of the property to fetch the preview for.
- * @returns {QueryObserverResult} The result of the query, including the
+ * @returns The result of the query, including the
  * property preview data, loading state, and error state.
  */
 export function usePropertyPreview(id: number) {
@@ -92,17 +93,43 @@ export function usePropertyPreview(id: number) {
 }
 
 /**
- * Custom hook to perform a mutation using the provided map parameters.
- *
- * This hook uses the `useMutation` hook from React Query to perform a mutation
- * that fetches map data from the `PropertyService`.
- *
- * @param {number[]} mapParams - An array of numbers representing the parameters for the map query.
- * @returns {UseMutationResult} The result of the mutation, including status and data.
+ * Custom hook to fetch map properties in batches using React Query's `useQueries`.
+ * 
+ * This hook retrieves location identifiers from local storage and divides them into batches.
+ * Each batch is then used to create a query to fetch map properties.
+ * 
+ * @returns {Array} An array of query results, each corresponding to a batch of location identifiers.
+ * 
+ * @example
+ * ```typescript
+ * const queries = useMapProperties();
+ * 
+ * queries.forEach(query => {
+ *   if (query.isSuccess) {
+ *     console.log(query.data);
+ *   }
+ * });
+ * ```
  */
-export function useMap(mapParams: number[]) {
-  return useMutation({
-    mutationKey: [MAP_QUERY_KEY],
-    mutationFn: () => PropertyService.getMap(mapParams),
+export function useMapProperties() {
+  const [locationLntdIds] = useLocalStorage<number[]>(
+    'locationIdentifiers',
+    [],
+  )
+  const batchSize = 100;
+
+  const queries = useQueries({
+    queries: Array.from({ length: Math.ceil(locationLntdIds.length / batchSize) }).map((_, index) => {
+      const start = index * batchSize;
+      const end = start + batchSize;
+      const batchIds = locationLntdIds.slice(start, end).join(',');
+      return {
+        queryKey: [MAP_QUERY_KEY, batchIds],
+        queryFn: () => PropertyService.getMapProperties(`(${batchIds})`),
+        enabled: isNotEmpty(batchIds),
+      };
+    }),
   });
+
+  return queries;
 }

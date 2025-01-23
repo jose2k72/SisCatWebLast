@@ -1,20 +1,19 @@
-import { motion } from 'framer-motion';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Grid from '@mui/material/Grid';
-import { CardContent, Button } from "@mui/material";
-import Typography from "@mui/material/Typography";
-import { MapIcon, Search } from 'lucide-react';
-import { useNavigate, createLazyFileRoute } from '@tanstack/react-router';
+import { motion } from 'framer-motion'
+import Box from '@mui/material/Box'
+import Card from '@mui/material/Card'
+import Grid from '@mui/material/Grid'
+import { CardContent, Button } from '@mui/material'
+import Typography from '@mui/material/Typography'
+import { MapIcon, Search } from 'lucide-react'
+import { useNavigate, createLazyFileRoute } from '@tanstack/react-router'
+import { getImageUrl } from '@/lib/utils/get-image-url'
 
 export const Route = createLazyFileRoute('/_privates/home')({
   component: HomePage,
 })
 
-
 export default function HomePage() {
-  const navigate = useNavigate();
-
+  const navigate = useNavigate()
   return (
     <Box
       sx={{
@@ -62,7 +61,7 @@ export default function HomePage() {
               }}
             >
               <img
-                src="/home.jpg"
+                src={getImageUrl("home.jpg")}
                 alt="Escudo de Managua"
                 style={{
                   width: '100%',
@@ -71,7 +70,12 @@ export default function HomePage() {
                 }}
               />
             </Box>
-            <Typography variant="h6" color="primary.main" align="center" sx={{ fontWeight: 600, mb: 2 }}>
+            <Typography
+              variant="h6"
+              color="primary.main"
+              align="center"
+              sx={{ fontWeight: 600, mb: 2 }}
+            >
               Alcaldía de Managua
             </Typography>
           </Grid>
@@ -104,7 +108,9 @@ export default function HomePage() {
                 Bienvenidos
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-                Acceda a información detallada sobre propiedades, realice trámites y consulte datos relacionados con el catastro municipal de Managua.
+                Acceda a información detallada sobre propiedades, realice
+                trámites y consulte datos relacionados con el catastro municipal
+                de Managua.
               </Typography>
               <Grid container spacing={2} justifyContent="center">
                 <Grid item>
@@ -135,7 +141,5 @@ export default function HomePage() {
         </Grid>
       </Card>
     </Box>
-  );
+  )
 }
-
-
