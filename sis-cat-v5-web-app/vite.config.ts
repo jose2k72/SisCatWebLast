@@ -55,7 +55,7 @@ export default defineConfig({
                 changeOrigin: true,
                 secure: false,
                 rewrite: (path) => {
-                    const asd = path.replace(/^\/api/, BASE_PATH);
+                    const asd = path.replace(/^\/api/, '');
                     console.log(asd);
                     return asd;
                 }

@@ -1,5 +1,7 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 
+export const BASE_API_URL = '/api' + import.meta.env.BASE_URL;
+
 /**
  * A singleton instance of an Axios client configured with default headers.
  * 
