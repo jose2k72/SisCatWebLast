@@ -5,5 +5,5 @@ export const PropertyEndpoints = {
   searchByPropietario: () => "/api/Property/propietario",
   searchByContribuyenteOrPropietario: () => "/api/Property/propietario-contribuyente",
   getPropertyById: (id: number) => `/api/Property/properties/${id}`,
-  getMap: () => "/api/Property/Map",
+  getMapProperties: () => "/api/Property/Map",
 };
