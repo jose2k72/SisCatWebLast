@@ -48,3 +48,5 @@ export default tseslint.config({
   },
 })
 ```
+TODO: Mejorar siguiente documentación
+Para hostear el projecto en un path específico del dominio(esta es una necesidad por ejemplo si tienes el sitio del api hosteado como uno de los tantos sitios de un mismo website en IIS para el cual le agregas un alias name), debes tener presente en el vite.config.ts, src/environment, 

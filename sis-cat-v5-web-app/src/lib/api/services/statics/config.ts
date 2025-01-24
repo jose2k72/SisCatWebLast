@@ -1,4 +1,3 @@
-import { BASE_API_URL } from "../../request";
 
 /**
  * A collection of endpoint functions for the Statics service.
@@ -6,14 +5,14 @@ import { BASE_API_URL } from "../../request";
  */
 export const StaticsEndpoints = {
     // Statics group endpoints
-    getStaticsGroupIBI: () => BASE_API_URL + "Statics/IBI",
-    getStaticsGroupDeudas: () => BASE_API_URL + "Statics/Deudas",
-    getCBUTerrenoHelp: () => BASE_API_URL + "Statics/GetCBUTerrenoHelp",
-    getCBUEdifHelp: () => BASE_API_URL + "Statics/GetCBUEdifHelp",
+    getStaticsGroupIBI: () => "/api/Statics/IBI",
+    getStaticsGroupDeudas: () => "/api/Statics/Deudas",
+    getCBUTerrenoHelp: () => "/api/Statics/GetCBUTerrenoHelp",
+    getCBUEdifHelp: () => "/api/Statics/GetCBUEdifHelp",
 
     // Statics property endpoints
-    getPropiedadIBI: () => BASE_API_URL + "Statics/GetPropiedadIBI",
-    getPropiedadDeudas: () => BASE_API_URL + "Statics/GetPropiedadDeudas",
-    getPropiedadCatastrales: () => BASE_API_URL + "Statics/GetPropiedadCatastrales",
-    getPropiedadEvolucionCBU: () => BASE_API_URL + "Statics/GetPropiedadEvolucionCBU",
+    getPropiedadIBI: () => "/api/Statics/GetPropiedadIBI",
+    getPropiedadDeudas: () => "/api/Statics/GetPropiedadDeudas",
+    getPropiedadCatastrales: () => "/api/Statics/GetPropiedadCatastrales",
+    getPropiedadEvolucionCBU: () => "/api/Statics/GetPropiedadEvolucionCBU",
   };

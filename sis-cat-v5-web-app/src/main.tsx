@@ -17,7 +17,7 @@ const queryClient = new QueryClient({
   }
 });
 
-console.log(import.meta.env.BASE_URL);
+console.log('base url:', import.meta.env.BASE_URL);
 const router = createRouter({
    routeTree,
    basepath: import.meta.env.BASE_URL,

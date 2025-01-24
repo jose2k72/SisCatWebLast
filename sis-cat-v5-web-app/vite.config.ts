@@ -33,10 +33,11 @@ if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
 
 const BASE_PATH = '/SisCat5Web';
 
-const target = env.NODE_ENV === 'production'
+const target = `https://visor.cadicconsultores.com${BASE_PATH}`;
+/* const target = env.NODE_ENV === 'production'
     ? `https://visor.cadicconsultores.com${BASE_PATH}`
     : env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
-    env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'https://localhost:5032';
+    env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'https://localhost:5032'; */
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -56,7 +57,7 @@ export default defineConfig({
                 target,
                 changeOrigin: true,
                 secure: false,
-                rewrite: (path) => path.replace(/^\/api/, '')
+                rewrite: (path) => path.replace(/^\/api/, ''),
             }
         },
         port: 5173,
