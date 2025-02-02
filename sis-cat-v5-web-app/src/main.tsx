@@ -17,6 +17,8 @@ const queryClient = new QueryClient({
   }
 });
 
+console.log(window.location.origin, window.location.pathname);
+
 console.log('base url:', import.meta.env.BASE_URL);
 const router = createRouter({
    routeTree,

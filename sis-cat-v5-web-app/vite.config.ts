@@ -52,14 +52,6 @@ export default defineConfig({
         }
     },
     server: {
-        proxy: {
-            '^/api': {
-                target,
-                changeOrigin: true,
-                secure: false,
-                rewrite: (path) => path.replace(/^\/api/, ''),
-            }
-        },
         https: {
             key: fs.readFileSync(keyFilePath),
             cert: fs.readFileSync(certFilePath),
