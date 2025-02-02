@@ -7,6 +7,7 @@ import { NuqsAdapter } from 'nuqs/adapters/react'
 import { routeTree } from './routeTree.gen.ts'
 import theme from './lib/theme';
 import CssBaseline from '@mui/material/CssBaseline';
+import { getBasePath } from './lib/utils/api.ts';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,12 +18,12 @@ const queryClient = new QueryClient({
   }
 });
 
-console.log(window.location.origin, window.location.pathname);
+const basePath = getBasePath();
+console.log('main basepath', basePath);
 
-console.log('base url:', import.meta.env.BASE_URL);
 const router = createRouter({
    routeTree,
-   basepath: import.meta.env.BASE_URL,
+   basepath: basePath,
    context: {
        queryClient,
    },

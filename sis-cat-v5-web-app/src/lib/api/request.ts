@@ -1,10 +1,7 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import { getBasePath } from "../utils/api";
 
-// Obtener la primera parte del pathname que indica el nombre del sitio
-const basePath = window.location.pathname.split('/')[1] ? `/${window.location.pathname.split('/')[1]}` : '';
-
-console.log('basePath', basePath)
-export const BASE_API_URL = `${window.location.origin}${basePath}`;
+export const BASE_API_URL = `${window.location.origin}${getBasePath()}`;
 
 /**
  * A singleton instance of an Axios client configured with default headers.

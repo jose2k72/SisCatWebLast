@@ -1,18 +1,18 @@
 
 /**
  * A collection of endpoint functions for the Statics service.
- * Each function returns the corresponding API endpoint URL as a string.
+ * Each function returns the corresponding endpoint URL as a string.
  */
 export const StaticsEndpoints = {
     // Statics group endpoints
-    getStaticsGroupIBI: () => "/api/Statics/IBI",
-    getStaticsGroupDeudas: () => "/api/Statics/Deudas",
-    getCBUTerrenoHelp: () => "/api/Statics/GetCBUTerrenoHelp",
-    getCBUEdifHelp: () => "/api/Statics/GetCBUEdifHelp",
+    getStaticsGroupIBI: () => "/Statics/IBI",
+    getStaticsGroupDeudas: () => "/Statics/Deudas",
+    getCBUTerrenoHelp: () => "/Statics/GetCBUTerrenoHelp",
+    getCBUEdifHelp: () => "/Statics/GetCBUEdifHelp",
 
     // Statics property endpoints
-    getPropiedadIBI: () => "/api/Statics/GetPropiedadIBI",
-    getPropiedadDeudas: () => "/api/Statics/GetPropiedadDeudas",
-    getPropiedadCatastrales: () => "/api/Statics/GetPropiedadCatastrales",
-    getPropiedadEvolucionCBU: () => "/api/Statics/GetPropiedadEvolucionCBU",
+    getPropiedadIBI: () => "/Statics/GetPropiedadIBI",
+    getPropiedadDeudas: () => "/Statics/GetPropiedadDeudas",
+    getPropiedadCatastrales: () => "/Statics/GetPropiedadCatastrales",
+    getPropiedadEvolucionCBU: () => "/Statics/GetPropiedadEvolucionCBU",
   };

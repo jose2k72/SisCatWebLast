@@ -3,5 +3,5 @@
  * Each function returns the corresponding API endpoint URL as a string.
  */
 export const ReportEndpoints = {
-    generateReport: () => "/api/Report/generate",
+    generateReport: () => "/Report/generate",
   };
