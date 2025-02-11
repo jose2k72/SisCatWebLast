@@ -51,9 +51,9 @@ export function ResponsiveAppBar() {
           </Button>
           <Button
             component={Link}
-            to="/statics"
+            to="/group-statics"
             startIcon={<GroupIcon />}
-            sx={buttonStyle(location.pathname === '/statics')}
+            sx={buttonStyle(location.pathname === '/group-statics')}
           >
             Estadísticas Grupales
           </Button>

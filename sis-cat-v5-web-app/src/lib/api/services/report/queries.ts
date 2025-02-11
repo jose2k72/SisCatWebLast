@@ -44,5 +44,6 @@ export function useGeneratePdf() {
     queryKey: [REPORT_QUERY_KEY, rptName, annoFiscal, siscatcode],
     queryFn: generateReport,
     enabled: !!rptName && !!siscatcode && !!annoFiscal,
+    select: (data) => data.fileName,
   });
 }

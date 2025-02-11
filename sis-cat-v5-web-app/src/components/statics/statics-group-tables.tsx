@@ -33,11 +33,11 @@ export function GroupStaticsTable() {
     },
     {
       name: "Evolución del C.B.U de Terreno",
-      columns: ['Orden', 'Cantidad', 'CBU'],
+      columns: ['Cantidad', 'CBU'],
     },
     {
       name: "Evolución de Edificación",
-      columns: ['Orden', 'Cantidad', 'CBU'],
+      columns: ['Cantidad', 'CBU'],
     },
   ];
 

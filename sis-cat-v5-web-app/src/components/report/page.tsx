@@ -16,6 +16,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { useGeneratePdf } from '../../lib/api/services/report/queries';
 import { PdfViewer } from './pdf-viewer';
+import { BASE_API_URL } from '@/lib/api/request';
 
 function LoadingSpinner() {
   return (
@@ -109,7 +110,7 @@ function ReportContent() {
               <LoadingSpinner />
             ) : fileName ? (
               <Box sx={{ flex: 1, overflow: 'hidden' }}>
-                <PdfViewer fileUrl={`/Report/download/${fileName}`} />
+                <PdfViewer fileUrl={`${BASE_API_URL}/Report/download/${fileName}`} />
               </Box>
             ) : (
               <Box display="flex" justifyContent="center" alignItems="center" height="100%">

@@ -71,7 +71,6 @@ export function useStaticsGroupsQueries(params: StaticsGroupSearchParams) {
         select: (data: clsCBUEdifHelpInfo[]) => data
         .sort((a, b) => a.orden - b.orden)
         .map((item) => ({
-          'Orden': item.orden.toString(),
           'Cantidad': item.cantidad,
           'CBU': item.cbu,
         })),
@@ -82,7 +81,6 @@ export function useStaticsGroupsQueries(params: StaticsGroupSearchParams) {
         select: (data: clsCBUEdifHelpInfo[]) => data
         .sort((a, b) => a.orden - b.orden)
         .map((item) => ({
-          'Orden': item.orden.toString(),
           'Cantidad': item.cantidad,
           'CBU': item.cbu,
         })),
