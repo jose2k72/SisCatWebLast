@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{AB081030-910D-43D6-93FD-AF03B49E0C69}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SCN5.Reports</RootNamespace>
+    <AssemblyName>SCN5.Reports</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Telerik.Reporting, Version=17.0.23.118, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
+      <Private>True</Private>
+      <SpecificVersion>True</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ReportCatalog\SiscatSubReportCatalog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCatalog\SiscatSubReportCatalog.Designer.cs">
+      <DependentUpon>SiscatSubReportCatalog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportCatalog\SiscatReportCatalog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCatalog\SiscatReportCatalog.Designer.cs">
+      <DependentUpon>SiscatReportCatalog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportCatalog\ReportCatalog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCatalog\ReportCatalog.Designer.cs">
+      <DependentUpon>ReportCatalog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.Designer.cs">
+      <DependentUpon>rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptInmueble_6_.Años.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptInmueble_6_.Años.Designer.cs">
+      <DependentUpon>rptInmueble_6_.Años.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptMora_Deudas_Por_Propiedad.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportFinanciero\rptMora_Deudas_Por_Propiedad.Designer.cs">
+      <DependentUpon>rptMora_Deudas_Por_Propiedad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\PropietariosPredios.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\PropietariosPredios.Designer.cs">
+      <DependentUpon>PropietariosPredios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidadoManzana.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidadoManzana.Designer.cs">
+      <DependentUpon>rptConsolidadoManzana.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidadoMaquinarias.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidadoMaquinarias.Designer.cs">
+      <DependentUpon>rptConsolidadoMaquinarias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidado_Barrio.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptConsolidado_Barrio.Designer.cs">
+      <DependentUpon>rptConsolidado_Barrio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptEdificaciones.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptEdificaciones.Designer.cs">
+      <DependentUpon>rptEdificaciones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMaquinarias.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMaquinarias.Designer.cs">
+      <DependentUpon>rptMaquinarias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMejorasEdificaciones.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMejorasEdificaciones.Designer.cs">
+      <DependentUpon>rptMejorasEdificaciones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMejorasTerreno.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptMejorasTerreno.Designer.cs">
+      <DependentUpon>rptMejorasTerreno.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptPropiedades.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptPropiedades.Designer.cs">
+      <DependentUpon>rptPropiedades.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptPropiedad.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptPropiedad.Designer.cs">
+      <DependentUpon>rptPropiedad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptViasColindantes.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptViasColindantes.Designer.cs">
+      <DependentUpon>rptViasColindantes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportGeneral\rptZonasRurales.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\rptZonasRurales.Designer.cs">
+      <DependentUpon>rptZonasRurales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportManager.cs" />
+    <Compile Include="ReportNotifications\rptNotificacion2Year.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacion2Year.Designer.cs">
+      <DependentUpon>rptNotificacion2Year.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacion2Year1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptNotificacion2Year.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacionIBIA10.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacionIBIA10.Designer.cs">
+      <DependentUpon>rptNotificacionIBIA10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacionIBIA101.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptNotificacionIBIA10.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacionMultiplesIBIA10.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportNotifications\rptNotificacionMultiplesIBIA10.Designer.cs">
+      <DependentUpon>rptNotificacionMultiplesIBIA10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportNotifications\rptPredioIndemnizacion.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportNotifications\rptPredioIndemnizacion.Designer.cs">
+      <DependentUpon>rptPredioIndemnizacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportProvider.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="images\ALMA Logo 2022.png" />
+    <Content Include="images\Arbolito.png" />
+    <Content Include="images\Arbolito96dpi.png" />
+    <Content Include="images\Arbolito96dpi_140pc.bmp" />
+    <Content Include="images\Arbolito96dpi_140pc.png" />
+    <Content Include="images\Arbolito96dpi_80pc.png" />
+    <Content Include="images\Bloqueado DISUP.png" />
+    <Content Include="images\Disup.bmp" />
+    <Content Include="images\EnTramite96dpi_140pc.png" />
+    <Content Include="images\EnTramiteDIRAC.bmp" />
+    <Content Include="images\EnTramiteDIRAC.PNG" />
+    <Content Include="images\Image1.bmp" />
+    <Content Include="images\Logo ALMA Managua 2025.png" />
+    <Content Include="images\logo1.png" />
+    <Content Include="images\logo2.png" />
+    <Content Include="images\logo3.png" />
+    <Content Include="images\logo4.png" />
+    <Content Include="images\logo_2022-10-10_20-48-35.jpg" />
+    <Content Include="images\photo_2024-09-21_16-00-49.jpg" />
+    <None Include="images\pictureBox1.Value.gif" />
+    <None Include="images\Picture1.Value.png" />
+    <None Include="Resources\Image2.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCatalog\SiscatSubReportCatalog.resx">
+      <DependentUpon>SiscatSubReportCatalog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCatalog\SiscatReportCatalog.resx">
+      <DependentUpon>SiscatReportCatalog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCatalog\ReportCatalog.resx">
+      <DependentUpon>ReportCatalog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.resx">
+      <DependentUpon>rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportFinanciero\rptInmueble_6_.Años.resx">
+      <DependentUpon>rptInmueble_6_.Años.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportFinanciero\rptMora_Deudas_Por_Propiedad.resx">
+      <DependentUpon>rptMora_Deudas_Por_Propiedad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\PropietariosPredios.resx">
+      <DependentUpon>PropietariosPredios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptConsolidadoManzana.resx">
+      <DependentUpon>rptConsolidadoManzana.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptConsolidadoMaquinarias.resx">
+      <DependentUpon>rptConsolidadoMaquinarias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptConsolidado_Barrio.resx">
+      <DependentUpon>rptConsolidado_Barrio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptEdificaciones.resx">
+      <DependentUpon>rptEdificaciones.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptMaquinarias.resx">
+      <DependentUpon>rptMaquinarias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptMejorasEdificaciones.resx">
+      <DependentUpon>rptMejorasEdificaciones.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptMejorasTerreno.resx">
+      <DependentUpon>rptMejorasTerreno.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptPropiedades.resx">
+      <DependentUpon>rptPropiedades.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptPropiedad.resx">
+      <DependentUpon>rptPropiedad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptViasColindantes.resx">
+      <DependentUpon>rptViasColindantes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\rptZonasRurales.resx">
+      <DependentUpon>rptZonasRurales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportNotifications\rptNotificacion2Year.resx">
+      <DependentUpon>rptNotificacion2Year.cs</DependentUpon>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>rptNotificacion2Year1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportNotifications\rptNotificacionIBIA10.resx">
+      <DependentUpon>rptNotificacionIBIA10.cs</DependentUpon>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>rptNotificacionIBIA101.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportNotifications\rptNotificacionMultiplesIBIA10.resx">
+      <DependentUpon>rptNotificacionMultiplesIBIA10.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportNotifications\rptPredioIndemnizacion.resx">
+      <DependentUpon>rptPredioIndemnizacion.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

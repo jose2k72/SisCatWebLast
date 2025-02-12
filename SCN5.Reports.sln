@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34616.47
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{F9C22B6C-8F1B-4FBF-8E21-E1B41F7454CA}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\NuGet.Config = .nuget\NuGet.Config
+		.nuget\NuGet.exe = .nuget\NuGet.exe
+		.nuget\NuGet.targets = .nuget\NuGet.targets
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{A2825703-BC63-4828-9258-A111A1D6ECF5}"
+	ProjectSection(SolutionItems) = preProject
+		README.txt = README.txt
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCN5.Reports", "SCN5.ReportsLibrary\SCN5.Reports.csproj", "{AB081030-910D-43D6-93FD-AF03B49E0C69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCN5.ReportWindowsForm", "SCN5.ReportWindowsForm\SCN5.ReportWindowsForm.csproj", "{0118264D-5F05-4AE7-973B-30360AB3BFD9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCN5.ReportExporterConsoleApp", "SCN5.ReportExporterConsoleApp\SCN5.ReportExporterConsoleApp.csproj", "{C1A56DCF-9B84-4749-BBC9-8C5E083E819E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NET8", "NET8", "{2A151927-F1AB-4545-9744-B7EF958B5A49}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCN5.Reports", "NET8\SCN5.Reports\SCN5.Reports.csproj", "{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CSharp.Net7.Html5IntegrationDemo", "NET8\Html5IntegrationDemo\CSharp.Net7.Html5IntegrationDemo.csproj", "{9129A421-4767-4094-82F6-84A907A2E30F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB081030-910D-43D6-93FD-AF03B49E0C69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB081030-910D-43D6-93FD-AF03B49E0C69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB081030-910D-43D6-93FD-AF03B49E0C69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB081030-910D-43D6-93FD-AF03B49E0C69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0118264D-5F05-4AE7-973B-30360AB3BFD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0118264D-5F05-4AE7-973B-30360AB3BFD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0118264D-5F05-4AE7-973B-30360AB3BFD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0118264D-5F05-4AE7-973B-30360AB3BFD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1A56DCF-9B84-4749-BBC9-8C5E083E819E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1A56DCF-9B84-4749-BBC9-8C5E083E819E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1A56DCF-9B84-4749-BBC9-8C5E083E819E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1A56DCF-9B84-4749-BBC9-8C5E083E819E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9129A421-4767-4094-82F6-84A907A2E30F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9129A421-4767-4094-82F6-84A907A2E30F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9129A421-4767-4094-82F6-84A907A2E30F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9129A421-4767-4094-82F6-84A907A2E30F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B4B1F5BB-5E19-416B-A585-AB1BE933A0CA} = {2A151927-F1AB-4545-9744-B7EF958B5A49}
+		{9129A421-4767-4094-82F6-84A907A2E30F} = {2A151927-F1AB-4545-9744-B7EF958B5A49}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CB7F2D54-B568-447B-B70F-BFD4EA6F4B5C}
+	EndGlobalSection
+EndGlobal

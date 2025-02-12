@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="txtSujetoPasivo.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>False</value>
+  </metadata>
+  <data name="htmlTextBox1.Value" xml:space="preserve">
+    <value>El IBI puede pagarse en cajas de Recaudación Centro Cívico Edif.”F", Delegaciones Distritales, Cajas en SERVIGOB que citan de Plaza Inter. 1 ½&amp;nbsp;c. N. a través de Internet a&amp;nbsp;&amp;nbsp; &amp;lt;&lt;a href="https://pagos.managua.gob.ni/"&gt;https://pagos.managua.gob.ni/&lt;/a&gt;&amp;gt;&amp;nbsp; &amp;nbsp;y Telepagos con:&amp;nbsp;&amp;nbsp; BAC Telf. 1-800-1524,&amp;nbsp;FICOHSA Telf. 1-800-1122, BANPRO&amp;nbsp; Telf.1-800-1530. Para cualquier consulta llamar al&amp;nbsp;Telf. 2252-7604 ext. 1418,1419,1427</value>
+  </data>
+  <data name="textBox33.Value" xml:space="preserve">
+    <value>=Format("{0:N2}",
+   IIF(Fields.Valor_Catastral *0.8 - SCN5.Reports.rptNotificacion_IBI.Exencion(
+Fields.Monto_Beneficio_CasaHabitacion,Fields.Monto_Beneficio_Jubilado ,Fields.Monto_Beneficio_Propiedad) &lt; 0, 0, 
+Fields.Valor_Catastral *0.8 - SCN5.Reports.rptNotificacion_IBI.Exencion(
+Fields.Monto_Beneficio_CasaHabitacion,Fields.Monto_Beneficio_Jubilado ,Fields.Monto_Beneficio_Propiedad)))
+
+
+
+</value>
+  </data>
+  <metadata name="sqlDataSource1.ParameterValues" xml:space="preserve">
+    <value>{"@codigoSiscat":"1003_U511001048034","@annofiscal":"2023"}</value>
+  </metadata>
+  <data name="sqlDataSource1.SelectCommand" xml:space="preserve">
+    <value>SELECT [Id]
+      ,[CodigoSisCat]
+      ,[CodigoIneter]
+      ,[Catastrado]
+      ,[NAP]
+      ,[NCIneter]
+      ,[IdMarcaAgua]
+      ,[NombrePopular]
+      ,[Direccion_Comun]
+      ,[Ref_UsoPredominante]
+      ,[UsoPredominante]
+      ,[Ref_Origen_Avaluo]
+      ,[Procedencia]
+      ,[ObservacionesAlContribuyente]
+      ,[Finca]
+      ,[Tomo]
+      ,[Folio]
+      ,[Asiento]
+      ,[PNAP]
+      ,[Fechadquisicion]
+      ,[FechaInscripciON]
+      ,[NombrePropietario]
+      ,[NombreContribuyente]
+      ,[CEDULA_CONTRIB]
+      ,[RUC_CONTRIB]
+      ,[Cedula_PROPIET]
+      ,[RUC_PROPIET]
+      ,[Nombre_Apoderado]
+      ,[Cedula_Apoderado]
+      ,[Domicilio_Fiscal]
+      ,[TELEFONOS_CONTRIB]
+      ,[TELEFONOS_PROPIET]
+      ,[AnnoFiscal]
+      ,[Valor_Catastral]
+      ,[BaseImpositiva]
+      ,[Monto_Beneficio_CasaHabitacion]
+      ,[Monto_Beneficio_Jubilado]
+      ,[Porciento_Beneficio_Propiedad]
+      ,[Monto_Beneficio_Propiedad]
+      ,[IBI]
+      ,[ValorTerrenoNeto]
+      ,[ValorMejoras]
+      ,[ValorEdificaciones]
+      ,[ValorMejoras_Edificaciones]
+      ,[ValorCultivos]
+      ,[ValorMaquinarias]
+      ,[Superficie]
+      ,[Superficie_Edificada]
+      ,[AnnoFiscal1]
+      ,[ValorCatastral1]
+      ,[BaseImpositiva1]
+      ,[Monto_Beneficio_CasaHabitacion1]
+      ,[Monto_Beneficio_Jubilado1]
+      ,[Porciento_Beneficio_Propiedad1]
+      ,[Monto_Beneficio_Propiedad1]
+      ,[IBI1]
+      ,[ValorNeto1]
+      ,[ValorMejoras1]
+      ,[ValorEdificaciones1]
+      ,[ValorMejoras_Edifciaciones1]
+      ,[ValorCultivos1]
+      ,[ValorMaquinarias1]
+      ,Superficie1
+      ,[Superficie_Edificada1]
+      ,[AnnoFiscal2]
+      ,[ValorCatastral2]
+      ,[BaseImpositiva2]
+      ,[Monto_Beneficio_CasaHabitacion2]
+      ,[Monto_Beneficio_Jubilado2]
+      ,[Porciento_Beneficio_Propiedad2]
+      ,[Monto_Beneficio_Propiedad2]
+      ,[IBI2]
+      ,[ValorNeto2]
+      ,[ValorMejoras2]
+      ,[ValorEdificaciones2]
+      ,[ValorMejoras_Edifciaciones2]
+      ,[ValorCultivos2]
+      ,[ValorMaquinarias2]
+      ,[Superficie2]
+      ,[Superficie_Edificada2]
+      ,[Exenciones]
+      ,[Exenciones1]
+      ,[Exenciones2]
+      ,[ObservacionesInternas]
+      ,[ObservacionesInternas1]
+      ,[ObservacionesInternas2]
+      ,[CodigoSisCat_SCN4]
+      ,[TipoValoracion]
+      ,[esIndemnizacion]
+  FROM [SISCAT_V5].[dbo].[V_NOTIFICACION]
+  WHERE codigosiscat = @codigoSiscat AND annoFiscal =@annofiscal AND EsIndemnizacion = 0</value>
+  </data>
+  <metadata name="$this.ShowSnapGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+</root>
