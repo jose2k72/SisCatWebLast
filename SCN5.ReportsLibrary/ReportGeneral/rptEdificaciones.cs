@@ -23,7 +23,7 @@ namespace SCN5.Reports.ReportGeneral
             //
             InitializeComponent();
 
-            //ReportParam.SetVisibilityReportParameters(this);
+            ReportParam.SetVisibilityReportParameters(this);
             //Telerik.Reporting.InstanceReportSource reportSource1 = new Telerik.Reporting.InstanceReportSource();
 
             //reportSource1.ReportDocument = new rptMejorasEdificaciones();

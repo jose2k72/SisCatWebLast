@@ -22,7 +22,7 @@ namespace SCN5.Reports.ReportGeneral
             // Required for telerik Reporting designer support
             //
             InitializeComponent();
-            ReportParam.SetVisibilityReportParameters(this);
+            //ReportParam.SetVisibilityReportParameters(this);
             //this.Field47.Value = DateTime.Now.Day.ToString()+"/"+ DateTime.Now.Month + "/"+ DateTime.Now.Year;
 
         }

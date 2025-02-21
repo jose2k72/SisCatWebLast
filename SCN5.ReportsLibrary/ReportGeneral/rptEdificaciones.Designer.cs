@@ -2640,7 +2640,7 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox64.CanShrink = false;
             this.textBox64.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(9.499D), Telerik.Reporting.Drawing.Unit.Cm(0.138D));
             this.textBox64.Name = "textBox64";
-            this.textBox64.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.54D), Telerik.Reporting.Drawing.Unit.Cm(0.35D));
+            this.textBox64.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(2.84D), Telerik.Reporting.Drawing.Unit.Cm(0.35D));
             this.textBox64.Style.BackgroundColor = System.Drawing.Color.White;
             this.textBox64.Style.BorderColor.Default = System.Drawing.Color.Black;
             this.textBox64.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
