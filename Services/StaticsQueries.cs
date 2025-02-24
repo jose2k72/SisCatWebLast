@@ -295,7 +295,8 @@ namespace DapperQueries
             try
             {
                 var sqlQuery = string.Format(
-                            @"SELECT * FROM Vcalc_IBI I INNER JOIN PD_Propiedades P ON P.Id = I.IdPropiedad WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND P.EsIndemnizacion = 0"
+                            @"SELECT I.* FROM VCalc_IBI I INNER JOIN PD_Propiedades P ON P.Id = I.IdPropiedad 
+                              WHERE P.codigosiscat = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND ISNULL(P.EsIndemnizacion, 0) = 0"
                             , siscat, annoInicial, annoFinal);
                 return await this.ExecuteQueryAsync<VCalc_IBI>(sqlQuery, null);
             }
