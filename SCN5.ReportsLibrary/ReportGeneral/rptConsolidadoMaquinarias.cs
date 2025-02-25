@@ -24,6 +24,8 @@ namespace SCN5.Reports.ReportGeneral
             //
             InitializeComponent();
             ReportParam.SetVisibilityReportParameters(this);
+            //PrediosToFind= new List<VR_Predios>() { new VR_Predios() { IdPredio= 1841 , DisplayName= "1003_U511001048034(2016)" },
+            //    new VR_Predios(){ IdPredio= 1842 , DisplayName= "1003_U511001048034(2017)"} };
             this.ReportParameters["propiedades"].AvailableValues.DataSource = PrediosToFind;
 
             //

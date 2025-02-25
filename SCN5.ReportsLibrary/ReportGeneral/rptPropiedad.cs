@@ -21,8 +21,8 @@ namespace SCN5.Reports
             //
             InitializeComponent();
             ReportParam.SetVisibilityReportParameters(this);
-            this.ReportParameters["aCodigoSisCat"].Value = CodigoSiscat;
-            this.ReportParameters["annoFical"].Value = FiscalYear;
+            //this.ReportParameters["aCodigoSisCat"].Value = CodigoSiscat;
+            //this.ReportParameters["annoFical"].Value = FiscalYear;
             // entityDataSource1
             // 
 

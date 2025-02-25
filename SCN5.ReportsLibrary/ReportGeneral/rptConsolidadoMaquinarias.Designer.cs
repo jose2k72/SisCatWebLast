@@ -9,6 +9,7 @@ namespace SCN5.Reports.ReportGeneral
         /// </summary>
         private void InitializeComponent()
         {
+            Telerik.Reporting.Drawing.FormattingRule formattingRule1 = new Telerik.Reporting.Drawing.FormattingRule();
             Telerik.Reporting.Group group1 = new Telerik.Reporting.Group();
             Telerik.Reporting.Group group2 = new Telerik.Reporting.Group();
             Telerik.Reporting.ReportParameter reportParameter1 = new Telerik.Reporting.ReportParameter();
@@ -39,6 +40,7 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox3 = new Telerik.Reporting.TextBox();
             this.textBox5 = new Telerik.Reporting.TextBox();
             this.textBox9 = new Telerik.Reporting.TextBox();
+            this.objectDataSource1 = new Telerik.Reporting.ObjectDataSource();
             this.pageFooter = new Telerik.Reporting.PageFooterSection();
             this.textBox8 = new Telerik.Reporting.TextBox();
             this.Field13 = new Telerik.Reporting.TextBox();
@@ -68,7 +70,7 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox4 = new Telerik.Reporting.TextBox();
             this.textBox6 = new Telerik.Reporting.TextBox();
             this.textBox10 = new Telerik.Reporting.TextBox();
-            this.objectDataSource1 = new Telerik.Reporting.ObjectDataSource();
+            this.textBox45 = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // labelsGroupFooter
@@ -361,6 +363,12 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox9.StyleName = "Caption";
             this.textBox9.Value = "Num";
             // 
+            // objectDataSource1
+            // 
+            this.objectDataSource1.DataMember = "PrediosToFind";
+            this.objectDataSource1.DataSource = typeof(SCN5.Reports.ReportGeneral.rptConsolidadoMaquinarias);
+            this.objectDataSource1.Name = "objectDataSource1";
+            // 
             // pageFooter
             // 
             this.pageFooter.Height = Telerik.Reporting.Drawing.Unit.Inch(0.281D);
@@ -481,12 +489,13 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // reportHeader
             // 
-            this.reportHeader.Height = Telerik.Reporting.Drawing.Unit.Inch(0.819D);
+            this.reportHeader.Height = Telerik.Reporting.Drawing.Unit.Inch(1.3D);
             this.reportHeader.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.textBox7,
             this.Text3,
             this.Text6,
-            this.Line5});
+            this.Line5,
+            this.textBox45});
             this.reportHeader.Name = "reportHeader";
             // 
             // textBox7
@@ -797,11 +806,30 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox10.StyleName = "Data";
             this.textBox10.Value = "=Fields.IdMaquinaria";
             // 
-            // objectDataSource1
+            // textBox45
             // 
-            this.objectDataSource1.DataMember = "PrediosToFind";
-            this.objectDataSource1.DataSource = typeof(SCN5.Reports.ReportGeneral.rptConsolidadoMaquinarias);
-            this.objectDataSource1.Name = "objectDataSource1";
+            this.textBox45.CanGrow = false;
+            this.textBox45.CanShrink = false;
+            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
+            formattingRule1.Style.Visible = true;
+            this.textBox45.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
+            formattingRule1});
+            this.textBox45.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.114D), Telerik.Reporting.Drawing.Unit.Inch(1D));
+            this.textBox45.Name = "textBox45";
+            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox45.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox45.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox45.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox45.Style.Color = System.Drawing.Color.Black;
+            this.textBox45.Style.Font.Bold = true;
+            this.textBox45.Style.Font.Italic = false;
+            this.textBox45.Style.Font.Name = "Century";
+            this.textBox45.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox45.Style.Font.Strikeout = false;
+            this.textBox45.Style.Font.Underline = false;
+            this.textBox45.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox45.Style.Visible = false;
+            this.textBox45.Value = "No hay datos que mostrar ";
             // 
             // rptConsolidadoMaquinarias
             // 
@@ -931,5 +959,6 @@ namespace SCN5.Reports.ReportGeneral
         private Telerik.Reporting.TextBox textBox9;
         private Telerik.Reporting.TextBox textBox10;
         private Telerik.Reporting.ObjectDataSource objectDataSource1;
+        private Telerik.Reporting.TextBox textBox45;
     }
 }

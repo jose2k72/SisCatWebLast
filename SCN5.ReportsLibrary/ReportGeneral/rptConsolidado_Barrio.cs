@@ -17,8 +17,8 @@ namespace SCN5.Reports.ReportGeneral
             // Required for telerik Reporting designer support
             //
             InitializeComponent();
-            //BarriosId = new List<MZ_Barrios>() { new MZ_Barrios() { Id= 996 , Nombre= "LOMA LINDA (3)" },
-            //    new MZ_Barrios(){ Id= 917 , Nombre= "SECTOR NORTE ESTANCIA DE SANTO DOMINGO 1 (5)"} };
+            //BarriosId = new List<MZ_Barrios>() { new MZ_Barrios() { Id= 0 , Nombre= "a" },
+            //    new MZ_Barrios(){ Id= -1 , Nombre= "b"} };
             ReportParam.SetVisibilityReportParameters(this);
 
             this.ReportParameters["barrioIds"].AvailableValues.DataSource = BarriosId;

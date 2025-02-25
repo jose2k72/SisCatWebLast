@@ -10,6 +10,7 @@ namespace SCN5.Reports.ReportGeneral
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptConsolidadoManzana));
+            Telerik.Reporting.Drawing.FormattingRule formattingRule1 = new Telerik.Reporting.Drawing.FormattingRule();
             Telerik.Reporting.Group group1 = new Telerik.Reporting.Group();
             Telerik.Reporting.Group group2 = new Telerik.Reporting.Group();
             Telerik.Reporting.ReportParameter reportParameter1 = new Telerik.Reporting.ReportParameter();
@@ -22,6 +23,8 @@ namespace SCN5.Reports.ReportGeneral
             this.Field41 = new Telerik.Reporting.TextBox();
             this.Field6 = new Telerik.Reporting.TextBox();
             this.Text8 = new Telerik.Reporting.TextBox();
+            this.textBox6 = new Telerik.Reporting.TextBox();
+            this.textBox9 = new Telerik.Reporting.TextBox();
             this.Area8 = new Telerik.Reporting.GroupHeaderSection();
             this.Area7 = new Telerik.Reporting.GroupFooterSection();
             this.Text49 = new Telerik.Reporting.TextBox();
@@ -31,6 +34,8 @@ namespace SCN5.Reports.ReportGeneral
             this.Field39 = new Telerik.Reporting.TextBox();
             this.Field42 = new Telerik.Reporting.TextBox();
             this.Line1 = new Telerik.Reporting.Shape();
+            this.textBox5 = new Telerik.Reporting.TextBox();
+            this.textBox8 = new Telerik.Reporting.TextBox();
             this.Area6 = new Telerik.Reporting.GroupHeaderSection();
             this.Text17 = new Telerik.Reporting.TextBox();
             this.Text45 = new Telerik.Reporting.TextBox();
@@ -46,7 +51,6 @@ namespace SCN5.Reports.ReportGeneral
             this.Field5 = new Telerik.Reporting.TextBox();
             this.textBox1 = new Telerik.Reporting.TextBox();
             this.Line5 = new Telerik.Reporting.Shape();
-            this.Text6 = new Telerik.Reporting.TextBox();
             this.Area3 = new Telerik.Reporting.DetailSection();
             this.Field16 = new Telerik.Reporting.TextBox();
             this.Field20 = new Telerik.Reporting.TextBox();
@@ -58,15 +62,13 @@ namespace SCN5.Reports.ReportGeneral
             this.Field19 = new Telerik.Reporting.TextBox();
             this.Field9 = new Telerik.Reporting.TextBox();
             this.Field10 = new Telerik.Reporting.TextBox();
+            this.textBox4 = new Telerik.Reporting.TextBox();
             this.Area5 = new Telerik.Reporting.PageFooterSection();
             this.Field17 = new Telerik.Reporting.TextBox();
             this.Field3 = new Telerik.Reporting.TextBox();
             this.Text12 = new Telerik.Reporting.TextBox();
             this.Field13 = new Telerik.Reporting.TextBox();
             this.textBox3 = new Telerik.Reporting.TextBox();
-            this.reportHeaderSection1 = new Telerik.Reporting.ReportHeaderSection();
-            this.Text3 = new Telerik.Reporting.TextBox();
-            this.textBox2 = new Telerik.Reporting.TextBox();
             this.Area4 = new Telerik.Reporting.ReportFooterSection();
             this.Field43 = new Telerik.Reporting.TextBox();
             this.Field40 = new Telerik.Reporting.TextBox();
@@ -74,14 +76,14 @@ namespace SCN5.Reports.ReportGeneral
             this.Text2 = new Telerik.Reporting.TextBox();
             this.Field28 = new Telerik.Reporting.TextBox();
             this.Text1 = new Telerik.Reporting.TextBox();
-            this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
-            this.textBox4 = new Telerik.Reporting.TextBox();
-            this.textBox5 = new Telerik.Reporting.TextBox();
-            this.textBox6 = new Telerik.Reporting.TextBox();
             this.textBox7 = new Telerik.Reporting.TextBox();
-            this.textBox8 = new Telerik.Reporting.TextBox();
-            this.textBox9 = new Telerik.Reporting.TextBox();
             this.textBox10 = new Telerik.Reporting.TextBox();
+            this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
+            this.reportHeaderSection1 = new Telerik.Reporting.ReportHeaderSection();
+            this.Text6 = new Telerik.Reporting.TextBox();
+            this.Text3 = new Telerik.Reporting.TextBox();
+            this.textBox2 = new Telerik.Reporting.TextBox();
+            this.textBox45 = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Area9
@@ -240,6 +242,48 @@ namespace SCN5.Reports.ReportGeneral
             this.Text8.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
             this.Text8.Style.Visible = true;
             this.Text8.Value = "Resúmen de Distrito:";
+            // 
+            // textBox6
+            // 
+            this.textBox6.CanGrow = false;
+            this.textBox6.CanShrink = false;
+            this.textBox6.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(25.358D), Telerik.Reporting.Drawing.Unit.Cm(0.212D));
+            this.textBox6.Name = "textBox6";
+            this.textBox6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.396D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
+            this.textBox6.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox6.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox6.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox6.Style.Color = System.Drawing.Color.Black;
+            this.textBox6.Style.Font.Bold = true;
+            this.textBox6.Style.Font.Italic = false;
+            this.textBox6.Style.Font.Name = "Century";
+            this.textBox6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
+            this.textBox6.Style.Font.Strikeout = false;
+            this.textBox6.Style.Font.Underline = false;
+            this.textBox6.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
+            this.textBox6.Style.Visible = true;
+            this.textBox6.Value = "= Sum(Fields.SuperficieCalculo)";
+            // 
+            // textBox9
+            // 
+            this.textBox9.CanGrow = false;
+            this.textBox9.CanShrink = false;
+            this.textBox9.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(26.924D), Telerik.Reporting.Drawing.Unit.Cm(0.15D));
+            this.textBox9.Name = "textBox9";
+            this.textBox9.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
+            this.textBox9.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox9.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox9.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox9.Style.Color = System.Drawing.Color.Black;
+            this.textBox9.Style.Font.Bold = true;
+            this.textBox9.Style.Font.Italic = false;
+            this.textBox9.Style.Font.Name = "Century";
+            this.textBox9.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
+            this.textBox9.Style.Font.Strikeout = false;
+            this.textBox9.Style.Font.Underline = false;
+            this.textBox9.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
+            this.textBox9.Style.Visible = true;
+            this.textBox9.Value = "= Sum(Fields.Superficie_Edificada)";
             // 
             // Area8
             // 
@@ -407,6 +451,48 @@ namespace SCN5.Reports.ReportGeneral
             this.Line1.Style.LineWidth = Telerik.Reporting.Drawing.Unit.Point(1D);
             this.Line1.Style.Visible = true;
             // 
+            // textBox5
+            // 
+            this.textBox5.CanGrow = false;
+            this.textBox5.CanShrink = false;
+            this.textBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(25.4D), Telerik.Reporting.Drawing.Unit.Cm(0.157D));
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
+            this.textBox5.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox5.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox5.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox5.Style.Color = System.Drawing.Color.Black;
+            this.textBox5.Style.Font.Bold = true;
+            this.textBox5.Style.Font.Italic = false;
+            this.textBox5.Style.Font.Name = "Century";
+            this.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
+            this.textBox5.Style.Font.Strikeout = false;
+            this.textBox5.Style.Font.Underline = false;
+            this.textBox5.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
+            this.textBox5.Style.Visible = true;
+            this.textBox5.Value = "= Sum(Fields.SuperficieCalculo)";
+            // 
+            // textBox8
+            // 
+            this.textBox8.CanGrow = false;
+            this.textBox8.CanShrink = false;
+            this.textBox8.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(26.924D), Telerik.Reporting.Drawing.Unit.Cm(0.155D));
+            this.textBox8.Name = "textBox8";
+            this.textBox8.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
+            this.textBox8.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox8.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox8.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox8.Style.Color = System.Drawing.Color.Black;
+            this.textBox8.Style.Font.Bold = true;
+            this.textBox8.Style.Font.Italic = false;
+            this.textBox8.Style.Font.Name = "Century";
+            this.textBox8.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
+            this.textBox8.Style.Font.Strikeout = false;
+            this.textBox8.Style.Font.Underline = false;
+            this.textBox8.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
+            this.textBox8.Style.Visible = true;
+            this.textBox8.Value = "= Sum(Fields.Superficie_Edificada)";
+            // 
             // Area6
             // 
             this.Area6.Height = Telerik.Reporting.Drawing.Unit.Cm(2.009D);
@@ -423,8 +509,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Text21,
             this.Text30,
             this.Field5,
-            this.textBox1,
-            this.Line5});
+            this.textBox1});
             this.Area6.KeepTogether = false;
             this.Area6.Name = "Area6";
             this.Area6.PageBreak = Telerik.Reporting.PageBreak.Before;
@@ -706,7 +791,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // Line5
             // 
-            this.Line5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(0.423D), Telerik.Reporting.Drawing.Unit.Cm(0.171D));
+            this.Line5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(1.058D), Telerik.Reporting.Drawing.Unit.Cm(1.651D));
             this.Line5.Name = "Line5";
             this.Line5.ShapeType = new Telerik.Reporting.Drawing.Shapes.LineShape(Telerik.Reporting.Drawing.Shapes.LineDirection.EW);
             this.Line5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(30.057D), Telerik.Reporting.Drawing.Unit.Point(4D));
@@ -714,27 +799,6 @@ namespace SCN5.Reports.ReportGeneral
             this.Line5.Style.LineStyle = Telerik.Reporting.Drawing.LineStyle.Solid;
             this.Line5.Style.LineWidth = Telerik.Reporting.Drawing.Unit.Point(1D);
             this.Line5.Style.Visible = true;
-            // 
-            // Text6
-            // 
-            this.Text6.CanGrow = false;
-            this.Text6.CanShrink = false;
-            this.Text6.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(4.572D), Telerik.Reporting.Drawing.Unit.Cm(0.762D));
-            this.Text6.Name = "Text6";
-            this.Text6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(13.758D), Telerik.Reporting.Drawing.Unit.Cm(0.635D));
-            this.Text6.Style.BackgroundColor = System.Drawing.Color.White;
-            this.Text6.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.Text6.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.Text6.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
-            this.Text6.Style.Font.Bold = false;
-            this.Text6.Style.Font.Italic = false;
-            this.Text6.Style.Font.Name = "Century";
-            this.Text6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
-            this.Text6.Style.Font.Strikeout = false;
-            this.Text6.Style.Font.Underline = false;
-            this.Text6.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
-            this.Text6.Style.Visible = true;
-            this.Text6.Value = "CONSOLIDADO DE PARCELAS POR MANZANAS";
             // 
             // Area3
             // 
@@ -967,6 +1031,27 @@ namespace SCN5.Reports.ReportGeneral
             this.Field10.Style.Visible = true;
             this.Field10.Value = "= Fields.Superficie_Edificada";
             // 
+            // textBox4
+            // 
+            this.textBox4.CanGrow = false;
+            this.textBox4.CanShrink = false;
+            this.textBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(4.826D), Telerik.Reporting.Drawing.Unit.Cm(0D));
+            this.textBox4.Name = "textBox4";
+            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.677D), Telerik.Reporting.Drawing.Unit.Cm(0.423D));
+            this.textBox4.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox4.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox4.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox4.Style.Color = System.Drawing.Color.Black;
+            this.textBox4.Style.Font.Bold = false;
+            this.textBox4.Style.Font.Italic = false;
+            this.textBox4.Style.Font.Name = "Century";
+            this.textBox4.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
+            this.textBox4.Style.Font.Strikeout = false;
+            this.textBox4.Style.Font.Underline = false;
+            this.textBox4.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
+            this.textBox4.Style.Visible = true;
+            this.textBox4.Value = "= Fields.NCIneter +IIF(Fields.Catastrado = 1, \" [C]\", \" [NC]\")";
+            // 
             // Area5
             // 
             this.Area5.Height = Telerik.Reporting.Drawing.Unit.Cm(0.589D);
@@ -1088,57 +1173,6 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox3.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Top;
             this.textBox3.Style.Visible = true;
             this.textBox3.Value = "SisCatNET";
-            // 
-            // reportHeaderSection1
-            // 
-            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.75D);
-            this.reportHeaderSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
-            this.Text6,
-            this.Text3,
-            this.textBox2});
-            this.reportHeaderSection1.Name = "reportHeaderSection1";
-            // 
-            // Text3
-            // 
-            this.Text3.CanGrow = false;
-            this.Text3.CanShrink = false;
-            this.Text3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(9D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
-            this.Text3.Name = "Text3";
-            this.Text3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3D), Telerik.Reporting.Drawing.Unit.Inch(0.25D));
-            this.Text3.Style.BackgroundColor = System.Drawing.Color.White;
-            this.Text3.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.Text3.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.Text3.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
-            this.Text3.Style.Font.Bold = false;
-            this.Text3.Style.Font.Italic = false;
-            this.Text3.Style.Font.Name = "Century";
-            this.Text3.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
-            this.Text3.Style.Font.Strikeout = false;
-            this.Text3.Style.Font.Underline = false;
-            this.Text3.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
-            this.Text3.Style.Visible = true;
-            this.Text3.Value = "Dirección de Catastro Municipal";
-            // 
-            // textBox2
-            // 
-            this.textBox2.CanGrow = false;
-            this.textBox2.CanShrink = false;
-            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(9D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3D), Telerik.Reporting.Drawing.Unit.Inch(0.25D));
-            this.textBox2.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox2.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox2.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox2.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
-            this.textBox2.Style.Font.Bold = false;
-            this.textBox2.Style.Font.Italic = false;
-            this.textBox2.Style.Font.Name = "Century";
-            this.textBox2.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
-            this.textBox2.Style.Font.Strikeout = false;
-            this.textBox2.Style.Font.Underline = false;
-            this.textBox2.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
-            this.textBox2.Style.Visible = true;
-            this.textBox2.Value = "Alcaldía de Managua";
             // 
             // Area4
             // 
@@ -1284,77 +1318,6 @@ namespace SCN5.Reports.ReportGeneral
             this.Text1.Style.Visible = true;
             this.Text1.Value = "Total de Registros Procesados ..............";
             // 
-            // sqlDataSource1
-            // 
-            this.sqlDataSource1.ConnectionString = "CatalogReportConnectionString";
-            this.sqlDataSource1.Name = "sqlDataSource1";
-            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@annofiscal", System.Data.DbType.Int64, "= Parameters.annofiscal.Value"));
-            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@codigoSiscat", System.Data.DbType.String, "= Parameters.codigoSiscat.Value"));
-            this.sqlDataSource1.SelectCommand = resources.GetString("sqlDataSource1.SelectCommand");
-            // 
-            // textBox4
-            // 
-            this.textBox4.CanGrow = false;
-            this.textBox4.CanShrink = false;
-            this.textBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(4.826D), Telerik.Reporting.Drawing.Unit.Cm(0D));
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.677D), Telerik.Reporting.Drawing.Unit.Cm(0.423D));
-            this.textBox4.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox4.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox4.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox4.Style.Color = System.Drawing.Color.Black;
-            this.textBox4.Style.Font.Bold = false;
-            this.textBox4.Style.Font.Italic = false;
-            this.textBox4.Style.Font.Name = "Century";
-            this.textBox4.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
-            this.textBox4.Style.Font.Strikeout = false;
-            this.textBox4.Style.Font.Underline = false;
-            this.textBox4.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
-            this.textBox4.Style.Visible = true;
-            this.textBox4.Value = "= Fields.NCIneter +IIF(Fields.Catastrado = 1, \" [C]\", \" [NC]\")";
-            // 
-            // textBox5
-            // 
-            this.textBox5.CanGrow = false;
-            this.textBox5.CanShrink = false;
-            this.textBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(25.4D), Telerik.Reporting.Drawing.Unit.Cm(0.157D));
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
-            this.textBox5.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox5.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox5.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox5.Style.Color = System.Drawing.Color.Black;
-            this.textBox5.Style.Font.Bold = true;
-            this.textBox5.Style.Font.Italic = false;
-            this.textBox5.Style.Font.Name = "Century";
-            this.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
-            this.textBox5.Style.Font.Strikeout = false;
-            this.textBox5.Style.Font.Underline = false;
-            this.textBox5.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
-            this.textBox5.Style.Visible = true;
-            this.textBox5.Value = "= Sum(Fields.SuperficieCalculo)";
-            // 
-            // textBox6
-            // 
-            this.textBox6.CanGrow = false;
-            this.textBox6.CanShrink = false;
-            this.textBox6.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(25.358D), Telerik.Reporting.Drawing.Unit.Cm(0.212D));
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.396D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
-            this.textBox6.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox6.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox6.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox6.Style.Color = System.Drawing.Color.Black;
-            this.textBox6.Style.Font.Bold = true;
-            this.textBox6.Style.Font.Italic = false;
-            this.textBox6.Style.Font.Name = "Century";
-            this.textBox6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
-            this.textBox6.Style.Font.Strikeout = false;
-            this.textBox6.Style.Font.Underline = false;
-            this.textBox6.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
-            this.textBox6.Style.Visible = true;
-            this.textBox6.Value = "= Sum(Fields.SuperficieCalculo)";
-            // 
             // textBox7
             // 
             this.textBox7.CanGrow = false;
@@ -1376,48 +1339,6 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox7.Style.Visible = true;
             this.textBox7.Value = "= Sum(Fields.SuperficieCalculo)";
             // 
-            // textBox8
-            // 
-            this.textBox8.CanGrow = false;
-            this.textBox8.CanShrink = false;
-            this.textBox8.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(26.924D), Telerik.Reporting.Drawing.Unit.Cm(0.155D));
-            this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
-            this.textBox8.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox8.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox8.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox8.Style.Color = System.Drawing.Color.Black;
-            this.textBox8.Style.Font.Bold = true;
-            this.textBox8.Style.Font.Italic = false;
-            this.textBox8.Style.Font.Name = "Century";
-            this.textBox8.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
-            this.textBox8.Style.Font.Strikeout = false;
-            this.textBox8.Style.Font.Underline = false;
-            this.textBox8.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
-            this.textBox8.Style.Visible = true;
-            this.textBox8.Value = "= Sum(Fields.Superficie_Edificada)";
-            // 
-            // textBox9
-            // 
-            this.textBox9.CanGrow = false;
-            this.textBox9.CanShrink = false;
-            this.textBox9.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(26.924D), Telerik.Reporting.Drawing.Unit.Cm(0.15D));
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(1.354D), Telerik.Reporting.Drawing.Unit.Cm(0.317D));
-            this.textBox9.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox9.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox9.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox9.Style.Color = System.Drawing.Color.Black;
-            this.textBox9.Style.Font.Bold = true;
-            this.textBox9.Style.Font.Italic = false;
-            this.textBox9.Style.Font.Name = "Century";
-            this.textBox9.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
-            this.textBox9.Style.Font.Strikeout = false;
-            this.textBox9.Style.Font.Underline = false;
-            this.textBox9.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
-            this.textBox9.Style.Visible = true;
-            this.textBox9.Value = "= Sum(Fields.Superficie_Edificada)";
-            // 
             // textBox10
             // 
             this.textBox10.CanGrow = false;
@@ -1438,6 +1359,113 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox10.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
             this.textBox10.Style.Visible = true;
             this.textBox10.Value = "= Sum(Fields.Superficie_Edificada)";
+            // 
+            // sqlDataSource1
+            // 
+            this.sqlDataSource1.ConnectionString = "CatalogReportConnectionString";
+            this.sqlDataSource1.Name = "sqlDataSource1";
+            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@annofiscal", System.Data.DbType.Int64, "= Parameters.annofiscal.Value"));
+            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@codigoSiscat", System.Data.DbType.String, "= Parameters.codigoSiscat.Value"));
+            this.sqlDataSource1.SelectCommand = resources.GetString("sqlDataSource1.SelectCommand");
+            // 
+            // reportHeaderSection1
+            // 
+            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.963D);
+            this.reportHeaderSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
+            this.Text6,
+            this.Text3,
+            this.textBox2,
+            this.textBox45,
+            this.Line5});
+            this.reportHeaderSection1.Name = "reportHeaderSection1";
+            // 
+            // Text6
+            // 
+            this.Text6.CanGrow = false;
+            this.Text6.CanShrink = false;
+            this.Text6.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(4.572D), Telerik.Reporting.Drawing.Unit.Cm(0.762D));
+            this.Text6.Name = "Text6";
+            this.Text6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(13.758D), Telerik.Reporting.Drawing.Unit.Cm(0.635D));
+            this.Text6.Style.BackgroundColor = System.Drawing.Color.White;
+            this.Text6.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.Text6.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.Text6.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
+            this.Text6.Style.Font.Bold = false;
+            this.Text6.Style.Font.Italic = false;
+            this.Text6.Style.Font.Name = "Century";
+            this.Text6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
+            this.Text6.Style.Font.Strikeout = false;
+            this.Text6.Style.Font.Underline = false;
+            this.Text6.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.Text6.Style.Visible = true;
+            this.Text6.Value = "CONSOLIDADO DE PARCELAS POR MANZANAS";
+            // 
+            // Text3
+            // 
+            this.Text3.CanGrow = false;
+            this.Text3.CanShrink = false;
+            this.Text3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(9D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
+            this.Text3.Name = "Text3";
+            this.Text3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3D), Telerik.Reporting.Drawing.Unit.Inch(0.25D));
+            this.Text3.Style.BackgroundColor = System.Drawing.Color.White;
+            this.Text3.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.Text3.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.Text3.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
+            this.Text3.Style.Font.Bold = false;
+            this.Text3.Style.Font.Italic = false;
+            this.Text3.Style.Font.Name = "Century";
+            this.Text3.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
+            this.Text3.Style.Font.Strikeout = false;
+            this.Text3.Style.Font.Underline = false;
+            this.Text3.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.Text3.Style.Visible = true;
+            this.Text3.Value = "Dirección de Catastro Municipal";
+            // 
+            // textBox2
+            // 
+            this.textBox2.CanGrow = false;
+            this.textBox2.CanShrink = false;
+            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(9D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3D), Telerik.Reporting.Drawing.Unit.Inch(0.25D));
+            this.textBox2.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox2.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox2.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox2.Style.Color = System.Drawing.Color.FromArgb(((int)(((byte)(6)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
+            this.textBox2.Style.Font.Bold = false;
+            this.textBox2.Style.Font.Italic = false;
+            this.textBox2.Style.Font.Name = "Century";
+            this.textBox2.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
+            this.textBox2.Style.Font.Strikeout = false;
+            this.textBox2.Style.Font.Underline = false;
+            this.textBox2.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox2.Style.Visible = true;
+            this.textBox2.Value = "Alcaldía de Managua";
+            // 
+            // textBox45
+            // 
+            this.textBox45.CanGrow = false;
+            this.textBox45.CanShrink = false;
+            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
+            formattingRule1.Style.Visible = true;
+            this.textBox45.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
+            formattingRule1});
+            this.textBox45.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.05D), Telerik.Reporting.Drawing.Unit.Inch(0.706D));
+            this.textBox45.Name = "textBox45";
+            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox45.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox45.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox45.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox45.Style.Color = System.Drawing.Color.Black;
+            this.textBox45.Style.Font.Bold = true;
+            this.textBox45.Style.Font.Italic = false;
+            this.textBox45.Style.Font.Name = "Century";
+            this.textBox45.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox45.Style.Font.Strikeout = false;
+            this.textBox45.Style.Font.Underline = false;
+            this.textBox45.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox45.Style.Visible = false;
+            this.textBox45.Value = "No hay datos que mostrar ";
             // 
             // rptConsolidadoManzana
             // 
@@ -1484,8 +1512,6 @@ namespace SCN5.Reports.ReportGeneral
 
         }
         #endregion
-
-        private Telerik.Reporting.TextBox Text6;
         private Telerik.Reporting.DetailSection Area3;
         private Telerik.Reporting.TextBox Field16;
         private Telerik.Reporting.TextBox Field20;
@@ -1534,10 +1560,7 @@ namespace SCN5.Reports.ReportGeneral
         private Telerik.Reporting.TextBox Text30;
         private Telerik.Reporting.TextBox Field5;
         private Telerik.Reporting.TextBox textBox1;
-        private Telerik.Reporting.ReportHeaderSection reportHeaderSection1;
         private Telerik.Reporting.TextBox textBox3;
-        private Telerik.Reporting.TextBox Text3;
-        private Telerik.Reporting.TextBox textBox2;
         private Telerik.Reporting.TextBox Field3;
         private Telerik.Reporting.TextBox Field13;
         private Telerik.Reporting.ReportFooterSection Area4;
@@ -1555,5 +1578,10 @@ namespace SCN5.Reports.ReportGeneral
         private Telerik.Reporting.TextBox textBox9;
         private Telerik.Reporting.TextBox textBox8;
         private Telerik.Reporting.TextBox textBox10;
+        private Telerik.Reporting.ReportHeaderSection reportHeaderSection1;
+        private Telerik.Reporting.TextBox Text6;
+        private Telerik.Reporting.TextBox Text3;
+        private Telerik.Reporting.TextBox textBox2;
+        private Telerik.Reporting.TextBox textBox45;
     }
 }

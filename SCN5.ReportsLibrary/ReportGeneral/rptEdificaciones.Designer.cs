@@ -11,6 +11,7 @@ namespace SCN5.Reports.ReportGeneral
         {
             Telerik.Reporting.InstanceReportSource instanceReportSource1 = new Telerik.Reporting.InstanceReportSource();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptEdificaciones));
+            Telerik.Reporting.Drawing.FormattingRule formattingRule1 = new Telerik.Reporting.Drawing.FormattingRule();
             Telerik.Reporting.ReportParameter reportParameter1 = new Telerik.Reporting.ReportParameter();
             Telerik.Reporting.ReportParameter reportParameter2 = new Telerik.Reporting.ReportParameter();
             this.rptMejorasEdificaciones1 = new SCN5.Reports.ReportGeneral.rptMejorasEdificaciones();
@@ -204,6 +205,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Text6 = new Telerik.Reporting.TextBox();
             this.Text5 = new Telerik.Reporting.TextBox();
             this.reportHeaderSection1 = new Telerik.Reporting.ReportHeaderSection();
+            this.textBox110 = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.rptMejorasEdificaciones1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -213,7 +215,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // Area3
             // 
-            this.Area3.Height = Telerik.Reporting.Drawing.Unit.Inch(8.8D);
+            this.Area3.Height = Telerik.Reporting.Drawing.Unit.Inch(9D);
             this.Area3.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.textBox108,
             this.textBox107,
@@ -1682,7 +1684,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text29.CanGrow = false;
             this.Text29.CanShrink = false;
-            this.Text29.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.291D), Telerik.Reporting.Drawing.Unit.Inch(5.8D));
+            this.Text29.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.291D), Telerik.Reporting.Drawing.Unit.Inch(6D));
             this.Text29.Name = "Text29";
             this.Text29.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text29.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1703,7 +1705,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox35.CanGrow = false;
             this.textBox35.CanShrink = false;
-            this.textBox35.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.158D), Telerik.Reporting.Drawing.Unit.Inch(6.5D));
+            this.textBox35.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.158D), Telerik.Reporting.Drawing.Unit.Inch(6.7D));
             this.textBox35.Name = "textBox35";
             this.textBox35.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox35.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1724,7 +1726,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text33.CanGrow = false;
             this.Text33.CanShrink = false;
-            this.Text33.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.302D));
+            this.Text33.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.502D));
             this.Text33.Name = "Text33";
             this.Text33.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text33.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1745,7 +1747,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox18.CanGrow = false;
             this.textBox18.CanShrink = false;
-            this.textBox18.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(7.906D));
+            this.textBox18.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.106D));
             this.textBox18.Name = "textBox18";
             this.textBox18.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox18.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1766,7 +1768,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox17.CanGrow = false;
             this.textBox17.CanShrink = false;
-            this.textBox17.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.302D));
+            this.textBox17.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.502D));
             this.textBox17.Name = "textBox17";
             this.textBox17.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox17.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1787,7 +1789,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox16.CanGrow = false;
             this.textBox16.CanShrink = false;
-            this.textBox16.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(7.906D));
+            this.textBox16.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.106D));
             this.textBox16.Name = "textBox16";
             this.textBox16.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox16.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1808,7 +1810,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox15.CanGrow = false;
             this.textBox15.CanShrink = false;
-            this.textBox15.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.127D), Telerik.Reporting.Drawing.Unit.Inch(7.687D));
+            this.textBox15.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.127D), Telerik.Reporting.Drawing.Unit.Inch(7.887D));
             this.textBox15.Name = "textBox15";
             this.textBox15.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox15.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1829,7 +1831,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox14.CanGrow = false;
             this.textBox14.CanShrink = false;
-            this.textBox14.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.302D));
+            this.textBox14.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.502D));
             this.textBox14.Name = "textBox14";
             this.textBox14.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox14.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1849,7 +1851,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Field15.CanGrow = false;
             this.Field15.CanShrink = false;
-            this.Field15.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(7.906D));
+            this.Field15.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.106D));
             this.Field15.Name = "Field15";
             this.Field15.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field15.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1870,7 +1872,7 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox13.CanGrow = false;
             this.textBox13.CanShrink = false;
             this.textBox13.Format = "{0:d}";
-            this.textBox13.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.302D));
+            this.textBox13.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.502D));
             this.textBox13.Name = "textBox13";
             this.textBox13.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.233D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox13.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1891,7 +1893,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox12.CanGrow = false;
             this.textBox12.CanShrink = false;
-            this.textBox12.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(7.906D));
+            this.textBox12.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.106D));
             this.textBox12.Name = "textBox12";
             this.textBox12.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox12.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1912,7 +1914,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox11.CanGrow = false;
             this.textBox11.CanShrink = false;
-            this.textBox11.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.104D));
+            this.textBox11.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.304D));
             this.textBox11.Name = "textBox11";
             this.textBox11.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox11.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1933,7 +1935,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox9.CanGrow = false;
             this.textBox9.CanShrink = false;
-            this.textBox9.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.104D));
+            this.textBox9.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.304D));
             this.textBox9.Name = "textBox9";
             this.textBox9.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox9.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1954,7 +1956,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox37.CanGrow = false;
             this.textBox37.CanShrink = false;
-            this.textBox37.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.51D));
+            this.textBox37.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.054D), Telerik.Reporting.Drawing.Unit.Inch(8.71D));
             this.textBox37.Name = "textBox37";
             this.textBox37.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox37.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1975,7 +1977,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox46.CanGrow = false;
             this.textBox46.CanShrink = false;
-            this.textBox46.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.51D));
+            this.textBox46.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(8.71D));
             this.textBox46.Name = "textBox46";
             this.textBox46.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox46.Style.BackgroundColor = System.Drawing.Color.White;
@@ -1996,7 +1998,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox56.CanGrow = false;
             this.textBox56.CanShrink = false;
-            this.textBox56.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.093D));
+            this.textBox56.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.293D));
             this.textBox56.Name = "textBox56";
             this.textBox56.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox56.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2016,7 +2018,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox57.CanGrow = false;
             this.textBox57.CanShrink = false;
-            this.textBox57.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.489D));
+            this.textBox57.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.054D), Telerik.Reporting.Drawing.Unit.Inch(8.689D));
             this.textBox57.Name = "textBox57";
             this.textBox57.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.5D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox57.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2036,7 +2038,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox47.CanGrow = false;
             this.textBox47.CanShrink = false;
-            this.textBox47.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.104D));
+            this.textBox47.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.304D));
             this.textBox47.Name = "textBox47";
             this.textBox47.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox47.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2057,7 +2059,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox48.CanGrow = false;
             this.textBox48.CanShrink = false;
-            this.textBox48.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.5D));
+            this.textBox48.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.658D), Telerik.Reporting.Drawing.Unit.Inch(8.7D));
             this.textBox48.Name = "textBox48";
             this.textBox48.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox48.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2076,7 +2078,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // checkBox5
             // 
-            this.checkBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(6.134D));
+            this.checkBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(6.434D));
             this.checkBox5.Name = "checkBox5";
             this.checkBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.checkBox5.Style.Font.Name = "Century";
@@ -2085,7 +2087,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // checkBox4
             // 
-            this.checkBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.658D), Telerik.Reporting.Drawing.Unit.Inch(5.934D));
+            this.checkBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.658D), Telerik.Reporting.Drawing.Unit.Inch(6.2D));
             this.checkBox4.Name = "checkBox4";
             this.checkBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.checkBox4.Style.Font.Name = "Century";
@@ -2094,7 +2096,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // checkBox3
             // 
-            this.checkBox3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.658D), Telerik.Reporting.Drawing.Unit.Inch(5.8D));
+            this.checkBox3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.658D), Telerik.Reporting.Drawing.Unit.Inch(6D));
             this.checkBox3.Name = "checkBox3";
             this.checkBox3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.checkBox3.Style.Font.Name = "Century";
@@ -2103,7 +2105,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // checkBox2
             // 
-            this.checkBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(5.934D));
+            this.checkBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(6.2D));
             this.checkBox2.Name = "checkBox2";
             this.checkBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.checkBox2.Style.Font.Name = "Century";
@@ -2112,7 +2114,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // checkBox1
             // 
-            this.checkBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(5.8D));
+            this.checkBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.158D), Telerik.Reporting.Drawing.Unit.Inch(6D));
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.checkBox1.Style.Font.Name = "Century";
@@ -2123,7 +2125,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox10.CanGrow = false;
             this.textBox10.CanShrink = false;
-            this.textBox10.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.288D), Telerik.Reporting.Drawing.Unit.Inch(6.129D));
+            this.textBox10.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.288D), Telerik.Reporting.Drawing.Unit.Inch(6.429D));
             this.textBox10.Name = "textBox10";
             this.textBox10.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.196D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox10.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2145,7 +2147,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Field53.CanGrow = false;
             this.Field53.CanShrink = false;
             this.Field53.Format = "{0:#.00}";
-            this.Field53.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.4D));
+            this.Field53.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.6D));
             this.Field53.Name = "Field53";
             this.Field53.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.65D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field53.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2166,7 +2168,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Field51.CanGrow = false;
             this.Field51.CanShrink = false;
-            this.Field51.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.2D));
+            this.Field51.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.4D));
             this.Field51.Name = "Field51";
             this.Field51.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.65D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field51.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2188,7 +2190,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Field49.CanGrow = false;
             this.Field49.CanShrink = false;
             this.Field49.Format = "";
-            this.Field49.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.034D));
+            this.Field49.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.234D));
             this.Field49.Name = "Field49";
             this.Field49.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.648D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field49.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2210,7 +2212,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Field48.CanGrow = false;
             this.Field48.CanShrink = false;
             this.Field48.Format = "{0:#.00}";
-            this.Field48.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(6.867D));
+            this.Field48.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(7.067D));
             this.Field48.Name = "Field48";
             this.Field48.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.65D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field48.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2232,7 +2234,7 @@ namespace SCN5.Reports.ReportGeneral
             this.Field47.CanGrow = false;
             this.Field47.CanShrink = false;
             this.Field47.Format = "{0:#.00}";
-            this.Field47.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(6.7D));
+            this.Field47.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.158D), Telerik.Reporting.Drawing.Unit.Inch(6.9D));
             this.Field47.Name = "Field47";
             this.Field47.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.65D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Field47.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2253,7 +2255,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text40.CanGrow = false;
             this.Text40.CanShrink = false;
-            this.Text40.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.4D));
+            this.Text40.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.6D));
             this.Text40.Name = "Text40";
             this.Text40.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text40.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2275,7 +2277,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text38.CanGrow = false;
             this.Text38.CanShrink = false;
-            this.Text38.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.2D));
+            this.Text38.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.4D));
             this.Text38.Name = "Text38";
             this.Text38.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text38.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2297,7 +2299,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text36.CanGrow = false;
             this.Text36.CanShrink = false;
-            this.Text36.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.034D));
+            this.Text36.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.234D));
             this.Text36.Name = "Text36";
             this.Text36.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text36.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2319,7 +2321,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text35.CanGrow = false;
             this.Text35.CanShrink = false;
-            this.Text35.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(6.867D));
+            this.Text35.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(7.067D));
             this.Text35.Name = "Text35";
             this.Text35.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text35.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2341,7 +2343,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text34.CanGrow = false;
             this.Text34.CanShrink = false;
-            this.Text34.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(6.7D));
+            this.Text34.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.358D), Telerik.Reporting.Drawing.Unit.Inch(6.9D));
             this.Text34.Name = "Text34";
             this.Text34.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.667D), Telerik.Reporting.Drawing.Unit.Inch(0.167D));
             this.Text34.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2363,7 +2365,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text32.CanGrow = false;
             this.Text32.CanShrink = false;
-            this.Text32.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.375D), Telerik.Reporting.Drawing.Unit.Inch(5.967D));
+            this.Text32.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.375D), Telerik.Reporting.Drawing.Unit.Inch(6.2D));
             this.Text32.Name = "Text32";
             this.Text32.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.112D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text32.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2384,7 +2386,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text30.CanGrow = false;
             this.Text30.CanShrink = false;
-            this.Text30.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.291D), Telerik.Reporting.Drawing.Unit.Inch(5.967D));
+            this.Text30.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.291D), Telerik.Reporting.Drawing.Unit.Inch(6.2D));
             this.Text30.Name = "Text30";
             this.Text30.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.667D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text30.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2405,7 +2407,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text31.CanGrow = false;
             this.Text31.CanShrink = false;
-            this.Text31.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.375D), Telerik.Reporting.Drawing.Unit.Inch(5.8D));
+            this.Text31.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.375D), Telerik.Reporting.Drawing.Unit.Inch(6D));
             this.Text31.Name = "Text31";
             this.Text31.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(2.112D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text31.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2426,7 +2428,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox20.CanGrow = false;
             this.textBox20.CanShrink = false;
-            this.textBox20.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.558D), Telerik.Reporting.Drawing.Unit.Inch(6.5D));
+            this.textBox20.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.558D), Telerik.Reporting.Drawing.Unit.Inch(6.7D));
             this.textBox20.Name = "textBox20";
             this.textBox20.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.204D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox20.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2447,7 +2449,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.Text28.CanGrow = false;
             this.Text28.CanShrink = false;
-            this.Text28.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.158D), Telerik.Reporting.Drawing.Unit.Inch(5.8D));
+            this.Text28.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.293D), Telerik.Reporting.Drawing.Unit.Inch(5.797D));
             this.Text28.Name = "Text28";
             this.Text28.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.75D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.Text28.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2466,7 +2468,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // Line8
             // 
-            this.Line8.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.041D), Telerik.Reporting.Drawing.Unit.Inch(7.6D));
+            this.Line8.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.041D), Telerik.Reporting.Drawing.Unit.Inch(7.8D));
             this.Line8.Name = "Line8";
             this.Line8.ShapeType = new Telerik.Reporting.Drawing.Shapes.LineShape(Telerik.Reporting.Drawing.Shapes.LineDirection.EW);
             this.Line8.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(7.896D), Telerik.Reporting.Drawing.Unit.Point(4D));
@@ -2492,7 +2494,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             this.textBox49.CanGrow = false;
             this.textBox49.CanShrink = false;
-            this.textBox49.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.496D), Telerik.Reporting.Drawing.Unit.Inch(0.056D));
+            this.textBox49.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.431D), Telerik.Reporting.Drawing.Unit.Inch(0.056D));
             this.textBox49.Name = "textBox49";
             this.textBox49.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.862D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.textBox49.Style.BackgroundColor = System.Drawing.Color.White;
@@ -2511,7 +2513,7 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // subReport1
             // 
-            this.subReport1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.288D), Telerik.Reporting.Drawing.Unit.Inch(5.341D));
+            this.subReport1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.288D), Telerik.Reporting.Drawing.Unit.Inch(5.382D));
             this.subReport1.Name = "subReport1";
             instanceReportSource1.Parameters.Add(new Telerik.Reporting.Parameter("IdEdificacion", "= CStr(Fields.IdEdificacion) "));
             instanceReportSource1.ReportDocument = this.rptMejorasEdificaciones1;
@@ -4139,12 +4141,38 @@ namespace SCN5.Reports.ReportGeneral
             // 
             // reportHeaderSection1
             // 
-            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.7D);
+            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(1D);
             this.reportHeaderSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.Text1,
             this.Text2,
-            this.Text3});
+            this.Text3,
+            this.textBox110});
             this.reportHeaderSection1.Name = "reportHeaderSection1";
+            // 
+            // textBox110
+            // 
+            this.textBox110.CanGrow = false;
+            this.textBox110.CanShrink = false;
+            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
+            formattingRule1.Style.Visible = true;
+            this.textBox110.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
+            formattingRule1});
+            this.textBox110.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.179D), Telerik.Reporting.Drawing.Unit.Inch(0.716D));
+            this.textBox110.Name = "textBox110";
+            this.textBox110.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox110.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox110.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox110.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox110.Style.Color = System.Drawing.Color.Black;
+            this.textBox110.Style.Font.Bold = true;
+            this.textBox110.Style.Font.Italic = false;
+            this.textBox110.Style.Font.Name = "Century";
+            this.textBox110.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox110.Style.Font.Strikeout = false;
+            this.textBox110.Style.Font.Underline = false;
+            this.textBox110.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox110.Style.Visible = false;
+            this.textBox110.Value = "No hay datos que mostrar ";
             // 
             // rptEdificaciones
             // 
@@ -4368,5 +4396,6 @@ namespace SCN5.Reports.ReportGeneral
         private rptMejorasEdificaciones rptMejorasEdificaciones1;
         private Telerik.Reporting.TextBox textBox109;
         private Telerik.Reporting.TextBox textBox100;
+        private Telerik.Reporting.TextBox textBox110;
     }
 }

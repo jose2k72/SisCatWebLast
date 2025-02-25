@@ -11,6 +11,7 @@ namespace SCN5.Reports
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptMora_Deudas_Por_Propiedad));
+            Telerik.Reporting.Drawing.FormattingRule formattingRule1 = new Telerik.Reporting.Drawing.FormattingRule();
             Telerik.Reporting.Group group1 = new Telerik.Reporting.Group();
             Telerik.Reporting.Group group2 = new Telerik.Reporting.Group();
             Telerik.Reporting.ReportParameter reportParameter1 = new Telerik.Reporting.ReportParameter();
@@ -74,6 +75,7 @@ namespace SCN5.Reports
             this.textBox14 = new Telerik.Reporting.TextBox();
             this.textBox13 = new Telerik.Reporting.TextBox();
             this.textBox4 = new Telerik.Reporting.TextBox();
+            this.textBox45 = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // labelsGroupFooterSection
@@ -292,11 +294,12 @@ namespace SCN5.Reports
             // 
             // reportHeader
             // 
-            this.reportHeader.Height = Telerik.Reporting.Drawing.Unit.Inch(0.819D);
+            this.reportHeader.Height = Telerik.Reporting.Drawing.Unit.Inch(1.148D);
             this.reportHeader.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.titleTextBox,
             this.pictureBox1,
-            this.Picture1});
+            this.Picture1,
+            this.textBox45});
             this.reportHeader.Name = "reportHeader";
             // 
             // titleTextBox
@@ -690,6 +693,31 @@ namespace SCN5.Reports
             this.textBox4.StyleName = "Data";
             this.textBox4.Value = "= Parameters.annoFinal.Value";
             // 
+            // textBox45
+            // 
+            this.textBox45.CanGrow = false;
+            this.textBox45.CanShrink = false;
+            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
+            formattingRule1.Style.Visible = true;
+            this.textBox45.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
+            formattingRule1});
+            this.textBox45.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.141D), Telerik.Reporting.Drawing.Unit.Inch(0.948D));
+            this.textBox45.Name = "textBox45";
+            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox45.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox45.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox45.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox45.Style.Color = System.Drawing.Color.Black;
+            this.textBox45.Style.Font.Bold = true;
+            this.textBox45.Style.Font.Italic = false;
+            this.textBox45.Style.Font.Name = "Century";
+            this.textBox45.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox45.Style.Font.Strikeout = false;
+            this.textBox45.Style.Font.Underline = false;
+            this.textBox45.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox45.Style.Visible = false;
+            this.textBox45.Value = "No hay datos que mostrar ";
+            // 
             // rptMora_Deudas_Por_Propiedad
             // 
             this.DataSource = this.sqlDataSource1;
@@ -729,12 +757,12 @@ namespace SCN5.Reports
             reportParameter2.Name = "AñoInicial";
             reportParameter2.Text = "Año Inicial";
             reportParameter2.Type = Telerik.Reporting.ReportParameterType.Integer;
-            reportParameter2.Value = "2023";
+            reportParameter2.Value = "1985";
             reportParameter2.Visible = true;
             reportParameter3.Name = "annoFinal";
             reportParameter3.Text = "Año Final";
             reportParameter3.Type = Telerik.Reporting.ReportParameterType.Integer;
-            reportParameter3.Value = "2023";
+            reportParameter3.Value = "1985";
             reportParameter3.Visible = true;
             this.ReportParameters.Add(reportParameter1);
             this.ReportParameters.Add(reportParameter2);
@@ -835,5 +863,6 @@ namespace SCN5.Reports
         private Telerik.Reporting.TextBox textBox14;
         private Telerik.Reporting.TextBox textBox13;
         private Telerik.Reporting.TextBox textBox4;
+        private Telerik.Reporting.TextBox textBox45;
     }
 }
