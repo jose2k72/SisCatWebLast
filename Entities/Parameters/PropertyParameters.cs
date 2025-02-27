@@ -1,48 +1,154 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Entities.Parameters
 {
-    public class PropertyParameters
+    // Base class for endpoints that filter by fiscal years.
+    public abstract class FiscalYearParameters
     {
-        const int maxPageSize = 50;
-        public int PageNumber { get; set; } = 1;
-        private int _pageSize = 10;
-        public int PageSize
-        {
-            get
-            {
-                return _pageSize;
-            }
-            set
-            {
-                _pageSize = (value > maxPageSize) ? maxPageSize : value;
-            }
-        }
-
-        public string? Address { get; set; }
+        /// <summary>
+        /// The initial fiscal year filter.
+        /// </summary>
         public int? InitialFiscalYear { get; set; }
-        public int? FinalFiscalYear { get; set; }
-        public int? District { get; set; }
-        public int? NeighborhoodId { get; set; }
-        public int? BlockId { get; set; }
-        public string? UserId { get; set; }
-        public string? Name { get; set; }
-        public string? Id { get; set; }
-        public int? StateId { get; set; }
-        public string? SisCat { get; set; }
-        public string? Siscat4 { get; set;}
-        public string? MP {  get; set; }
-        public string? NC{ get; set;}
-        public string? NAP { get; set; }
 
+        /// <summary>
+        /// The final fiscal year filter.
+        /// </summary>
+        public int? FinalFiscalYear { get; set; }
     }
 
+    /// <summary>
+    /// Parameters for the 'SearchPropiedades' endpoint.
+    /// </summary>
+    public class SearchPropertiesParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Address filter.
+        /// </summary>
+        public string? Address { get; set; }
+
+        /// <summary>
+        /// District filter.
+        /// </summary>
+        public int? District { get; set; }
+
+        /// <summary>
+        /// Neighborhood (Barrios) filter.
+        /// </summary>
+        public int? NeighborhoodId { get; set; }
+
+        /// <summary>
+        /// Block (Manzanas) filter.
+        /// </summary>
+        public int? BlockId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for the 'LikeSearchPropiedad' endpoint.
+    /// </summary>
+    public class LikeSearchPropertiesParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// SisCat code filter.
+        /// </summary>
+        public string? SisCat { get; set; }
+
+        /// <summary>
+        /// SisCat4 code filter.
+        /// </summary>
+        public string? Siscat4 { get; set; }
+
+        /// <summary>
+        /// MP filter.
+        /// </summary>
+        public string? MP { get; set; }
+
+        /// <summary>
+        /// NC filter.
+        /// </summary>
+        public string? NC { get; set; }
+
+        /// <summary>
+        /// NAP filter.
+        /// </summary>
+        public string? NAP { get; set; }
+
+        /// <summary>
+        /// Address filter.
+        /// </summary>
+        public string? Address { get; set; }
+
+        /// <summary>
+        /// District filter.
+        /// </summary>
+        public int? District { get; set; }
+
+        /// <summary>
+        /// Neighborhood filter.
+        /// </summary>
+        public int? NeighborhoodId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for searching properties by contributor.
+    /// </summary>
+    public class SearchByContributorParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Contributor unique identifier.
+        /// </summary>
+        public Guid ContributorId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for searching properties by owner.
+    /// </summary>
+    public class SearchByOwnerParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Owner unique identifier.
+        /// </summary>
+        public Guid OwnerId { get; set; }
+
+        /// <summary>
+        /// Optional name filter for owner.
+        /// </summary>
+        public string? Name { get; set; }
+
+        /// <summary>
+        /// Optional State Id filter.
+        /// </summary>
+        public int? StateId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for searching properties by contributor or owner.
+    /// </summary>
+    public class SearchByContributorOrOwnerParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Name filter (either contributor or owner).
+        /// </summary>
+        public string? Name { get; set; }
+
+        /// <summary>
+        /// Identification filter (e.g. cedula, RUC).
+        /// </summary>
+        public string? Identification { get; set; }
+
+        /// <summary>
+        /// Optional state filter.
+        /// </summary>
+        public int? StateId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for the map search.
+    /// </summary>
     public class MapParams
     {
+        /// <summary>
+        /// Comma-separated list of LtnIds.
+        /// </summary>
         public string ids { get; set; }
     }
 }

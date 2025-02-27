@@ -63,6 +63,7 @@ namespace Entities.NonPersistentTypes
             public int? AnnoFiscal { get; set; }
             public string? Estado { get; set; }
             public string? NombreContribuyente { get; set; }
+            public string? LtndId { get; set; }
         }
 
         //Informacion a mostrar en el preview (detalle) de la busqueda

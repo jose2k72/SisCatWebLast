@@ -1,8 +1,8 @@
 ﻿using Contracts;
-using LoggerService;
 using Services;
 using Nomenclators;
 using Cache;
+using Serilog;
 
 namespace SisCatV5Api.Extensions
 {
@@ -32,16 +32,10 @@ namespace SisCatV5Api.Extensions
             });
         }
 
-        public static void ConfigureLoggerService(this IServiceCollection services)
-        {
-            services.AddSingleton<ILoggerManager, LoggerManager>();
-        }
-
         public static void ConfigureServiceWrapper(this IServiceCollection services)
         {
             services.AddScoped<IQueriesWrapper, QueriesWrapper>();
         }
-
 
         public static void ConfigureNomenclators(this IServiceCollection services)
         {
@@ -51,6 +45,11 @@ namespace SisCatV5Api.Extensions
         public static void ConfigureCacheService(this IServiceCollection services)
         {
             services.AddSingleton<ICacheService, CacheService>();
+        }
+
+        public static void ConfigureLogger(this IServiceCollection services)
+        {
+            services.AddSingleton(Log.Logger);
         }
     }
 }

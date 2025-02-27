@@ -13,6 +13,9 @@
   <ItemGroup>
 	<PackageReference Include="NextjsStaticHosting.AspNetCore" Version="0.9.3-preview" />
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="8.0.11" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
     <PackageReference Include="Slapper.AutoMapper" Version="2.0.5" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
   </ItemGroup>
@@ -21,7 +24,6 @@
     <ProjectReference Include="..\..\SCN5.ReportLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj" />
     <ProjectReference Include="..\Cache\Cache.csproj" />
     <ProjectReference Include="..\GlobalFilters\Nomenclators.csproj" />
-    <ProjectReference Include="..\LoggerService\LoggerService.csproj" />
     <ProjectReference Include="..\Services\DapperQueries.csproj" />
 	  <ProjectReference Include="..\sis-cat-v5-web-app\sis-cat-v5-web-app.esproj">
 		  <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
@@ -29,8 +31,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="logs\" />
-    <Folder Include="Reports\" />
+    <Folder Include="Logs\" />
   </ItemGroup>
 
 </Project>

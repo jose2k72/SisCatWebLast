@@ -16,33 +16,18 @@ namespace Contracts
             string? siscat, string? siscat4, string? MP, string? NC, string? NAP, string? direccion
             //Condiciones de filtro para delimitar espacio de busqueda
             , int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio
-            // para bitacora y permisos
+            // para bitacora y permisosX
             , string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(Guid idContrib, int aInicial, int aFinal, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(Guid idContrib, int aInicial, int aFinal, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribyenteORPropietario(
             //contrib a buscar
             string? nombre, string? identificacion
             //Condiciones de filtro para delimitar espacio de busqueda
             , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
             // para bitacora y permisos
             , string? userId);
-
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(
-                //contrib a buscar
-                string? nombre, string? identificacion
-                //Condiciones de filtro para delimitar espacio de busqueda
-                , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
-                // para bitacora y permisos
-                , string? userId);
-
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribyenteORPropietario(
-        //contrib a buscar
-        string? nombre, string? identificacion
-        //Condiciones de filtro para delimitar espacio de busqueda
-        , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
-        // para bitacora y permisos
-        , string? userId);
-
         Task<myTypes.clsPreviewPropiedad>? GetPropiedadPreview(int id, string? userId);
     }
 }

@@ -2,10 +2,8 @@ using Contracts;
 using Microsoft.AspNetCore.Mvc;
 using Entities.NonPersistentTypes;
 using Entities.Parameters;
-using Dapper.Extensions;
-using Entities.Models;
-using static Slapper.AutoMapper;
 using static Entities.NonPersistentTypes.myTypes;
+using Serilog;
 
 namespace SisCatV5Api.Controllers
 {
@@ -13,187 +11,173 @@ namespace SisCatV5Api.Controllers
     [Route("[controller]")]
     public class PropertyController : ControllerBase
     {
-        private readonly ILoggerManager _logger;
+        private readonly Serilog.ILogger _logger;
         private IQueriesWrapper _service;
         private ICacheService _cache;
 
-        public PropertyController(IQueriesWrapper serviceWrapper, ILoggerManager logger, ICacheService cache)
+        public PropertyController(IQueriesWrapper serviceWrapper, Serilog.ILogger logger, ICacheService cache)
         {
             _logger = logger;
             _service = serviceWrapper;
             _cache = cache;
         }
 
-
         [HttpGet]
         [Route("properties")]
-        public async Task<IActionResult> SearchPropiedades([FromQuery] PropertyParameters propertyParameters)
+        public async Task<IActionResult> SearchPropiedades([FromQuery] SearchPropertiesParameters parameters)
         {
-            var joinedParams = "propiedades"
-                + propertyParameters.InitialFiscalYear.ToString()
-                + propertyParameters.FinalFiscalYear.ToString()
-                + propertyParameters.BlockId.ToString()
-                + propertyParameters.NeighborhoodId.ToString()
-                + propertyParameters.District.ToString();
-            Console.WriteLine(joinedParams);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("properties", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedades(
-                    propertyParameters.Address,
-                    propertyParameters.InitialFiscalYear,
-                    propertyParameters.FinalFiscalYear,
-                    propertyParameters.District,
-                    propertyParameters.NeighborhoodId,
-                    propertyParameters.BlockId,
-                    ""
-                 );
-                    _cache.Add(joinedParams, models);
-                } else
+                        parameters.Address,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
+                        parameters.District,
+                        parameters.NeighborhoodId,
+                        parameters.BlockId,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
+                }
+                else
                 {
-                    Console.WriteLine("En Caché" + joinedParams);
+                    Console.WriteLine("En Caché" + cacheKey);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside SearchPropiedades action");
                 return StatusCode(500, "Internal server error");
             }
         }
 
         [HttpGet]
         [Route("like-properties")]
-        public async Task<IActionResult> LikeSearchPropiedades([FromQuery] PropertyParameters propertyParameters)
+        public async Task<IActionResult> LikeSearchPropiedades([FromQuery] LikeSearchPropertiesParameters parameters)
         {
-            var joinedParams = "propiedades" + propertyParameters.SisCat + propertyParameters.Siscat4 + propertyParameters.NeighborhoodId.ToString() + propertyParameters.District.ToString();
-            Console.WriteLine(joinedParams);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("like-properties", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
                     models = await _service.Properties.LikeSearchPropiedad(
-                    propertyParameters.SisCat,
-                    propertyParameters.Siscat4,
-                    propertyParameters.MP,
-                    propertyParameters.NC,
-                    propertyParameters.NAP,
-                    propertyParameters.Address,
-                    propertyParameters.InitialFiscalYear,
-                    propertyParameters.FinalFiscalYear,
-                    propertyParameters.District,
-                    propertyParameters.NeighborhoodId,
-                    ""
-                 );
-                    _cache.Add(joinedParams, models);
+                        parameters.SisCat,
+                        parameters.Siscat4,
+                        parameters.MP,
+                        parameters.NC,
+                        parameters.NAP,
+                        parameters.Address,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
+                        parameters.District,
+                        parameters.NeighborhoodId,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
                 }
                 else
                 {
-                    Console.WriteLine("En Caché" + joinedParams);
+                    Console.WriteLine("En Caché" + cacheKey);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside LikeSearchPropiedades action");
                 return StatusCode(500, "Internal server error");
             }
         }
 
         [HttpGet]
         [Route("contribuyente")]
-        public async Task<IActionResult> Contribuyente([FromQuery] PropertyParameters propertyParameters)
+        public async Task<IActionResult> Contribuyente([FromQuery] SearchByContributorParameters parameters)
         {
-            var joinedParams = "propiedades" + propertyParameters.Name;
-            Console.WriteLine(joinedParams);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("contribuyente", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedadPorContribuyente(
-                    propertyParameters.Name,
-                    propertyParameters.Id,
-                    propertyParameters.InitialFiscalYear,
-                    propertyParameters.FinalFiscalYear,
-                    propertyParameters.StateId,
-                    ""
-                 );
-                    _cache.Add(joinedParams, models);
+                        parameters.ContributorId,
+                        parameters.InitialFiscalYear.Value,
+                        parameters.FinalFiscalYear.Value,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside Contribuyente action");
                 return StatusCode(500, "Internal server error");
             }
         }
 
         [HttpGet]
         [Route("propietario")]
-        public async Task<IActionResult> Propietario([FromQuery] PropertyParameters propertyParameters)
+        public async Task<IActionResult> Propietario([FromQuery] SearchByOwnerParameters parameters)
         {
-            var joinedParams = "propiedades" + propertyParameters.Id;
-            Console.WriteLine(joinedParams);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("propietario", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedadPorPropietario(
-                    propertyParameters.Name,
-                    propertyParameters.Id,
-                    propertyParameters.InitialFiscalYear,
-                    propertyParameters.FinalFiscalYear,
-                    propertyParameters.StateId,
-                    ""
-                 );
-                    _cache.Add(joinedParams, models);
+                        parameters.OwnerId,
+                        parameters.InitialFiscalYear.Value,
+                        parameters.FinalFiscalYear.Value,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside Propietario action");
                 return StatusCode(500, "Internal server error");
             }
         }
 
         [HttpGet]
         [Route("propietario-contribuyente")]
-        public async Task<IActionResult> ContribyenteORPropietario([FromQuery] PropertyParameters propertyParameters)
+        public async Task<IActionResult> ContribyenteORPropietario([FromQuery] SearchByContributorOrOwnerParameters parameters)
         {
-            var joinedParams = "propiedades" + propertyParameters.Id;
-            Console.WriteLine(joinedParams);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(joinedParams);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("propietario-contribuyente", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedadPorContribyenteORPropietario(
-                    propertyParameters.Name,
-                    propertyParameters.Id,
-                    propertyParameters.InitialFiscalYear,
-                    propertyParameters.FinalFiscalYear,
-                    propertyParameters.StateId,
-                    ""
-                 );
-                    _cache.Add(joinedParams, models);
+                        parameters.Name,
+                        parameters.Identification,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
+                        parameters.StateId,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside ContribyenteORPropietario action");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -202,20 +186,20 @@ namespace SisCatV5Api.Controllers
         [Route("properties/{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            clsPreviewPropiedad? models = (clsPreviewPropiedad?)_cache.Get("preview_propiedad"+id.ToString());
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("preview_propiedad", new { id });
+            clsPreviewPropiedad? models = (clsPreviewPropiedad?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
-                    models = await _service.Properties.GetPropiedadPreview(id, null);
-                    _cache.Add("preview_propiedad" + id.ToString(), models);
+                    models = await _service.Properties.GetPropiedadPreview(id, "");
+                    _cache.Add(cacheKey, models);
                 }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside Get action");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -229,17 +213,20 @@ namespace SisCatV5Api.Controllers
                 int currentYear = DateTime.Now.Year;
                 int previousYear = currentYear - 1;
 
-                var models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, currentYear, currentYear, "0");
+                var cacheKey = CacheKeyBuilder.BuildCacheKey("map", new { map.ids, currentYear, previousYear });
+                var models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
+                if (models is null)
+                {
+                    models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, currentYear, currentYear, "");
+                    _cache.Add(cacheKey, models);
+                }
                 return Ok(models);
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetMap action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside GetMap action");
                 return StatusCode(500, "Internal server error");
             }
         }
-
-
     }
 }
