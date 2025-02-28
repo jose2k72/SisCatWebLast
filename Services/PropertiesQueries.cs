@@ -16,12 +16,10 @@ namespace Services
 {
     public class PropertiesQueries : QueriesBase<myTypes.clsEncontradas>, IPropertiesQueries
     {
-        private readonly ILogger _logger;
 
-        public PropertiesQueries(string? connectionString, ILogger logger)
+        public PropertiesQueries(string? connectionString)
             : base(connectionString)
         {
-            _logger = logger;
         }
 
         public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId)
