@@ -8,6 +8,7 @@ namespace Entities.Parameters
 {
     public class StaticsIBIParameters
     {
+        public List<int>? IdList { get; set; }
         public string? SisCat {  get; set; }
         public int? InitialFiscalYear { get; set; }
         public int? FinalFiscalYear { get; set; }

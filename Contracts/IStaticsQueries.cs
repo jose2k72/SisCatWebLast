@@ -23,6 +23,7 @@ namespace Contracts
         Task<IEnumerable<PD_Historia>>? GetPropiedadHistoria(string siscat, int annoFiscal, string? userId);
         Task<IEnumerable<myTypes.clsCambioFisico>>? GetPropiedadCambiosFisicos(string siscat, int annoFiscal, string? userId);
         Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUTerrenoHelp(int idBarrio, int? idManzana, string interval, int annoFiscal);
+        Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUTerrenoHelp(List<int> idList, string interval, int annoFiscal);
         Task<IEnumerable<myTypes.clsCBUEdifHelpInfo>>? GetCBUEdifHelp(int idBarrio, int? idManzana, string interval, int annoFiscal);
         Task<IEnumerable<myTypes.clsTypeEdifHelpInfo>>? GetTypeEdifHelp(int idBarrio, int? idManzana, double amplitud, int annoFiscal);
         Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetBarrioResumen(List<int> idProps, int annoFiscal);
@@ -37,5 +38,16 @@ namespace Contracts
         Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioDeudores(int idBarrio, int annoFiscal);
         Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioSolventes(int idBarrio, int annoFiscal);
         Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetBarrioPropsAltoValor(int idBarrio, int annoFiscal);
+
+        #region Properties ids resumen
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetGrupoGenerales(List<int> idProps);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetGrupoIBIInfo(List<int> idProps);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetGrupoTerrenoInfo(List<int> idProps);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetGrupoEdificacionesInfo(List<int> idProps);
+        Task<IEnumerable<myTypes.clsInfoResumenBarrio>>? GetGrupoDeudasInfo(List<int> idProps);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetGrupoDeudores(List<int> idProps);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetGrupoSolventes(List<int> idProps);
+        Task<IEnumerable<myTypes.clsPropsBarrioInfo>>? GetGrupoPropsAltoValor(List<int> idProps);
+        #endregion
     }
 }
