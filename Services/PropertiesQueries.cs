@@ -24,67 +24,9 @@ namespace Services
             _logger = logger;
         }
 
-        private (string, DynamicParameters) BuildSqlFilter(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
-        {
-            var parameters = new DynamicParameters();
-            var conditions = new List<string>();
-
-            if (!string.IsNullOrEmpty(direccion))
-            {
-                conditions.Add("P.Direccion_comun LIKE @Direccion");
-                parameters.Add("@Direccion", direccion);
-            }
-
-            if (annoFiscalInicial.HasValue && annoFiscalFinal.HasValue && annoFiscalFinal != annoFiscalInicial)
-            {
-                conditions.Add("P.AnnoFiscal BETWEEN @AnnoFiscalInicial AND @AnnoFiscalFinal");
-                parameters.Add("@AnnoFiscalInicial", annoFiscalInicial.Value);
-                parameters.Add("@AnnoFiscalFinal", annoFiscalFinal.Value);
-            }
-            else if (annoFiscalInicial.HasValue)
-            {
-                conditions.Add("P.AnnoFiscal = @AnnoFiscalInicial");
-                parameters.Add("@AnnoFiscalInicial", annoFiscalInicial.Value);
-            }
-
-            if (distrito.HasValue)
-            {
-                conditions.Add("P.Distrito = @Distrito");
-                parameters.Add("@Distrito", distrito.Value);
-            }
-
-            if (barrio.HasValue)
-            {
-                conditions.Add("P.IdBarrio = @Barrio");
-                parameters.Add("@Barrio", barrio.Value);
-            }
-
-            if (manzana.HasValue)
-            {
-                conditions.Add("P.IdManzana = @Manzana");
-                parameters.Add("@Manzana", manzana.Value);
-            }
-
-            var sqlFilter = string.Join(" AND ", conditions);
-            return (sqlFilter, parameters);
-        }
-
-        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedades(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId)
-        {
-            var (sqlFilter, parameters) = BuildSqlFilter(direccion, annoFiscalInicial, annoFiscalFinal, distrito, barrio, manzana, userId);
-
-            string sqlQuery = $@"
-            SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.AnnoFiscal, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.NAP
-                , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
-            FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
-            WHERE {sqlFilter}";
-
-            return await this.ExecuteQueryAsync(sqlQuery, parameters);
-        }
-
         public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId)
         {
-            if (string.IsNullOrEmpty(ltnids)) return null;
+            if (string.IsNullOrEmpty(ltnids)) return [];
 
             var sqlQuery = string.Format(@"
                         SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal
@@ -97,63 +39,81 @@ namespace Services
             return await this.ExecuteQueryAsync(sqlQuery, null);
         }
 
-        public async Task<IEnumerable<myTypes.clsEncontradas>> LikeSearchPropiedad(
-           string? siscat, string? siscat4, string? MP, string? NC, string? NAP, string? direccion,
-           int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio,
-           string? userId)
+        public async Task<IEnumerable<myTypes.clsEncontradas>> ExactSearchPropiedad(
+            //Codigos a buscar 
+            string? siscat, string? siscat4, string? MP, string? NC, string? NAP, string? direccion
+            //Condiciones de filtro para delimitar espacio de busqueda 
+            , int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? estado
+            // para bitacora y permisos 
+            , string? userId)
         {
+            //Preparando la consulta. Cuando un item no es nulo se construye la consulta SQL que le corresponde  
             string sqlSearch = string.Empty;
-            string sqlFilter = string.Empty;
+            string sqlFilter = "ISNULL(EsIndemnizacion, 0) = 0 ";
 
-            if (distrito != null) sqlFilter += string.Format(@" Distrito = {0}", distrito);
-            if (barrio != null) sqlFilter += string.Format(@" AND IdBarrio = {0}", barrio);
+            // Condiciones de filtrado. Delimita espacio de busqueda y pueden combinarse todos 
+            if (barrio != null) { sqlFilter += string.Format(@" AND IdBarrio = {0}", barrio); }
+            if (annoFiscalInicial != null && annoFiscalFinal != null){
+                sqlFilter += string.Format(@" AND AnnoFiscal BETWEEN {0} AND {1}", annoFiscalInicial, annoFiscalFinal);
+            } else if (annoFiscalInicial != null) { 
+                sqlFilter += string.Format(@" AND AnnoFiscal = {0}", annoFiscalInicial); 
+            }
 
-            if (annoFiscalInicial != null && annoFiscalFinal != null) sqlFilter += string.Format(@" AND AnnoFiscal BETWEEN {0} AND {1}", annoFiscalInicial, annoFiscalFinal);
-            else if (annoFiscalInicial != null) sqlFilter += string.Format(@" AND AnnoFiscal = {0}", annoFiscalInicial);
-
-            if (!string.IsNullOrEmpty(sqlFilter))
-            {
+            //else //anno final solo no tiene sentido , se ignora 
+            if (!string.IsNullOrEmpty(sqlFilter)) {
                 if (sqlFilter.Substring(0, 4) == " AND") sqlFilter = sqlFilter.Substring(4, sqlFilter.Length - 4);
             }
 
-            if (siscat != null) sqlSearch = string.Format(@" CodigoSisCat LIKE '%{0}%'", siscat);
-            else if (siscat4 != null)
-            {
-                sqlSearch = string.Format(@" CodigoSisCat_SCN4 LIKE '%{0}%'", siscat4);
-                if (MP != null) sqlSearch += string.Format(@" AND MPIneter LIKE '%{0}%'", MP);
-                else if (NC != null) sqlSearch += string.Format(@" AND NCIneter LIKE '%{0}%'", NC);
-                else if (NAP != null) sqlSearch += string.Format(@" AND NAP LIKE '%{0}%'", NAP);
-            }
-            else if (NC != null)
-            {
-                sqlSearch = string.Format(@" NCIneter LIKE '%{0}%'", NC);
-            }
-            else if (MP != null)
-            {
-                sqlSearch = string.Format(@" MPIneter LIKE '%{0}%'", MP);
-            }
-            else if (NAP != null)
-            {
-                sqlSearch = string.Format(@" NAP LIKE '%{0}%'", NAP);
-            }
+            // Criterios de busqueda de propiedad 
+            // Si se suministra un siscat, el resto no importa, es unico y representa a la propiedad 
+            if (!string.IsNullOrEmpty(siscat)) sqlSearch = string.Format(@" CodigoSisCat = '{0}'", siscat);
+            else if (!string.IsNullOrEmpty(siscat4)) {
+                // Si se busca por siscat4, tambien pudiera combinarse con alguno de los ineter o el nap, por inconsistencias historicas no se garantiza unicidad 
+                sqlSearch = string.Format(@" CodigoSisCat_SCN4 = '{0}'", siscat4);
 
-            sqlSearch += (direccion == null ? "" : string.Format(@" AND  Direccion_comun LIKE '%{0}%' ", direccion));
+                if (!string.IsNullOrEmpty(MP)) sqlSearch += string.Format(@" AND MPIneter = '{0}'", MP);
+                else if (!string.IsNullOrEmpty(NC)) sqlSearch += string.Format(@" AND NCIneter = '{0}'", NC);
+                else if (!string.IsNullOrEmpty(NAP)) sqlSearch += string.Format(@" AND NAP = '{0}'", NAP);
+            }
+            else if (!string.IsNullOrEmpty(NC)) {
+                //dada la supuesta unicidad del NC se buscaria solo, sin NAP ni MP 
+                sqlSearch = string.Format(@" NCIneter = '{0}'", NC);
+            }
+            else if (!string.IsNullOrEmpty(MP)) {
+                //dada la supuesta unicidad del MP se buscaria solo, sin NAP ni MP 
+                sqlSearch = string.Format(@" MPIneter = '{0}'", MP);
+            }
+            else if (!string.IsNullOrEmpty(NAP)) {
+                //dada la supuesta unicidad del NC se buscaria solo, sin NAP ni MP 
+                sqlSearch = string.Format(@" NAP = '{0}'", NAP);
+            }
+            else; //do nothing, debe haber barrio y/o estado 
 
-            if (!string.IsNullOrEmpty(sqlSearch))
-            {
+            // El tratamiento de la direccion puede ser mas sofisticado, por ejemplo buscando palabras aisladas y no todo con un LIKE 
+            // pero esperemos a presentarlo a los de ventanilla para pasar ese trabajo (YAGNI) 
+            sqlSearch += (string.IsNullOrEmpty(direccion) ? "" : string.Format(@" AND Direccion_comun LIKE '%{0}%' ", direccion));
+
+            //Filtrar por estado, si es especificado 
+            sqlSearch += (estado == null ? "" : string.Format(@" AND REF_Estado = {0} ", estado));
+
+            //Si se permite combinar codigos con direccion, puede sobrar AND inicial cuando no hay codigos 
+            if (!string.IsNullOrEmpty(sqlSearch)) {
                 if (sqlSearch.Substring(0, 4) == " AND") sqlSearch = sqlSearch.Substring(4, sqlSearch.Length - 4);
             }
 
             var sqlStmt = string.Format(@" ({0}) AND ({1})", sqlFilter, sqlSearch);
+
+            // Removing leading or tailing ANDs 
             if (sqlStmt.Substring(0, 4) == " AND") sqlStmt = sqlStmt.Substring(4, sqlStmt.Length - 4);
             if (sqlStmt.Substring(sqlStmt.Length - 4, 4) == " AND") sqlStmt = sqlStmt.Substring(0, sqlStmt.Length - 4);
             if (string.IsNullOrEmpty(sqlStmt)) return null;
 
-            sqlStmt = string.Format(@"
-                            SELECT P.Id, P.CodigoSisCat, P.AnnoFiscal, P.CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.NAP, (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado), C.PROPIETARIO
-                            FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
-                            WHERE {0}", sqlStmt);
-
+            sqlStmt = string.Format(@" 
+                SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal 
+                    , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente 
+                    , P.LtnId 
+                FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO  
+                WHERE {0}", sqlStmt);
             return await this.ExecuteQueryAsync(sqlStmt, null);
         }
 
@@ -182,29 +142,116 @@ namespace Services
             return await this.ExecuteQueryFirstAsync<myTypes.clsPreviewPropiedad>(sqlQuery, null);
         }
 
-        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(Guid idContrib, int aInicial, int aFinal, string? userId)
+        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(
+            //contrib a buscar 
+            string? nombre, string? identificacion
+            //Condiciones de filtro para delimitar espacio de busqueda 
+            , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
+            // para bitacora y permisos 
+            , string? userId)
         {
-            var sqlStmt = string.Format(@"
-                        SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal
-                            , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
-                            , P.LtnId
-                        FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO 
-                        WHERE P.idContribuyente = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0 ", idContrib, aInicial, aFinal);
+            //Preparando la consulta. Cuando un item no es nulo se construye la consulta SQL que le corresponde  
+            string sqlSearch = string.Empty;
 
+            string sqlFilter = " ISNULL(EsIndemnizacion, 0) = 0 ";
+
+            // Condicines de filtrado. Delimita espacio de busqueda y pueden combinarse todos 
+            if (estado != null) { sqlFilter += string.Format(@" AND REF_Estado = {0}", estado); }
+
+            if (annoFiscalInicial != null && annoFiscalFinal != null && annoFiscalInicial != annoFiscalFinal) {
+                sqlFilter += string.Format(@" AND AnnoFiscal BETWEEN {0} AND {1}", annoFiscalInicial, annoFiscalFinal);
+            }
+
+            else if (annoFiscalInicial != null) { sqlFilter += string.Format(@" AND AnnoFiscal = {0}", annoFiscalInicial); }
+
+            //else //anno final solo no tiene sentido , se ignora 
+            if (!string.IsNullOrEmpty(sqlFilter)) {
+                if (sqlFilter.Substring(0, 4) == " AND") sqlFilter = sqlFilter.Substring(4, sqlFilter.Length - 4);
+            }
+
+            // Criterios de busqueda de propiedad por contribuyente 
+            // Si se suministra un id el nombre es irrelevante 
+            if (!string.IsNullOrEmpty(identificacion)) sqlSearch = string.Format(@" C.Identificacion = '{0}'", identificacion);
+
+            else if (nombre != null) sqlSearch = string.Format(@" C.PROPIETARIO LIKE'%{0}%'", nombre);
+
+            if (string.IsNullOrEmpty(sqlSearch)) return null; //Criterio de busqueda obligatorio, filytos no 
+
+            sqlFilter = (!string.IsNullOrEmpty(sqlFilter) ? string.Format(@" AND {0}", sqlFilter) : string.Empty);
+
+            var sqlStmt = string.Format(@" {0} {1}", sqlSearch, sqlFilter);
+
+            // Removing leading or tailing ANDs 
+            if (sqlStmt.Substring(0, 4) == " AND") sqlStmt = sqlStmt.Substring(4, sqlStmt.Length - 4);
+            if (sqlStmt.Substring(sqlStmt.Length - 4, 4) == " AND") sqlStmt = sqlStmt.Substring(0, sqlStmt.Length - 4);
+            if (string.IsNullOrEmpty(sqlStmt)) return null;
+
+            sqlStmt = string.Format(@" 
+                SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal 
+                    , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente 
+                    , P.LtnId 
+                FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO  
+                WHERE {0}", sqlStmt);
             return await this.ExecuteQueryAsync(sqlStmt, null);
         }
 
-        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(Guid idPropiet, int aInicial, int aFinal, string? userId)
+        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(
+        //contrib a buscar 
+        string? nombre, string? identificacion
+        //Condiciones de filtro para delimitar espacio de busqueda 
+        , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
+        // para bitacora y permisos 
+        , string? userId) 
         {
-            var sqlStmt = string.Format(@"
-                        SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal
-                            , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
-                            , P.LtnId
-                        FROM PD_Propiedades P 
-                            INNER JOIN LNK_Propiedades_Propietarios LNK ON LNK.IdPropiedad = P.Id
-                            INNER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON LNK.IdPropietario = C.IDPROPIETARIO 
-                        WHERE LNK.IdPropietario = '{0}' AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0 ", idPropiet, aInicial, aFinal);
 
+            //Preparando la consulta. Cuando un item no es nulo se construye la consulta SQL que le corresponde  
+            string sqlSearch = string.Empty;
+
+            string sqlFilter = " ISNULL(EsIndemnizacion, 0) = 0 ";
+
+            // Condicines de filtrado. Delimita espacio de busqueda y pueden combinarse todos 
+            if (estado != null) { sqlFilter += string.Format(@" REF_Estado = {0}", estado); }
+
+            if (annoFiscalInicial != null && annoFiscalFinal != null && annoFiscalInicial != annoFiscalFinal) {
+                sqlFilter += string.Format(@" AND AnnoFiscal BETWEEN {0} AND {1}", annoFiscalInicial, annoFiscalFinal);
+            }
+
+            else if (annoFiscalInicial != null) { sqlFilter += string.Format(@" AND AnnoFiscal = {0}", annoFiscalInicial); }
+
+            //else //anno final solo no tiene sentido , se ignora 
+            if (!string.IsNullOrEmpty(sqlFilter)) {
+                if (sqlFilter.Substring(0, 4) == " AND") sqlFilter = sqlFilter.Substring(4, sqlFilter.Length - 4);
+            }
+
+            // Criterios de busqueda de propiedad por contribuyente 
+            // Si se suministra un id el nombre es irrelevante 
+            if (identificacion != null) sqlSearch = string.Format(@" c.Identificacion = '{0}'", identificacion);
+
+            else if (nombre != null) sqlSearch = string.Format(@" C.PROPIETARIO LIKE'%{0}%'", nombre);
+
+            if (string.IsNullOrEmpty(sqlSearch)) return null; //Criterio de busqueda obligatorio, filytos no 
+
+            sqlFilter = (!string.IsNullOrEmpty(sqlFilter) ? string.Format(@" AND {0}", sqlFilter) : string.Empty);
+
+            var sqlStmt = string.Format(@" {0} {1}", sqlSearch, sqlFilter);
+
+            // Removing leading or tailing ANDs 
+            if (sqlStmt.Substring(0, 4) == " AND") sqlStmt = sqlStmt.Substring(4, sqlStmt.Length - 4);
+
+            if (sqlStmt.Substring(sqlStmt.Length - 4, 4) == " AND") sqlStmt = sqlStmt.Substring(0, sqlStmt.Length - 4);
+
+            if (string.IsNullOrEmpty(sqlStmt)) return null;
+
+
+
+            sqlStmt = string.Format(@" 
+                SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal 
+                    , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente 
+                    , P.LtnId 
+                FROM PD_Propiedades P  
+                LEFT OUTER JOIN LNK_Propiedades_Propietarios LNK ON LNK.IdPropiedad = P.Id 
+                LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON LNK.IdPropietario = C.IDPROPIETARIO   
+                WHERE {0}", sqlStmt);
             return await this.ExecuteQueryAsync(sqlStmt, null);
         }
 
@@ -263,6 +310,22 @@ namespace Services
                                     , P.LtnId
                                   FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO
                                   WHERE {0}) U", sqlWhere);
+            return await this.ExecuteQueryAsync(sqlStmt, null);
+        }
+
+        public async Task<IEnumerable<myTypes.clsEncontradas>>? SearchPropiedadPorBarrio(int idBarrio, int? aInicial, int aFinal, int? idEstado, string userId)
+
+        {
+            var auxSQL = (idEstado == null ? "" : string.Format(@" AND REF_Estado = {0}", idEstado));
+
+            var sqlStmt = string.Format(@" 
+                SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal 
+                    , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente 
+                    , P.LtnId 
+                FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO  
+                WHERE P.IdBarrio = {0} AND P.AnnoFiscal BETWEEN {1} AND {2} AND EsIndemnizacion = 0 {3} ORDER BY CodigoSisCat, Annofiscal"
+            , idBarrio, aInicial, aFinal, auxSQL);
+
             return await this.ExecuteQueryAsync(sqlStmt, null);
         }
     }

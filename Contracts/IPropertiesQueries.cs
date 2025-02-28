@@ -10,17 +10,28 @@ namespace Contracts
 {
     public interface IPropertiesQueries : IQueriesBase<myTypes.clsEncontradas>
     {
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedades(string? direccion, int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? manzana, string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>> LikeSearchPropiedad(
-            //Codigos a buscar
+        Task<IEnumerable<myTypes.clsEncontradas>> ExactSearchPropiedad(
+            //Codigos a buscar 
             string? siscat, string? siscat4, string? MP, string? NC, string? NAP, string? direccion
-            //Condiciones de filtro para delimitar espacio de busqueda
-            , int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio
-            // para bitacora y permisosX
+            //Condiciones de filtro para delimitar espacio de busqueda 
+            , int? annoFiscalInicial, int? annoFiscalFinal, int? distrito, int? barrio, int? estado
+            // para bitacora y permisos 
             , string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(Guid idContrib, int aInicial, int aFinal, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribuyente(
+            //contrib a buscar 
+            string? nombre, string? identificacion
+            //Condiciones de filtro para delimitar espacio de busqueda 
+            , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
+            // para bitacora y permisos 
+            , string? userId);
         Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesPorLtnId(string? ltnids, int aInicial, int aFinal, string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(Guid idContrib, int aInicial, int aFinal, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorPropietario(
+            //contrib a buscar 
+            string? nombre, string? identificacion
+            //Condiciones de filtro para delimitar espacio de busqueda 
+            , int? annoFiscalInicial, int? annoFiscalFinal, int? estado
+            // para bitacora y permisos 
+            , string? userId);
         Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadPorContribyenteORPropietario(
             //contrib a buscar
             string? nombre, string? identificacion
@@ -29,5 +40,6 @@ namespace Contracts
             // para bitacora y permisos
             , string? userId);
         Task<myTypes.clsPreviewPropiedad>? GetPropiedadPreview(int id, string? userId);
+        Task<IEnumerable<myTypes.clsEncontradas>>? SearchPropiedadPorBarrio(int idBarrio, int? aInicial, int aFinal, int? idEstado, string userId)
     }
 }

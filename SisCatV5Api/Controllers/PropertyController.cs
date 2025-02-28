@@ -24,51 +24,16 @@ namespace SisCatV5Api.Controllers
 
         [HttpGet]
         [Route("properties")]
-        public async Task<IActionResult> SearchPropiedades([FromQuery] SearchPropertiesParameters parameters)
+        public async Task<IActionResult> ExactSearchPropiedad([FromQuery] ExactSearchPropertiesParameters parameters)
         {
-            var cacheKey = CacheKeyBuilder.BuildCacheKey("properties", parameters);
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("exact-search-properties", parameters);
             Console.WriteLine(cacheKey);
             IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
                 if (models is null)
                 {
-                    models = await _service.Properties.SearchPropiedades(
-                        parameters.Address,
-                        parameters.InitialFiscalYear,
-                        parameters.FinalFiscalYear,
-                        parameters.District,
-                        parameters.NeighborhoodId,
-                        parameters.BlockId,
-                        ""
-                    );
-                    _cache.Add(cacheKey, models);
-                }
-                else
-                {
-                    Console.WriteLine("En Caché" + cacheKey);
-                }
-                return Ok(models);
-            }
-            catch (Exception ex)
-            {
-                _logger.Error(ex, "Something went wrong inside SearchPropiedades action");
-                return StatusCode(500, "Internal server error");
-            }
-        }
-
-        [HttpGet]
-        [Route("like-properties")]
-        public async Task<IActionResult> LikeSearchPropiedades([FromQuery] LikeSearchPropertiesParameters parameters)
-        {
-            var cacheKey = CacheKeyBuilder.BuildCacheKey("like-properties", parameters);
-            Console.WriteLine(cacheKey);
-            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
-            try
-            {
-                if (models is null)
-                {
-                    models = await _service.Properties.LikeSearchPropiedad(
+                    models = await _service.Properties.ExactSearchPropiedad(
                         parameters.SisCat,
                         parameters.Siscat4,
                         parameters.MP,
@@ -77,8 +42,9 @@ namespace SisCatV5Api.Controllers
                         parameters.Address,
                         parameters.InitialFiscalYear,
                         parameters.FinalFiscalYear,
-                        parameters.District,
+                        null,
                         parameters.NeighborhoodId,
+                        parameters.StateId,
                         ""
                     );
                     _cache.Add(cacheKey, models);
@@ -108,9 +74,11 @@ namespace SisCatV5Api.Controllers
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedadPorContribuyente(
-                        parameters.ContributorId,
+                        parameters.Name,
+                        parameters.Identification,
                         parameters.InitialFiscalYear.Value,
                         parameters.FinalFiscalYear.Value,
+                        parameters.StateId,
                         ""
                     );
                     _cache.Add(cacheKey, models);
@@ -136,9 +104,11 @@ namespace SisCatV5Api.Controllers
                 if (models is null)
                 {
                     models = await _service.Properties.SearchPropiedadPorPropietario(
-                        parameters.OwnerId,
+                        parameters.Name,
+                        parameters.Identification,
                         parameters.InitialFiscalYear.Value,
                         parameters.FinalFiscalYear.Value,
+                        parameters.StateId,
                         ""
                     );
                     _cache.Add(cacheKey, models);
@@ -225,6 +195,35 @@ namespace SisCatV5Api.Controllers
             catch (Exception ex)
             {
                 _logger.Error(ex, "Something went wrong inside GetMap action");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
+        [Route("neighborhood")]
+        public async Task<IActionResult> Neighborhood([FromQuery] SearchByBarrioParameters parameters)
+        {
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("neighborhood", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
+            try
+            {
+                if (models is null)
+                {
+                    models = await _service.Properties.SearchPropiedadPorBarrio(
+                        parameters.NeighborhoodId,
+                        parameters.InitialFiscalYear.Value,
+                        parameters.FinalFiscalYear.Value,
+                        parameters.StateId,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
+                }
+                return Ok(models);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Something went wrong inside Neighborhood action");
                 return StatusCode(500, "Internal server error");
             }
         }

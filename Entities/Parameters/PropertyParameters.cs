@@ -17,35 +17,9 @@ namespace Entities.Parameters
     }
 
     /// <summary>
-    /// Parameters for the 'SearchPropiedades' endpoint.
-    /// </summary>
-    public class SearchPropertiesParameters : FiscalYearParameters
-    {
-        /// <summary>
-        /// Address filter.
-        /// </summary>
-        public string? Address { get; set; }
-
-        /// <summary>
-        /// District filter.
-        /// </summary>
-        public int? District { get; set; }
-
-        /// <summary>
-        /// Neighborhood (Barrios) filter.
-        /// </summary>
-        public int? NeighborhoodId { get; set; }
-
-        /// <summary>
-        /// Block (Manzanas) filter.
-        /// </summary>
-        public int? BlockId { get; set; }
-    }
-
-    /// <summary>
     /// Parameters for the 'LikeSearchPropiedad' endpoint.
     /// </summary>
-    public class LikeSearchPropertiesParameters : FiscalYearParameters
+    public class ExactSearchPropertiesParameters : FiscalYearParameters
     {
         /// <summary>
         /// SisCat code filter.
@@ -77,10 +51,11 @@ namespace Entities.Parameters
         /// </summary>
         public string? Address { get; set; }
 
+
         /// <summary>
-        /// District filter.
+        /// Optional State Id filter.
         /// </summary>
-        public int? District { get; set; }
+        public int? StateId { get; set; }
 
         /// <summary>
         /// Neighborhood filter.
@@ -94,9 +69,19 @@ namespace Entities.Parameters
     public class SearchByContributorParameters : FiscalYearParameters
     {
         /// <summary>
-        /// Contributor unique identifier.
+        /// Name filter (either contributor or owner).
         /// </summary>
-        public Guid ContributorId { get; set; }
+        public string? Name { get; set; }
+
+        /// <summary>
+        /// Identification filter (e.g. cedula, RUC).
+        /// </summary>
+        public string? Identification { get; set; }
+
+        /// <summary>
+        /// Optional state filter.
+        /// </summary>
+        public int? StateId { get; set; }
     }
 
     /// <summary>
@@ -105,14 +90,14 @@ namespace Entities.Parameters
     public class SearchByOwnerParameters : FiscalYearParameters
     {
         /// <summary>
-        /// Owner unique identifier.
-        /// </summary>
-        public Guid OwnerId { get; set; }
-
-        /// <summary>
-        /// Optional name filter for owner.
+        /// Name filter (either contributor or owner).
         /// </summary>
         public string? Name { get; set; }
+
+        /// <summary>
+        /// Identification filter (e.g. cedula, RUC).
+        /// </summary>
+        public string? Identification { get; set; }
 
         /// <summary>
         /// Optional State Id filter.
@@ -139,6 +124,23 @@ namespace Entities.Parameters
         /// Optional state filter.
         /// </summary>
         public int? StateId { get; set; }
+    }
+
+    /// <summary>
+    /// Parameters for searching properties by district
+    /// </summary>
+    public class SearchByBarrioParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Disrict Id
+        /// </summary>
+        public int NeighborhoodId { get; set; }
+
+        /// <summary>
+        /// Optional state filter.
+        /// </summary>
+        public int? StateId { get; set; }
+
     }
 
     /// <summary>
