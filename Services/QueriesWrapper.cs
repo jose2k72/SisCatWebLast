@@ -1,7 +1,6 @@
 ﻿using Contracts;
 using DapperQueries;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +14,10 @@ namespace Services
         private readonly string? _connectionString;
         private IStaticsQueries _staticsQueries;
         private IPropertiesQueries _propertiesService;
-        private readonly ILogger _logger;
 
-        public QueriesWrapper(IConfiguration configuration, ILogger<QueriesWrapper> logger)
+        public QueriesWrapper(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("SQLDB");
-            _logger = logger;
         }
 
         public IStaticsQueries Statics
@@ -29,7 +26,7 @@ namespace Services
             {
                 if (_staticsQueries == null)
                 {
-                    _staticsQueries = new StaticsQueriess(_connectionString, _logger);
+                    _staticsQueries = new StaticsQueriess(_connectionString);
                 }
                 return _staticsQueries;
             }
@@ -41,7 +38,7 @@ namespace Services
             {
                 if (_propertiesService == null)
                 {
-                    _propertiesService = new PropertiesQueries(_connectionString, _logger);
+                    _propertiesService = new PropertiesQueries(_connectionString);
                 }
                 return _propertiesService;
             }

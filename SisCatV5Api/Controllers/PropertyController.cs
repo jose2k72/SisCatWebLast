@@ -184,10 +184,11 @@ namespace SisCatV5Api.Controllers
                 int previousYear = currentYear - 1;
 
                 var cacheKey = CacheKeyBuilder.BuildCacheKey("map", new { map.ids, currentYear, previousYear });
+
                 var models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
                 if (models is null)
                 {
-                    models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, currentYear, currentYear, "");
+                    models = await _service.Properties.SearchPropiedadesPorLtnId(map.ids, previousYear, currentYear, "");
                     _cache.Add(cacheKey, models);
                 }
                 return Ok(models);
