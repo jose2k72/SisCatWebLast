@@ -76,8 +76,8 @@ namespace SisCatV5Api.Controllers
                     models = await _service.Properties.SearchPropiedadPorContribuyente(
                         parameters.Name,
                         parameters.Identification,
-                        parameters.InitialFiscalYear.Value,
-                        parameters.FinalFiscalYear.Value,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
                         parameters.StateId,
                         ""
                     );
@@ -106,8 +106,8 @@ namespace SisCatV5Api.Controllers
                     models = await _service.Properties.SearchPropiedadPorPropietario(
                         parameters.Name,
                         parameters.Identification,
-                        parameters.InitialFiscalYear.Value,
-                        parameters.FinalFiscalYear.Value,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
                         parameters.StateId,
                         ""
                     );
@@ -213,8 +213,8 @@ namespace SisCatV5Api.Controllers
                 {
                     models = await _service.Properties.SearchPropiedadPorBarrio(
                         parameters.NeighborhoodId,
-                        parameters.InitialFiscalYear.Value,
-                        parameters.FinalFiscalYear.Value,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear ?? DateTime.Now.Year,
                         parameters.StateId,
                         ""
                     );
