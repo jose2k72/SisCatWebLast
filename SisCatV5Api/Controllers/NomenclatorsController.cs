@@ -2,7 +2,7 @@
 using Entities.Models;
 using Entities.Parameters;
 using Microsoft.AspNetCore.Mvc;
-using System.Runtime.Caching;
+using Serilog;
 using static Entities.NonPersistentTypes.myTypes;
 
 namespace SisCatV5Api.Controllers
@@ -11,11 +11,11 @@ namespace SisCatV5Api.Controllers
     [Route("[controller]")]
     public class NomenclatorsController : ControllerBase
     {
-        private readonly ILoggerManager _logger;
+        private readonly Serilog.ILogger _logger;
         private INomenclators _nomenclatorsService;
         private ICacheService _cache;
 
-        public NomenclatorsController(INomenclators nomenclatorsService, ILoggerManager logger, ICacheService cache)
+        public NomenclatorsController(INomenclators nomenclatorsService, Serilog.ILogger logger, ICacheService cache)
         {
             _logger = logger;
             _nomenclatorsService = nomenclatorsService;
@@ -40,8 +40,7 @@ namespace SisCatV5Api.Controllers
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                Console.WriteLine($"Something went wrong inside Neighborhoods action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside GetNeighborhoods action");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -63,8 +62,7 @@ namespace SisCatV5Api.Controllers
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside GetBlocks action");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -86,8 +84,7 @@ namespace SisCatV5Api.Controllers
             }
             catch (Exception ex)
             {
-                // TODO: add miscleaneous log
-                _logger.LogError($"Something went wrong inside GetAllOwners action: {ex.Message}");
+                _logger.Error(ex, "Something went wrong inside GetStates action");
                 return StatusCode(500, "Internal server error");
             }
         }
