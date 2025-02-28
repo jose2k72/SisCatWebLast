@@ -40,6 +40,6 @@ namespace Contracts
             // para bitacora y permisos
             , string? userId);
         Task<myTypes.clsPreviewPropiedad>? GetPropiedadPreview(int id, string? userId);
-        Task<IEnumerable<myTypes.clsEncontradas>>? SearchPropiedadPorBarrio(int idBarrio, int? aInicial, int aFinal, int? idEstado, string userId)
+        Task<IEnumerable<myTypes.clsEncontradas>>? SearchPropiedadPorBarrio(int idBarrio, int? aInicial, int aFinal, int? idEstado, string userId);
     }
 }

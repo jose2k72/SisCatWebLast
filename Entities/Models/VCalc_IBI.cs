@@ -7,8 +7,6 @@ namespace Entities.Models;
 
 public partial class VCalc_IBI
 {
-    public int Id { get; set; }
-
     public int? IdPropiedad { get; set; }
 
     public Guid? IdContribuyente { get; set; }

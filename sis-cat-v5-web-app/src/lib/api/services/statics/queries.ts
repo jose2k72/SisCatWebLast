@@ -118,17 +118,6 @@ export function useStaticsPropertyQueries(params: PropertyStaticsSearchParams) {
         })),
       },
       {
-        queryKey: [PROPIEDAD_DEUDAS_QUERY_KEY, params],
-        queryFn: async () => await StaticsService.getPropiedadDeudas(params),
-        select: (data: V_SUAM_Deudas[]) => data
-          .sort((a, b) => (a.annoFiscal ?? 0) - (b.annoFiscal ?? 0))
-          .map((item) => ({
-            'Año': item.annoFiscal,
-            'Deuda': item.deuda,
-            'Multa': item.multa,
-          })),
-      },
-      {
         queryKey: [PROPIEDAD_CATASTRALES_QUERY_KEY, params],
         queryFn: async () => await StaticsService.getPropiedadCatastrales(params),
         select: (data: clsPropiedadValoresCatastrales[]) => data
@@ -140,6 +129,17 @@ export function useStaticsPropertyQueries(params: PropertyStaticsSearchParams) {
             'Valor Mejoras': item.valorMejoras,
             'Valor Edificaciones': item.valorEdificaciones,
             'Valor Mejoras Edificaciones': item.valorMejorasEdficiaciones,
+          })),
+      },
+      {
+        queryKey: [PROPIEDAD_DEUDAS_QUERY_KEY, params],
+        queryFn: async () => await StaticsService.getPropiedadDeudas(params),
+        select: (data: V_SUAM_Deudas[]) => data
+          .sort((a, b) => (a.annoFiscal ?? 0) - (b.annoFiscal ?? 0))
+          .map((item) => ({
+            'Año': item.annoFiscal,
+            'Deuda': item.deuda,
+            'Multa': item.multa,
           })),
       },
       {

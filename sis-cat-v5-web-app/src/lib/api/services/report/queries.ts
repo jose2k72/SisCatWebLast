@@ -13,11 +13,11 @@ export function useGeneratePdf() {
     const params: ReportParams = {
       rptName: rptName as string,
       siscatcode: siscatcode as string,
-      annoFiscal: annoFiscal as number,
+      annoFiscal: annoFiscal as number, 
       barrios: [],
       predios: [],
       ...(rptName === 'rptMora_Deudas_Por_Propiedad' ? {
-        annoFiscal: 2015,
+        annoFiscal: annoFiscal as number,
         annoFiscalFinal: new Date().getFullYear()
       } : {}),
       ...(rptName === 'rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD' ? {
