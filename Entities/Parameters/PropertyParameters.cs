@@ -34,17 +34,7 @@ namespace Entities.Parameters
         /// <summary>
         /// MP filter.
         /// </summary>
-        public string? MP { get; set; }
-
-        /// <summary>
-        /// NC filter.
-        /// </summary>
-        public string? NC { get; set; }
-
-        /// <summary>
-        /// NAP filter.
-        /// </summary>
-        public string? NAP { get; set; }
+        public string? Ineter { get; set; }
 
         /// <summary>
         /// Address filter.

@@ -31,14 +31,29 @@ namespace SisCatV5Api.Controllers
             IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
             try
             {
+
                 if (models is null)
                 {
+                    string? mp = null, nc = null, nap = null;
+
+                    if (!string.IsNullOrEmpty(parameters.Ineter))
+                    {
+                        if (parameters.Ineter.Substring(0, 2) == "29" && parameters.Ineter.Length == 15)
+                        {
+                            mp = parameters.Ineter;
+                        }
+                        else if (parameters.Ineter.Substring(0, 2) == "53" && parameters.Ineter.Length == 14)
+                        {
+                            nc = parameters.Ineter;
+                        }
+                    }
+
                     models = await _service.Properties.ExactSearchPropiedad(
                         parameters.SisCat,
                         parameters.Siscat4,
-                        parameters.MP,
-                        parameters.NC,
-                        parameters.NAP,
+                        mp,
+                        nc,
+                        nap,
                         parameters.Address,
                         parameters.InitialFiscalYear,
                         parameters.FinalFiscalYear,

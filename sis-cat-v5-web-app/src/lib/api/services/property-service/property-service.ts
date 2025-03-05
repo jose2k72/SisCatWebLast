@@ -1,13 +1,13 @@
 import { PropertyEndpoints } from './config';
 import request from '../../request';
+import { Property, PropertyPreview } from './types';
 import { 
   SearchPropertiesParams, 
-  LikeSearchPropertiesParams, 
+  NeighborhoodPropertiesParams, 
   SearchByContribuyenteParams, 
   SearchByPropietarioParams, 
   SearchByContribuyenteOrPropietarioParams 
-} from '../../../utils/property-search-params';
-import { Property, PropertyPreview } from './types';
+} from '@/lib/utils/property-search-params';
 
 export class PropertyService {
   public static readonly searchProperties = (params: SearchPropertiesParams): Promise<Property[]> => {
@@ -18,9 +18,9 @@ export class PropertyService {
     });
   };
 
-  public static readonly likeSearchProperties = (params: LikeSearchPropertiesParams): Promise<Property[]> => {
+  public static readonly searchNeighborhoodProperties = (params: NeighborhoodPropertiesParams): Promise<Property[]> => {
     return request({
-      url: PropertyEndpoints.likeSearchProperties(),
+      url: PropertyEndpoints.getNeighborhoodProperties(),
       method: 'GET',
       params,
     });

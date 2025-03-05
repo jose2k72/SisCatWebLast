@@ -2,13 +2,13 @@ import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { PropertyService } from "./property-service";
 import { 
   SearchPropertiesParams, 
-  LikeSearchPropertiesParams, 
+  NeighborhoodPropertiesParams, 
   SearchByContribuyenteParams, 
   SearchByPropietarioParams, 
   SearchByContribuyenteOrPropietarioParams, 
-  propertySearchParams
+  propertySearchParams,
+  getEndpointType
 } from '../../../utils/property-search-params';
-import { getPropertyQueryType } from "../../../utils/get-property-query-type";
 import { isNotEmpty } from "../../../utils/is-not-empty";
 import { useQueryStates } from "nuqs";
 import { useLocalStorage } from "usehooks-ts";
@@ -20,32 +20,74 @@ export const MAP_QUERY_KEY = "MAP_QUERY_KEY";
 /**
  * Custom hook to fetch properties based on the provided search parameters.
  *
- * @param propertyParams - The search parameters for querying properties.
  * @returns The result of the query, including the fetched data and query status.
- *
- * The function determines the type of query to perform based on the provided parameters
- * and executes the corresponding search function from the PropertyService.
- *
- * The query will only be executed if the necessary parameters are provided and valid.
- *
- * Query types and their required parameters:
- * - 'like-properties': Requires `params.SisCat` to be non-empty.
- * - 'contribuyente': Requires `params.Contribuyente` to be non-empty.
- * - 'propietario': Requires `params.ID` to be non-empty.
- * - 'propietario-contribuyente': Requires both `params.Contribuyente` and `params.ID` to be non-empty.
- * - Default: Requires `params.InitialFiscalYear` to be non-empty.
- *
- * The query key is composed of `PROPERTIES_QUERY_KEY`, the search parameters, and the determined query type.
  */
 export function useProperties() {
-  const [propertyParams] = useQueryStates(propertySearchParams)
-  const { type: queryType, params: queryParams } = getPropertyQueryType(propertyParams);
+  const [propertyParams] = useQueryStates(propertySearchParams);
+  const queryType = getEndpointType(propertyParams);
 
-  console.log(queryType);
+  console.log({ propertyParams, queryType });
+  // Preparamos los parámetros según el tipo de consulta
+  const queryParams = (() => {
+    switch (queryType) {
+      case 'properties':
+        return {
+          SisCat: propertyParams.SisCat,
+          Siscat4: propertyParams.Siscat4,
+          Ineter: propertyParams.Ineter,
+          Address: propertyParams.Address,
+          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          NeighborhoodId: propertyParams.NeighborhoodId,
+          StateId: propertyParams.StateId
+        } as SearchPropertiesParams;
+        
+      case 'neighborhood':
+        return {
+          NeighborhoodId: propertyParams.NeighborhoodId,
+          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          StateId: propertyParams.StateId
+        } as NeighborhoodPropertiesParams;
+        
+      case 'contribuyente':
+        return {
+          Name: propertyParams.Name,
+          Identification: propertyParams.Identification,
+          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          StateId: propertyParams.StateId
+        } as SearchByContribuyenteParams;
+        
+      case 'propietario':
+        return {
+          Name: propertyParams.Name,
+          Identification: propertyParams.Identification,
+          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          StateId: propertyParams.StateId
+        } as SearchByPropietarioParams;
+        
+      case 'propietario-contribuyente':
+        return {
+          Name: propertyParams.Name,
+          Identification: propertyParams.Identification,
+          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          StateId: propertyParams.StateId
+        } as SearchByContribuyenteOrPropietarioParams;
+        
+      default:
+        return {} as SearchPropertiesParams;
+    }
+  })();
+
   const queryFn = () => {
     switch (queryType) {
-      case 'like-properties':
-        return PropertyService.likeSearchProperties(queryParams as LikeSearchPropertiesParams);
+      case 'properties':
+        return PropertyService.searchProperties(queryParams as SearchPropertiesParams);
+      case 'neighborhood':
+        return PropertyService.searchNeighborhoodProperties(queryParams as NeighborhoodPropertiesParams);
       case 'contribuyente':
         return PropertyService.searchByContribuyente(queryParams as SearchByContribuyenteParams);
       case 'propietario':
@@ -59,11 +101,20 @@ export function useProperties() {
 
   const shouldFetch = () => {
     if (!isNotEmpty(queryParams.InitialFiscalYear)) return false;
-    if (queryType === 'like-properties' && !isNotEmpty(queryParams.SisCat)) return false;
-    if (queryType === 'contribuyente' && !isNotEmpty(queryParams.Name)) return false;
-    if (queryType === 'propietario' && !isNotEmpty(queryParams.ID)) return false;
-    if (queryType === 'propietario-contribuyente' && !isNotEmpty(queryParams.Name) && !isNotEmpty(queryParams.ID)) return false;
-    return true;
+    
+    switch (queryType) {
+      case 'properties':
+        return isNotEmpty(propertyParams.SisCat) || isNotEmpty(propertyParams.Siscat4) || 
+               isNotEmpty(propertyParams.Ineter) || isNotEmpty(propertyParams.Address);
+      case 'neighborhood':
+        return isNotEmpty(propertyParams.NeighborhoodId);
+      case 'contribuyente':
+      case 'propietario':
+      case 'propietario-contribuyente':
+        return isNotEmpty(propertyParams.Name) || isNotEmpty(propertyParams.Identification);
+      default:
+        return false;
+    }
   };
 
   return useQuery({

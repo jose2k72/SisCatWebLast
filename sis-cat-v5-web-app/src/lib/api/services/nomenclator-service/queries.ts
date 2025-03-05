@@ -9,6 +9,7 @@ export function useNomenclatorStates() {
     return useQuery({
         queryKey: [STATES_QUERY_KEY],
         queryFn: NomenclatorService.getStates,
+        staleTime: 1000 * 60 * 60, // 1 hora
     });
 }
 
@@ -16,6 +17,7 @@ export function useNomenclatorNeighborhoods() {
     return useQuery({
         queryKey: [NEIGHBORHOODS_QUERY_KEY],
         queryFn: NomenclatorService.getNeighborhoods,
+        staleTime: 1000 * 60 * 60, // 1 hora
     });
 }
 
@@ -23,5 +25,6 @@ export function useNomenclatorBlocks() {
     return useQuery({
         queryKey: [BLOCKS_QUERY_KEY],
         queryFn: NomenclatorService.getBlocks,
+        staleTime: 1000 * 60 * 60, // 1 hora
     });
 }
