@@ -9,7 +9,6 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useProperties } from '../../lib/api/services/property-service/queries';
 import { Property } from '../../lib/api/services/property-service/types';
-import { DrawerFilters } from './drawer-filters';
 import DetailedView from './detailed-view';
 
 interface RowProps {
@@ -128,7 +127,6 @@ export default function PropertiesTable() {
               Resultado de Consulta
             </Typography>
             <Box sx={{ display: 'flex', gap: 1 }}>
-              <DrawerFilters />
               {/* <SummaryInfoDialog
                 idProps={idProps}
                 annoFiscal={filters?.FinalFiscalYear}
