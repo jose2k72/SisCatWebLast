@@ -10,7 +10,6 @@ export function NomenclatorsFields() {
   const [query] = useQueryStates(propertySearchParams);
   const [stateValue, setStateValue] = useState<number | null>(query.StateId);
   const [neighborhoodValue, setNeighborhoodValue] = useState<number | null>(query.NeighborhoodId);
-  const [blockValue, setBlockValue] = useState<number | null>(query.BlockId);
 
   const { data: states, isLoading: loadingStates } = useNomenclatorStates();
   const { data: neighborhoods, isLoading: loadingNeighborhoods } = useNomenclatorNeighborhoods();
@@ -40,16 +39,6 @@ export function NomenclatorsFields() {
           loading={loadingNeighborhoods}
           value={neighborhoodValue}
           onChange={setNeighborhoodValue}
-        />
-      </Grid>
-      <Grid item xs={12}>
-        <CustomAutocomplete
-          label="Manzana"
-          id="BlockId"
-          options={uniqueBlocks.map((item) => ({ id: item.id, label: item.codigoSisCat }))}
-          loading={loadingBlocks}
-          value={blockValue}
-          onChange={setBlockValue}
         />
       </Grid>
     </Grid>
