@@ -9,13 +9,19 @@ import {
   MenuItem,
   FormControl,
   InputLabel,
+  Box
 } from "@mui/material"
 import { useQueryStates } from "nuqs"
 import { propertySearchParams } from "@/lib/utils/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates } from "@/lib/api/services/nomenclator-service/queries"
+import { Search } from "lucide-react"
 
-export default function PersonSearchForm() {
+interface PersonSearchFormProps {
+  onComplete?: () => void;
+}
+
+export default function PersonSearchForm({ onComplete }: PersonSearchFormProps) {
   const [query, setQuery] = useQueryStates(propertySearchParams)
   const { data: states, isLoading: loadingStates } = useNomenclatorStates()
 
@@ -42,6 +48,10 @@ export default function PersonSearchForm() {
       IsContributor: data.IsContributor === "on",
       IsOwner: data.IsOwner === "on",
     })
+    
+    if (onComplete) {
+      onComplete();
+    }
   }
 
   return (
@@ -109,13 +119,20 @@ export default function PersonSearchForm() {
           </FormControl>
         </Grid>
         <Grid item xs={12}>
-          <Button type="submit" variant="contained" color="primary" fullWidth>
-            Buscar
-          </Button>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <Button 
+              type="submit" 
+              variant="contained" 
+              color="primary" 
+              startIcon={<Search />}
+              size="large"
+            >
+              Buscar
+            </Button>
+          </Box>
         </Grid>
       </Grid>
     </form>
   )
 }
 
-    

@@ -1,11 +1,16 @@
 import type React from "react"
-import { TextField, Button, Grid, Select, MenuItem, FormControl, InputLabel } from "@mui/material"
+import { TextField, Button, Grid, Select, MenuItem, FormControl, InputLabel, Box } from "@mui/material"
 import { useQueryStates } from "nuqs"
 import { propertySearchParams } from "@/lib/utils/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates, useNomenclatorNeighborhoods } from "@/lib/api/services/nomenclator-service/queries"
+import { Search } from "lucide-react"
 
-export default function ExactSearchForm() {
+interface ExactSearchFormProps {
+  onComplete?: () => void;
+}
+
+export default function ExactSearchForm({ onComplete }: ExactSearchFormProps) {
   const [query, setQuery] = useQueryStates(propertySearchParams)
   const { data: states, isLoading: loadingStates } = useNomenclatorStates()
   const { data: neighborhoods, isLoading: loadingNeighborhoods } = useNomenclatorNeighborhoods()
@@ -28,6 +33,10 @@ export default function ExactSearchForm() {
       StateId: data.StateId ? Number.parseInt(data.StateId as string) : null,
       NeighborhoodId: data.NeighborhoodId ? Number.parseInt(data.NeighborhoodId as string) : null,
     })
+    
+    if (onComplete) {
+      onComplete();
+    }
   }
 
   return (
@@ -111,9 +120,17 @@ export default function ExactSearchForm() {
           </FormControl>
         </Grid>
         <Grid item xs={12}>
-          <Button type="submit" variant="contained" color="primary" fullWidth>
-            Buscar
-          </Button>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <Button 
+              type="submit" 
+              variant="contained" 
+              color="primary" 
+              startIcon={<Search />}
+              size="large"
+            >
+              Buscar
+            </Button>
+          </Box>
         </Grid>
       </Grid>
     </form>

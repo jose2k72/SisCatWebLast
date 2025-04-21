@@ -34,67 +34,53 @@ export function useBarrioResumen(params: NeighborhoodStaticsSearchParams) {
   });
 }
 
-export function useBarrioGenerales(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_GENERALES_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarriosGenerales(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioIBIInfo(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_IBI_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioIBIInfo(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioTerrenoInfo(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_TERRENO_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioTerrenoInfo(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioEdificaciones1Info(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_EDIFICACIONES1_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones1Info(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioEdificaciones2Info(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_EDIFICACIONES2_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones2Info(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioEdificaciones3Info(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_EDIFICACIONES3_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones3Info(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioEdificaciones4Info(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_EDIFICACIONES4_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones4Info(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-  });
-}
-
-export function useBarrioDeudasInfo(params: NeighborhoodStaticsSearchParams) {
-  return useQuery({
-    queryKey: [BARRIO_DEUDAS_INFO_QUERY_KEY, params],
-    queryFn: () => NeighborhoodStaticsService.getBarrioDeudasInfo(params),
-    enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+/**
+ * Custom hook para obtener datos generales de un barrio
+ */
+export function useNeighborhoodGeneralDataQueries(params: NeighborhoodStaticsSearchParams) {
+  return useQueries({
+    queries: [
+      {
+        queryKey: [BARRIO_GENERALES_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarriosGenerales(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_IBI_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioIBIInfo(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_DEUDAS_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioDeudasInfo(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_TERRENO_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioTerrenoInfo(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_EDIFICACIONES1_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones1Info(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_EDIFICACIONES2_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones2Info(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_EDIFICACIONES3_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones3Info(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      },
+      {
+        queryKey: [BARRIO_EDIFICACIONES4_INFO_QUERY_KEY, params],
+        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones4Info(params),
+        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
+      }
+    ]
   });
 }
 
@@ -122,108 +108,3 @@ export function useBarrioPropsAltoValor(params: NeighborhoodStaticsSearchParams)
   });
 }
 
-
-/**
- * Custom hook para obtener todos los datos estadísticos de un barrio
- */
-export function useNeighborhoodAllStaticsQueries(params: NeighborhoodStaticsSearchParams) {
-  return useQueries({
-    queries: [
-      {
-        queryKey: [BARRIO_GENERALES_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarriosGenerales(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_IBI_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioIBIInfo(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_TERRENO_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioTerrenoInfo(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES1_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones1Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES2_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones2Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES3_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones3Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES4_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones4Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_DEUDAS_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioDeudasInfo(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      }
-    ]
-  });
-}
-
-/**
- * Custom hook para obtener datos generales de un barrio
- */
-export function useNeighborhoodGeneralDataQueries(params: NeighborhoodStaticsSearchParams) {
-  return useQueries({
-    queries: [
-      {
-        queryKey: [BARRIO_GENERALES_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarriosGenerales(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_IBI_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioIBIInfo(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      }
-    ]
-  });
-}
-
-/**
- * Custom hook para obtener datos catastrales de un barrio
- */
-export function useNeighborhoodCatastralDataQueries(params: NeighborhoodStaticsSearchParams) {
-  return useQueries({
-    queries: [
-      {
-        queryKey: [BARRIO_TERRENO_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioTerrenoInfo(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES1_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones1Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES2_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones2Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES3_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones3Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      },
-      {
-        queryKey: [BARRIO_EDIFICACIONES4_INFO_QUERY_KEY, params],
-        queryFn: () => NeighborhoodStaticsService.getBarrioEdificaciones4Info(params),
-        enabled: Boolean(params.IdBarrio) && Boolean(params.AnnoFiscal),
-      }
-    ]
-  });
-}

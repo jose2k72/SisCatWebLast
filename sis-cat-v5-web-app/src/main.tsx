@@ -8,6 +8,7 @@ import { routeTree } from './routeTree.gen.ts'
 import theme from './lib/theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getBasePath } from './lib/utils/api.ts';
+import { ToastContainer } from "react-toastify"
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -48,6 +49,18 @@ createRoot(document.getElementById('root')!).render(
           <RouterProvider router={router} />
         </NuqsAdapter>
       </QueryClientProvider>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+      />
     </ThemeProvider>
   </StrictMode>,
 )

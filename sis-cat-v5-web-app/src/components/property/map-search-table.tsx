@@ -7,27 +7,34 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 import { useMapProperties } from '@/lib/api/services/property-service/queries';
 import { PropertiesTableSkeleton, Row } from './properties-table';
+import { AlertCircle, Map } from 'lucide-react';
 
 export default function MapSearchTable() {
   const queries = useMapProperties();
 
   const isLoading = queries.some(query => query.isLoading);
   const error = queries.find(query => query.error);
+  const rows = queries.every(query => query.isSuccess) && queries.flatMap(query => query.data || []);
 
   if (error) {
-    return <Typography color="error">Error al cargar los datos</Typography>;
+    return (
+      <Paper elevation={2} sx={{ p: 4, backgroundColor: 'error.light', color: 'error.contrastText', borderRadius: 2, textAlign: 'center' }}>
+        <AlertCircle size={48} style={{ marginBottom: 16 }} />
+        <Typography variant="h6">Error al cargar los datos</Typography>
+        <Typography variant="body1">Por favor, intente nuevamente más tarde.</Typography>
+      </Paper>
+    );
   }
 
   if (isLoading) {
     return <PropertiesTableSkeleton />;
   }
 
-  const rows = queries.every(query => query.isSuccess) && queries.flatMap(query => query.data || []);
-
   return (
-    <TableContainer component={Paper} sx={{ maxHeight: 680, overflow: 'auto' }}>
+    <TableContainer component={Paper} sx={{ maxHeight: 680, overflow: 'auto', minHeight: 300 }}>
       <Table stickyHeader aria-label="properties table" size={"medium"}>
         <TableHead>
           <TableRow>
@@ -41,7 +48,19 @@ export default function MapSearchTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows && rows.map((row) => <Row key={row.id} row={row} />)}
+          {rows && rows.length > 0 ? (
+            rows.map((row) => <Row key={row.id} row={row} />)
+          ) : (
+            <TableRow>
+              <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+                <Map size={48} color="#666" style={{ marginBottom: 16 }} />
+                <Typography variant="h6" color="text.secondary">No hay propiedades seleccionadas en el mapa</Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                  Seleccione propiedades en el mapa para verlas aquí
+                </Typography>
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>

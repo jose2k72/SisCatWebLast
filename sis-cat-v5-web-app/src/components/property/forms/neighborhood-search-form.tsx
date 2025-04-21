@@ -1,51 +1,98 @@
 import type React from "react"
-import { TextField, Button, Grid, Select, MenuItem, FormControl, InputLabel } from "@mui/material"
+import { Button, Grid, Select, MenuItem, FormControl, InputLabel, Box, Tooltip } from "@mui/material"
 import { useQueryStates } from "nuqs"
 import { propertySearchParams } from "@/lib/utils/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates, useNomenclatorNeighborhoods } from "@/lib/api/services/nomenclator-service/queries"
+import { Search, FileBarChart } from "lucide-react"
+import { useState } from "react"
+import NeighborhoodResumeDialog from "./neighborhood-resume-dialog"
+import YearInput from "@/components/inputs/year-input"
 
-export default function NeighborhoodSearchForm() {
+interface NeighborhoodSearchFormProps {
+  onComplete?: () => void;
+}
+
+export default function NeighborhoodSearchForm({ onComplete }: NeighborhoodSearchFormProps) {
   const [query, setQuery] = useQueryStates(propertySearchParams)
   const { data: states, isLoading: loadingStates } = useNomenclatorStates()
   const { data: neighborhoods, isLoading: loadingNeighborhoods } = useNomenclatorNeighborhoods()
+  const [openResumeDialog, setOpenResumeDialog] = useState(false)
+  
+  // Estados locales controlados
+  const [selectedNeighborhoodId, setSelectedNeighborhoodId] = useState<string | number>(query.NeighborhoodId || "")
+  const [selectedStateId, setSelectedStateId] = useState<string | number>(query.StateId || "")
+  const [initialYear, setInitialYear] = useState<number | null>(query.InitialFiscalYear ? Number(query.InitialFiscalYear) : null)
+  const [finalYear, setFinalYear] = useState<number | null>(query.FinalFiscalYear ? Number(query.FinalFiscalYear) : null)
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data = Object.fromEntries(formData)
-
-    if (!data.NeighborhoodId) {
+  // Función para buscar propiedades
+  const handleSearch = () => {
+    if (!selectedNeighborhoodId) {
       toast.error("Debe seleccionar un Barrio")
       return
     }
-    if (!data.InitialFiscalYear) {
+    if (initialYear === null) {
+      toast.error("El Año Fiscal Inicial es requerido para la búsqueda")
+      return
+    }
+
+    setQuery({
+      SearchType: "neighborhood",
+      InitialFiscalYear: initialYear,
+      FinalFiscalYear: finalYear,
+      StateId: selectedStateId ? Number.parseInt(String(selectedStateId)) : null,
+      NeighborhoodId: selectedNeighborhoodId ? Number.parseInt(String(selectedNeighborhoodId)) : null,
+    })
+    
+    if (onComplete) {
+      onComplete();
+    }
+  }
+
+  // Función para mostrar resumen
+  const handleShowResume = () => {
+    if (!selectedNeighborhoodId) {
+      toast.error("Debe seleccionar un Barrio")
+      return
+    }
+    if (initialYear === null) {
       toast.error("El Año Fiscal Inicial es requerido")
       return
     }
 
     setQuery({
-      ...data,
-      SearchType: "neighborhood",
-      InitialFiscalYear: data.InitialFiscalYear ? Number.parseInt(data.InitialFiscalYear as string) : null,
-      FinalFiscalYear: data.FinalFiscalYear ? Number.parseInt(data.FinalFiscalYear as string) : null,
-      StateId: data.StateId ? Number.parseInt(data.StateId as string) : null,
-      NeighborhoodId: data.NeighborhoodId ? Number.parseInt(data.NeighborhoodId as string) : null,
+      ...query,
+      SearchType: null,
+      InitialFiscalYear: initialYear,
+      NeighborhoodId: Number.parseInt(String(selectedNeighborhoodId)),
     })
+
+    setOpenResumeDialog(true)
   }
 
-  const handleStatistics = () => {
-    // Implementar lógica para mostrar estadísticas
-    console.log("Mostrar estadísticas del barrio")
+  // Validar que el año final sea posterior al inicial
+  const validateFinalYear = (value: number | null) => {
+    if (value !== null && initialYear !== null && value < initialYear) {
+      toast.warning("El Año Fiscal Final debe ser igual o mayor que el Año Fiscal Inicial")
+      return false
+    }
+    return true
   }
+
+  // Get selected neighborhood name for the dialog
+  const selectedNeighborhood = neighborhoods?.find(n => n.id === Number(selectedNeighborhoodId))
 
   return (
-    <form onSubmit={onSubmit}>
+    <>
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <FormControl fullWidth>
             <InputLabel>Estado</InputLabel>
-            <Select name="StateId" defaultValue={query.StateId || ""} label="Estado">
+            <Select 
+              value={selectedStateId} 
+              label="Estado"
+              onChange={(e) => setSelectedStateId(e.target.value)}
+            >
               <MenuItem value="">
                 <em>Ninguno</em>
               </MenuItem>
@@ -61,7 +108,11 @@ export default function NeighborhoodSearchForm() {
         <Grid item xs={12}>
           <FormControl fullWidth>
             <InputLabel>Barrio</InputLabel>
-            <Select name="NeighborhoodId" defaultValue={query.NeighborhoodId || ""} label="Barrio">
+            <Select 
+              value={selectedNeighborhoodId} 
+              label="Barrio"
+              onChange={(e) => setSelectedNeighborhoodId(e.target.value)}
+            >
               <MenuItem value="">
                 <em>Ninguno</em>
               </MenuItem>
@@ -75,36 +126,63 @@ export default function NeighborhoodSearchForm() {
           </FormControl>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <TextField
-            name="InitialFiscalYear"
+          <YearInput
             label="Año Fiscal Inicial"
-            type="number"
-            fullWidth
-            variant="outlined"
-            defaultValue={query.InitialFiscalYear || ""}
+            value={initialYear}
+            onChange={setInitialYear}
             required
+            helperText="Año fiscal para la búsqueda"
+            startYear={2000}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
-          <TextField
-            name="FinalFiscalYear"
+          <YearInput
             label="Año Fiscal Final"
-            type="number"
-            fullWidth
-            variant="outlined"
-            defaultValue={query.FinalFiscalYear || ""}
+            value={finalYear}
+            onChange={(value) => {
+              if (validateFinalYear(value)) {
+                setFinalYear(value);
+              }
+            }}
+            helperText="Opcional, debe ser igual o mayor que el año inicial"
+            startYear={initialYear || 2000}
           />
         </Grid>
         <Grid item xs={12}>
-          <Button type="submit" variant="contained" color="primary" sx={{ mr: 2 }}>
-            Buscar Propiedades
-          </Button>
-          <Button variant="outlined" color="secondary" onClick={handleStatistics}>
-            Ver Estadísticas
-          </Button>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Tooltip title="Se usará el Año Fiscal Inicial para generar el resumen">
+              <Button 
+                variant="outlined" 
+                color="secondary" 
+                onClick={handleShowResume}
+                startIcon={<FileBarChart />}
+              >
+                Resumen
+              </Button>
+            </Tooltip>
+            <Button 
+              variant="contained" 
+              color="primary"
+              onClick={handleSearch}
+              startIcon={<Search />}
+              size="large"
+            >
+              Buscar Propiedades
+            </Button>
+          </Box>
         </Grid>
       </Grid>
-    </form>
+
+      <NeighborhoodResumeDialog 
+        open={openResumeDialog} 
+        onClose={() => setOpenResumeDialog(false)} 
+        params={{
+          IdBarrio: Number(selectedNeighborhoodId),
+          AnnoFiscal: initialYear || new Date().getFullYear()
+        }}
+        neighborhoodName={selectedNeighborhood?.nombre || ""}
+      />
+    </>
   )
 }
 

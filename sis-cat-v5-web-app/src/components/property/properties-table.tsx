@@ -10,6 +10,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useProperties } from '../../lib/api/services/property-service/queries';
 import { Property } from '../../lib/api/services/property-service/types';
 import DetailedView from './detailed-view';
+import { FileBarChart, AlertCircle } from 'lucide-react';
 
 interface RowProps {
   row: Property;
@@ -63,12 +64,14 @@ export function Row({ row }: RowProps) {
 
 export function PropertiesTableSkeleton() {
   return (
-    <TableContainer component={Paper} elevation={2}>
+    <TableContainer component={Paper} elevation={2} sx={{ minHeight: '300px' }}>
       <Table>
         <TableHead>
           <TableRow>
             {Array.from({ length: 7 }).map((_, index) => (
-              <TableCell key={index}><Skeleton variant="text" width={100} /></TableCell>
+              <TableCell key={index} sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>
+                <Skeleton variant="text" width={100} sx={{ bgcolor: 'rgba(255,255,255,0.3)' }} />
+              </TableCell>
             ))}
           </TableRow>
         </TableHead>
@@ -76,7 +79,9 @@ export function PropertiesTableSkeleton() {
           {[...Array(5)].map((_, rowIndex) => (
             <TableRow key={rowIndex}>
               {Array.from({ length: 7 }).map((_, cellIndex) => (
-                <TableCell key={cellIndex}><Skeleton variant="text" width={cellIndex === 0 ? 40 : 100} /></TableCell>
+                <TableCell key={cellIndex}>
+                  <Skeleton variant="text" width={cellIndex === 0 ? 40 : 100} />
+                </TableCell>
               ))}
             </TableRow>
           ))}
@@ -105,15 +110,12 @@ export default function PropertiesTable() {
 
   const paginatedRows = rows ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) : [];
 
-  // const idProps = React.useMemo(() => {
-  //   if (!rows || !Array.isArray(rows)) return [];
-  //   return [...new Set(rows.map(row => row.id))];
-  // }, [rows]);
-
   if (error) {
     return (
-      <Paper elevation={2} sx={{ p: 2, backgroundColor: 'error.light', color: 'error.contrastText' }}>
-        <Typography>Error al cargar los datos. Por favor, intente nuevamente.</Typography>
+      <Paper elevation={2} sx={{ p: 4, backgroundColor: 'error.light', color: 'error.contrastText', borderRadius: 2, textAlign: 'center' }}>
+        <AlertCircle size={48} style={{ marginBottom: 16 }} />
+        <Typography variant="h6">Error al cargar los datos</Typography>
+        <Typography variant="body1">Por favor, intente nuevamente más tarde.</Typography>
       </Paper>
     );
   }
@@ -121,56 +123,55 @@ export default function PropertiesTable() {
   return (
     <Grid container spacing={3}>
       <Grid item xs={12}>
-        <Paper elevation={2} sx={{ p: 2, mb: 2 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
-            <Typography variant="h6" component="div">
-              Resultado de Consulta
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              {/* <SummaryInfoDialog
-                idProps={idProps}
-                annoFiscal={filters?.FinalFiscalYear}
-                disabled={!filters?.FinalFiscalYear && idProps?.length === 0}
-              /> */}
-            </Box>
-          </Box>
-        </Paper>
         {isLoading ? (
           <PropertiesTableSkeleton />
         ) : (
-          <TableContainer component={Paper} sx={{ maxHeight: 540, overflow: 'auto' }}>
-            <Table stickyHeader aria-label="properties table" size={isMobile ? "small" : "medium"}>
-              <TableHead>
-                <TableRow>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText', width: '48px' }} />
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>SisCat</TableCell>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">SCN4</TableCell>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">MP</TableCell>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">NC</TableCell>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText', width: 120 }} align="right">Año Fiscal</TableCell>
-                  <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">Contribuyente</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {paginatedRows?.map((row) => <Row key={row.id} row={row} />)}
-              </TableBody>
-            </Table>
-          </TableContainer>
+          <>
+            <TableContainer sx={{ maxHeight: 540, minWidth: isMobile ? 300 : 1200, minHeight: 300, overflow: 'auto' }}>
+              <Table stickyHeader aria-label="properties table" size={isMobile ? "small" : "medium"}>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText', width: '48px' }} />
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>SisCat</TableCell>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">SCN4</TableCell>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">MP</TableCell>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">NC</TableCell>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText', width: 120 }} align="right">Año Fiscal</TableCell>
+                    <TableCell sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }} align="right">Contribuyente</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {paginatedRows && paginatedRows.length > 0 ? (
+                    paginatedRows.map((row) => <Row key={row.id} row={row} />)
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+                        <Typography variant="h6" color="text.secondary">No se encontraron resultados</Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                          Intente con otros criterios de búsqueda
+                        </Typography>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+            
+            {rows && rows.length > 0 && (
+              <TablePagination
+                component="div"
+                count={rows.length}
+                page={page}
+                onPageChange={handleChangePage}
+                rowsPerPage={rowsPerPage}
+                onRowsPerPageChange={handleChangeRowsPerPage}
+                rowsPerPageOptions={[10, 25, 50, 100]}
+                labelRowsPerPage="Filas por página:"
+                labelDisplayedRows={({ from, to, count }) => `${from}-${to} de ${count}`}
+              />
+            )}
+          </>
         )}
-        {rows?.length === 0 && !isLoading && (
-          <Paper elevation={2} sx={{ p: 2, mt: 2, textAlign: 'center' }}>
-            <Typography>No se encontraron resultados.</Typography>
-          </Paper>
-        )}
-        <TablePagination
-          component="div"
-          count={rows ? rows.length : 0}
-          page={page}
-          onPageChange={handleChangePage}
-          rowsPerPage={rowsPerPage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-        />
       </Grid>
     </Grid>
   );

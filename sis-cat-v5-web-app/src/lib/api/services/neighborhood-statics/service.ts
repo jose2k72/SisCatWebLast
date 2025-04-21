@@ -26,7 +26,7 @@ export class NeighborhoodStaticsService {
     };
 
     
-  public static readonly getBarriosGenerales = (params: NeighborhoodStaticsSearchParams): Promise<BarrioGenerales> => {
+  public static readonly getBarriosGenerales = (params: NeighborhoodStaticsSearchParams): Promise<BarrioGenerales[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarriosGenerales(),
       method: 'GET',
@@ -34,7 +34,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioIBIInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioIBIInfo> => {
+  public static readonly getBarrioIBIInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioIBIInfo[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioIBIInfo(),
       method: 'GET',
@@ -42,7 +42,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioTerrenoInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioTerrenoInfo> => {
+  public static readonly getBarrioTerrenoInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioTerrenoInfo[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioTerrenoInfo(),
       method: 'GET',
@@ -50,7 +50,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioEdificaciones1Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones1Info> => {
+  public static readonly getBarrioEdificaciones1Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones1Info[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioEdificaciones1Info(),
       method: 'GET',
@@ -58,7 +58,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioEdificaciones2Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones2Info> => {
+  public static readonly getBarrioEdificaciones2Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones2Info[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioEdificaciones2Info(),
       method: 'GET',
@@ -66,7 +66,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioEdificaciones3Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones3Info> => {
+  public static readonly getBarrioEdificaciones3Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones3Info[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioEdificaciones3Info(),
       method: 'GET',
@@ -74,7 +74,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioEdificaciones4Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones4Info> => {
+  public static readonly getBarrioEdificaciones4Info = (params: NeighborhoodStaticsSearchParams): Promise<BarrioEdificaciones4Info[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioEdificaciones4Info(),
       method: 'GET',
@@ -82,7 +82,7 @@ export class NeighborhoodStaticsService {
     });
   };
 
-  public static readonly getBarrioDeudasInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioDeudasInfo> => {
+  public static readonly getBarrioDeudasInfo = (params: NeighborhoodStaticsSearchParams): Promise<BarrioDeudasInfo[]> => {
     return request({
       url: NeighborhoodStaticsEndpoints.getBarrioDeudasInfo(),
       method: 'GET',
