@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.OpenApi.Models;
 using Serilog;
 using SisCatV5Api.Extensions;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,11 +22,11 @@ Log.Logger.Information(Path.Combine(AppContext.BaseDirectory, "Logs", "log.txt")
 builder.Host.UseSerilog();
 
 // Add services to the container.
+builder.Services.AddHealthChecks();
 builder.Services.ConfigureCors();
 builder.Services.ConfigureIISIntegration();
 builder.Services.ConfigureServiceWrapper();
 builder.Services.ConfigureNomenclators();
-builder.Services.ConfigureCacheService();
 builder.Services.ConfigureLogger();
 
 builder.Services.AddControllers();
@@ -39,6 +40,11 @@ builder.Services.AddSwaggerGen(c => {
         Version = "v1",
         Description = "Descripción de tu API",
     });
+
+    // Set the comments path for the Swagger JSON and UI.
+    var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+    c.IncludeXmlComments(xmlPath);
 });
 
 var app = builder.Build();
@@ -70,6 +76,8 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 app.UseCors("CorsPolicy");
 
 app.UseAuthorization();
+
+app.MapHealthChecks("/health");
 
 app.MapControllers();
 

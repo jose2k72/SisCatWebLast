@@ -42,11 +42,6 @@ namespace SisCatV5Api.Extensions
             services.AddScoped<INomenclators, GlobalFilters>();
         }
 
-        public static void ConfigureCacheService(this IServiceCollection services)
-        {
-            services.AddSingleton<ICacheService, CacheService>();
-        }
-
         public static void ConfigureLogger(this IServiceCollection services)
         {
             services.AddSingleton(Log.Logger);

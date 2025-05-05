@@ -6,24 +6,38 @@ using Entities.Parameters;
 
 namespace SisCatV5Api.Controllers
 {
+    /// <summary>
+    /// Controlador para operaciones estadísticas de propiedades e impuestos
+    /// </summary>
     [Route("[controller]")]
+    [ApiController]
     public class StaticsController : ControllerBase
     {
-
         private readonly Serilog.ILogger _logger;
         private IQueriesWrapper _queries;
 
+        /// <summary>
+        /// Constructor del controlador de estadísticas
+        /// </summary>
+        /// <param name="serviceWrapper">Wrapper de servicios de queries</param>
+        /// <param name="logger">Servicio de logging</param>
         public StaticsController(IQueriesWrapper serviceWrapper, Serilog.ILogger logger)
         {
             _logger = logger;
             _queries = serviceWrapper;
         }
 
-
-
+        /// <summary>
+        /// Obtiene estadísticas relacionadas con el IBI (Impuesto sobre Bienes Inmuebles)
+        /// </summary>
+        /// <param name="statticsIBIParameters">Parámetros para filtrar las estadísticas del IBI</param>
+        /// <returns>Resumen estadístico del IBI según los parámetros especificados</returns>
+        /// <response code="200">Retorna las estadísticas del IBI</response>
+        /// <response code="500">Error interno del servidor</response>
         [HttpGet]
         [Route("IBI")]
         [ProducesResponseType(typeof(myTypes.clsEstadisticasResumen), 200)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> GetEstadisticasIBI([FromQuery] StaticsIBIParameters statticsIBIParameters)
         {
             try
@@ -46,10 +60,17 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-
+        /// <summary>
+        /// Obtiene estadísticas relacionadas con las deudas de propiedades
+        /// </summary>
+        /// <param name="statticsIBIParameters">Parámetros para filtrar las estadísticas de deudas</param>
+        /// <returns>Resumen estadístico de deudas según los parámetros especificados</returns>
+        /// <response code="200">Retorna las estadísticas de deudas</response>
+        /// <response code="500">Error interno del servidor</response>
         [HttpGet]
         [Route("Deudas")]
         [ProducesResponseType(typeof(myTypes.clsEstadisticasResumen), 200)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> GetEstadisticasDeudas([FromQuery] StaticsIBIParameters statticsIBIParameters)
         {
             try
@@ -71,8 +92,17 @@ namespace SisCatV5Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Obtiene información de ayuda para CBU de terrenos
+        /// </summary>
+        /// <param name="statticsIBIParameters">Parámetros para filtrar la información de terrenos</param>
+        /// <returns>Información de ayuda para CBU de terrenos según los parámetros especificados</returns>
+        /// <response code="200">Retorna la información de CBU de terrenos</response>
+        /// <response code="500">Error interno del servidor</response>
         [HttpGet]
         [Route("GetCBUTerrenoHelp")]
+        [ProducesResponseType(200)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> GetCBUTerrenoHelp([FromQuery] StaticsIBIParameters statticsIBIParameters)
         {
             try

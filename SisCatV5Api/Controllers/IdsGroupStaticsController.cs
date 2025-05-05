@@ -1,23 +1,43 @@
 ﻿using Contracts;
 using Entities.Parameters;
 using Microsoft.AspNetCore.Mvc;
+using static Entities.NonPersistentTypes.myTypes;
 
 namespace SisCatV5Api.Controllers
 {
-    public class IdsGroupStaticsController : Controller
+    /// <summary>
+    /// Controlador para operaciones estadísticas sobre grupos de propiedades por IDs
+    /// </summary>
+    [ApiController]
+    [Route("[controller]")]
+    public class IdsGroupStaticsController : ControllerBase
     {
         private readonly Serilog.ILogger _logger;
         private IQueriesWrapper _queries;
 
+        /// <summary>
+        /// Constructor del controlador de estadísticas de grupos
+        /// </summary>
+        /// <param name="serviceWrapper">Wrapper de servicios de queries</param>
+        /// <param name="logger">Servicio de logging</param>
         public IdsGroupStaticsController(IQueriesWrapper serviceWrapper, Serilog.ILogger logger)
         {
             _logger = logger;
             _queries = serviceWrapper;
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene información general de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Información estadística general del grupo de propiedades</returns>
+        /// <response code="200">Retorna la información estadística del grupo</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoGenerales")]
-        public async Task<IActionResult> GetGrupoGenerales([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsInfoResumenBarrio>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoGenerales([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -31,9 +51,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene información del IBI de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Información estadística del IBI para el grupo de propiedades</returns>
+        /// <response code="200">Retorna la información estadística del IBI</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoIBIInfo")]
-        public async Task<IActionResult> GetGrupoIBIInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsInfoResumenBarrio>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoIBIInfo([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -47,9 +76,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene información de terrenos de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Información estadística de terrenos para el grupo de propiedades</returns>
+        /// <response code="200">Retorna la información estadística de terrenos</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoTerrenoInfo")]
-        public async Task<IActionResult> GetGrupoTerrenoInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsInfoResumenBarrio>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoTerrenoInfo([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -63,9 +101,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene información de edificaciones de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Información estadística de edificaciones para el grupo de propiedades</returns>
+        /// <response code="200">Retorna la información estadística de edificaciones</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoEdificacionesInfo")]
-        public async Task<IActionResult> GetGrupoEdificacionesInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsInfoResumenBarrio>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoEdificacionesInfo([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -79,9 +126,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene información de deudas de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Información estadística de deudas para el grupo de propiedades</returns>
+        /// <response code="200">Retorna la información estadística de deudas</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoDeudasInfo")]
-        public async Task<IActionResult> GetGrupoDeudasInfo([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsInfoResumenBarrio>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoDeudasInfo([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -95,9 +151,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene lista de deudores de un grupo de propiedades por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Lista de propiedades deudoras del grupo seleccionado</returns>
+        /// <response code="200">Retorna la lista de propiedades deudoras</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoDeudores")]
-        public async Task<IActionResult> GetGrupoDeudores([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsPropsBarrioInfo>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoDeudores([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -111,9 +176,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene lista de propiedades solventes de un grupo por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Lista de propiedades solventes del grupo seleccionado</returns>
+        /// <response code="200">Retorna la lista de propiedades solventes</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoSolventes")]
-        public async Task<IActionResult> GetGrupoSolventes([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsPropsBarrioInfo>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoSolventes([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -127,9 +201,18 @@ namespace SisCatV5Api.Controllers
             }
         }
 
-        [HttpGet]
+        /// <summary>
+        /// Obtiene lista de propiedades de alto valor de un grupo por sus IDs
+        /// </summary>
+        /// <param name="queryParameters">Lista de IDs de propiedades para el análisis</param>
+        /// <returns>Lista de propiedades de alto valor del grupo seleccionado</returns>
+        /// <response code="200">Retorna la lista de propiedades de alto valor</response>
+        /// <response code="500">Error interno del servidor</response>
+        [HttpPost]
         [Route("GetGrupoPropsAltoValor")]
-        public async Task<IActionResult> GetGrupoPropsAltoValor([FromQuery] NeighborhoodSummaryQueryParameters queryParameters)
+        [ProducesResponseType(typeof(IEnumerable<clsPropsBarrioInfo>), 200)]
+        [ProducesResponseType(500)]
+        public async Task<IActionResult> GetGrupoPropsAltoValor([FromBody] NeighborhoodSummaryQueryParameters queryParameters)
         {
             try
             {
@@ -142,6 +225,5 @@ namespace SisCatV5Api.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
-
     }
 }
