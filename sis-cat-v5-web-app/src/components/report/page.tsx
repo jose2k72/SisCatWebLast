@@ -16,7 +16,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { useGeneratePdf } from '../../lib/api/services/report/queries';
 import { PdfViewer } from './pdf-viewer';
-import { BASE_API_URL } from '@/lib/api/request';
+import { useConfig } from '@/lib/config';
 
 function LoadingSpinner() {
   return (
@@ -36,12 +36,16 @@ function LoadingSpinner() {
 }
 
 function ReportContent() {
-  const { isError, data: fileName, isLoading } = useGeneratePdf();
+  const { isError, data: fileName, isLoading: isPdfLoading } = useGeneratePdf();
+  const { data: config, isLoading: isConfigLoading } = useConfig();
   const [isHeaderOpen, setIsHeaderOpen] = useState(true);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const toggleHeader = () => setIsHeaderOpen(!isHeaderOpen);
+  
+  // Estado de carga combinado
+  const isLoading = isPdfLoading || isConfigLoading;
 
   return (
     <Container maxWidth={false} disableGutters sx={{ height: 'calc(100vh - 64px)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
@@ -108,14 +112,16 @@ function ReportContent() {
             </AnimatePresence>
             {isLoading ? (
               <LoadingSpinner />
-            ) : fileName ? (
+            ) : fileName && config?.API_BASE_URL ? (
               <Box sx={{ flex: 1, overflow: 'hidden' }}>
-                <PdfViewer fileUrl={`${BASE_API_URL}/Report/download/${fileName}`} />
+                <PdfViewer fileUrl={`${config.API_BASE_URL}/Report/download/${fileName}`} />
               </Box>
             ) : (
               <Box display="flex" justifyContent="center" alignItems="center" height="100%">
                 <Typography variant="body1" color="text.secondary">
-                  Seleccione un tipo de reporte para comenzar.
+                  {!config?.API_BASE_URL 
+                    ? "Error al cargar la configuración." 
+                    : "Seleccione un tipo de reporte para comenzar."}
                 </Typography>
               </Box>
             )}
