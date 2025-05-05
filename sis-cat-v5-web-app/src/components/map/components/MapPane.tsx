@@ -12,40 +12,23 @@ import {
 import TileLayer from "ol/layer/Tile";
 import mapConfig from "../config.json";
 import OSM from "ol/source/OSM";
-import { Vector as VectorSource } from "ol/source.js";
-import { Vector as VectorLayer } from "ol/layer.js";
-import { Style, Fill, Stroke } from "ol/style.js";
-import { Circle, Icon } from "ol/style.js";
-import Feature from "ol/Feature.js";
+import { Vector as VectorSource } from "ol/source";
+import { Vector as VectorLayer } from "ol/layer";
+import { Style, Fill, Stroke, Circle, Icon } from "ol/style";
+import Feature from "ol/Feature";
 import { Draw } from "ol/interaction";
 import { Polygon } from "ol/geom";
-import { MAP_URL } from "@/environment";
+import { useConfig } from "@/lib/config";
 
+// Constantes y variables globales necesarias
 const WEB_MERCATOR_COORDINATE_SYSTEM_ID = "EPSG:4326";
 const geojsonObject = mapConfig.geojsonObject;
 let cartoMap: Map;
-
 let isfenceActive = false;
+let Fence: Draw;
 const ortoName = "2024";
 
-let Fence: Draw;
-
-const ortoLayer = new TileLayer({
-  source: new OSM({
-    maxZoom: 22,
-    // este localhost : 7561 deberia venir de alguna configuracion y ademas en este en particular el nombre de la orto puede salir de un drop down
-    url: MAP_URL + "Tile/GetNamedECWTileFromUTM?z={z}&x={x}&y={y}&ortoName=" + ortoName + "&tileSize=256",
-  }),
-});
-
-const cartoFromPool = new TileLayer({
-  source: new OSM({
-    maxZoom: 22,
-    // este localhost : 7561 deberia venir de alguna configuracion
-    url: MAP_URL + "Tile/GetCartoFromPool?z={z}&x={x}&y={y}&layerName=Cartografia&tileSize=256&filter=",
-  }),
-});
-
+// Definición de estilos
 const hoverStyle = new Style({
   fill: new Fill({
     color: "rgba(255, 255, 255)",
@@ -79,7 +62,6 @@ const selectionStyles: { [key: string]: Style } = {
       }),
     }),
   }),
-
   bigGeoMarker: new Style({
     image: new Circle({
       radius: 12,
@@ -91,12 +73,14 @@ const selectionStyles: { [key: string]: Style } = {
     }),
   }),
 };
-const fenceSource = new VectorSource({ wrapX: false });
 
+// Fuente y capa para la cerca
+const fenceSource = new VectorSource({ wrapX: false });
 const fenceLayer = new VectorLayer({
   source: fenceSource,
 });
 
+// Features para la selección
 const geoMarker = new Feature({
   type: "geoMarker",
 });
@@ -109,6 +93,7 @@ const boxMarker = new Feature({
   type: "route",
 });
 
+// Capa de selección
 const selectionLayer = new VectorLayer({
   source: new VectorSource({
     features: [geoMarker, bigGeoMarker, boxMarker],
@@ -118,38 +103,59 @@ const selectionLayer = new VectorLayer({
   },
 });
 
+/**
+ * Elimina la cerca del mapa
+ */
 export function removeFence(): void {
   fenceSource.clear();
   isfenceActive = false;
 }
 
+/**
+ * Recupera los datos dentro de la cerca dibujada
+ */
 export async function fetchData() {
   try {
     const fenceFeature = fenceSource.getFeatures()[0] as Feature<Polygon>;
+    if (!fenceFeature) {
+      console.error("No hay cerca dibujada");
+      return [];
+    }
 
     const coordinatesStr =
       fenceFeature.getGeometry()?.getCoordinates()?.toString() ?? "";
 
-    // el layername es el nombre de la capa decartografica configurada,
-    // el layer es el id de la capa en la base de datos
-    // el fence es el poligono que se dibujo en el mapa
+    // Obtener MAP_URL desde el objeto guardado en el mapa
+    const mapUrl = cartoMap.get('mapUrl');
+    if (!mapUrl) {
+      console.error("No se encontró la URL del mapa");
+      return [];
+    }
+
+    // El layername es el nombre de la capa cartográfica configurada,
+    // El layer es el ID de la capa en la base de datos
+    // El fence es el polígono dibujado en el mapa
     const response = await fetch(
-      MAP_URL + "Search/FindGeoElesFromLayerByFence?layerName=Cartografia&layer=24&fence=" + coordinatesStr,
+      `${mapUrl}Search/FindGeoElesFromLayerByFence?layerName=Cartografia&layer=24&fence=${coordinatesStr}`,
       {
         method: "GET",
       }
     );
-    if(response.ok) {
+    
+    if (response.ok) {
       const result = await response.json();
-      //aqui viene una lista de geoeleresult que son los elementos que estan dentro del poligono
-
-      return result.map((item: { LtnId: number }) => item.LtnId)
+      return result.map((item: { LtnId: number }) => item.LtnId);
     }
+    return [];
   } catch (error) {
     console.error("Error fetching data:", error);
+    return [];
   }
 }
 
+/**
+ * Activa la herramienta de dibujo de cercas en el mapa
+ */
 export function addFence(): void {
   isfenceActive = true;
   removeFence();
@@ -158,7 +164,7 @@ export function addFence(): void {
     type: "Polygon",
   });
 
-  Fence.on("drawend", (evt) => {
+  Fence.on("drawend", () => {
     cartoMap.removeInteraction(Fence);
     isfenceActive = false;
   });
@@ -166,52 +172,65 @@ export function addFence(): void {
   cartoMap.addInteraction(Fence);
 }
 
+/**
+ * Componente principal del mapa
+ */
 const MapPane = () => {
   const mapTargetElement = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<Map>();
+  const { data: config, isLoading } = useConfig();
 
   useEffect(() => {
-    // Create OpenLayers map so we can display it to the user.
+    if (!config?.MAP_URL || !mapTargetElement.current) return;
+
+    // Crear capas con la URL dinámica de la configuración
+    const ortoLayer = new TileLayer({
+      source: new OSM({
+        maxZoom: 22,
+        url: `${config.MAP_URL}Tile/GetNamedECWTileFromUTM?z={z}&x={x}&y={y}&ortoName=${ortoName}&tileSize=256`,
+      }),
+    });
+
+    const cartoFromPool = new TileLayer({
+      source: new OSM({
+        maxZoom: 22,
+        url: `${config.MAP_URL}Tile/GetCartoFromPool?z={z}&x={x}&y={y}&layerName=Cartografia&tileSize=256&filter=`,
+      }),
+    });
+
+    // Crear el mapa OpenLayers
     cartoMap = new Map({
-      // The collection of layers associated with this map.
-      layers: [ortoLayer, cartoFromPool, fenceLayer],
-      /* The map's view allows to specify the center,
-       * zoom, resolution, and rotation of the map.
-       */
+      layers: [ortoLayer, cartoFromPool, fenceLayer, selectionLayer],
       view: new View({
         center: [-9603373.432113275, 1361581.5337241674],
         zoom: 17,
         maxZoom: 22,
       }),
-      /* The map's default controls is a visible widget with a DOM
-       * element in a fixed position on the map.
-       */
       controls: defaults({ attribution: false }).extend([
         new Attribution({
           collapsed: true,
           collapsible: true,
         }),
-        // Add a fullscreen button control to the map.
         new FullScreen(),
-        // Add scale line control to the map.
         new ScaleLine(),
-        // Add a reset rotation button control to the map.
         new Rotate(),
       ]),
     });
 
-    // Set the Initialized map to the map target element.
-    cartoMap.setTarget(mapTargetElement.current || "");
-    // Set the current map, so we can continue working with it.
+    // Guardar la URL del mapa en el objeto del mapa para acceder desde fetchData
+    cartoMap.set('mapUrl', config.MAP_URL);
+
+    // Establecer el elemento del DOM donde se mostrará el mapa
+    cartoMap.setTarget(mapTargetElement.current);
     setMap(cartoMap);
 
-    /* We set map target to "undefined", an empty string to represent a
-     * nonexistent HTML element ID, when the React component is unmounted.
-     * This prevents multiple maps being added to the map container on a
-     * re-render.
-     */
+    // Limpieza al desmontar
     return () => cartoMap.setTarget("");
-  }, []);
+  }, [config?.MAP_URL]); // Solo se ejecuta cuando cambia la URL del mapa en la configuración
+
+  if (isLoading) {
+    return <div>Cargando mapa...</div>;
+  }
 
   return (
     <div
