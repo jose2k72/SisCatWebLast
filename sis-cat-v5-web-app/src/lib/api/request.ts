@@ -1,7 +1,5 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
-import { getBasePath } from "../utils/api";
-
-export const BASE_API_URL = `${window.location.origin}${getBasePath()}`;
+import { loadConfig } from "@/lib/config";
 
 /**
  * A singleton instance of an Axios client configured with default headers.
@@ -10,18 +8,17 @@ export const BASE_API_URL = `${window.location.origin}${getBasePath()}`;
  * custom configuration of the Axios instance. The default headers include
  * an `Accept` header that specifies the types of responses that the client
  * can handle.
- * 
- * @constant
- * @type {AxiosInstance}
  */
-export const client = (() => {
+const createClient = async () => {
+    const config = await loadConfig();
+
     return axios.create({
-      baseURL: BASE_API_URL,
+      baseURL: config.API_BASE_URL,
       headers: {
         Accept: "application/json, text/plain, */*",
       },
     });
-  })();
+  };
 
 /**
  * Makes an HTTP request using the provided Axios configuration options.
@@ -45,21 +42,18 @@ export const client = (() => {
  *   });
  * ```
  */
-const request = async (options: AxiosRequestConfig) => {
-  const onSuccess = (response: AxiosResponse) => {
-    const { data } = response;
-    return data;
-  };
+export const request = async (options: AxiosRequestConfig) => {
+  const client = await createClient();
 
-  const onError = function (error: AxiosError) {
-    return Promise.reject({
-      message: error.message,
-      code: error.code,
-      response: error.response,
-    });
-  };
-
-  return client(options).then(onSuccess).catch(onError);
+  return client(options)
+      .then((response: AxiosResponse) => response.data)
+      .catch((error: AxiosError) => 
+          Promise.reject({
+              message: error.message,
+              code: error.code,
+              response: error.response,
+          })
+      );
 };
 
 export default request;
