@@ -1,6 +1,7 @@
 ﻿using Contracts;
 using Dapper;
 using Entities.NonPersistentTypes;
+using Entities.Parameters;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
@@ -325,6 +326,150 @@ namespace Services
             , idBarrio, aInicial, aFinal, auxSQL);
 
             return await this.ExecuteQueryAsync(sqlStmt, null);
+        }
+
+        public async Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesAvanzado(
+            AdvancedFilterCriteria criteria1,
+            AdvancedFilterCriteria? criteria2,
+            LogicalOperator? logicalOperator,
+            int? neighborhoodId,
+            int? stateId,
+            int? fiscalYearInitial,
+            int? fiscalYearFinal,
+            string? userId)
+        {
+            string sqlBase = "";
+            string sqlWhere = "";
+            string extraFrom = "";
+            string sqlFiltro = "ISNULL(EsIndemnizacion, 0) = 0";
+
+            // Añadir filtros básicos
+            if (neighborhoodId != null) { sqlFiltro += string.Format(@" AND P.IdBarrio = {0}", neighborhoodId); }
+            if (stateId != null) { sqlFiltro += string.Format(@" AND P.REF_Estado = {0}", stateId); }
+
+            if (fiscalYearInitial != null && fiscalYearFinal != null && fiscalYearInitial != fiscalYearFinal)
+            {
+                sqlFiltro += string.Format(@" AND P.AnnoFiscal BETWEEN {0} AND {1}", fiscalYearInitial, fiscalYearFinal);
+            }
+            else if (fiscalYearInitial != null)
+            {
+                sqlFiltro += string.Format(@" AND P.AnnoFiscal = {0}", fiscalYearInitial);
+            }
+
+            // Construir la primera parte de la consulta (criteria1)
+            string sqlWhere1 = BuildWhereClauseForCriteria(criteria1, out string extraFrom1);
+            extraFrom += extraFrom1;
+
+            // Construir la consulta base
+            sqlBase = @"SELECT P.Id, P.CodigoSisCat AS CodigoSisCat, P.CodigoSisCat_SCN4 AS CodigoSisCat_SCN4, P.MPIneter, P.NCIneter, P.AnnoFiscal
+                            , (SELECT R.Descripcion FROM REF_EstadoPropiedad R WHERE R.ID = P.REF_Estado) AS Estado, C.PROPIETARIO AS NombreContribuyente
+                            , P.LtnId
+                        FROM PD_Propiedades P LEFT OUTER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES C ON P.IdContribuyente = C.IDPROPIETARIO";
+
+            // Añadir la segunda parte si existe
+            if (criteria2 != null && logicalOperator.HasValue)
+            {
+                string sqlWhere2 = BuildWhereClauseForCriteria(criteria2, out string extraFrom2);
+                extraFrom += extraFrom2;
+
+                string linkOperator = logicalOperator == LogicalOperator.AND ? " AND " : " OR ";
+                sqlWhere = string.Format(@" (({0}) {1} ({2}))", sqlWhere1, linkOperator, sqlWhere2);
+            }
+            else
+            {
+                sqlWhere = sqlWhere1;
+            }
+
+            // Construir la consulta final
+            string sqlStatement = string.Format(@"{0} {1} WHERE {2} {3} ORDER BY P.CodigoSisCat",
+                                              sqlBase,
+                                              extraFrom,
+                                              sqlFiltro,
+                                              (!string.IsNullOrEmpty(sqlWhere) ? "AND " + sqlWhere : ""));
+
+            return await this.ExecuteQueryAsync(sqlStatement, null);
+        }
+
+        private string BuildWhereClauseForCriteria(AdvancedFilterCriteria criteria, out string extraFrom)
+        {
+            extraFrom = "";
+            string sqlWhere = "";
+            bool isString = false;
+
+            switch (criteria.Field)
+            {
+                case SearchField.None:
+                    return "";
+
+                case SearchField.Codes:
+                    sqlWhere = "(P.CodigoSisCat {0} OR P.CodigoSisCat_SCN4 {0} OR P.NCIneter {0} OR P.MPIneter {0})";
+                    isString = true;
+                    break;
+
+                case SearchField.Address:
+                    sqlWhere = "P.Direccion_Comun {0}";
+                    isString = true;
+                    break;
+
+                case SearchField.Contributor:
+                    sqlWhere = "(C.Identificacion {0} OR C.PROPIETARIO {0})";
+                    isString = true;
+                    break;
+
+                case SearchField.Owner:
+                    extraFrom = @" CROSS APPLY(SELECT TOP 1 * FROM LNK_Propiedades_Propietarios LNK WHERE LNK.IdPropiedad = P.Id) LNK
+                                      INNER JOIN SUAM.V_SUAM_REGISTRO_CONBTRIBUYENTES OC ON LNK.IdPropietario = OC.IDPROPIETARIO";
+                    sqlWhere = "(OC.Identificacion {0} OR OC.PROPIETARIO {0})";
+                    isString = true;
+                    break;
+
+                case SearchField.LandArea:
+                    extraFrom = @" INNER JOIN PD_DatosTerreno DT ON DT.IdPropiedad = P.Id";
+                    sqlWhere = "(DT.Superficie_Cartografica {0} OR DT.Superficie_Legal {0})";
+                    isString = false;
+                    break;
+
+                case SearchField.BuiltArea:
+                    extraFrom = @" CROSS APPLY (SELECT SUM(SuperficieConstruida) AS SupTotal FROM ED_Edificaciones E WHERE E.IdPropiedad = P.Id) E";
+                    sqlWhere = "E.SupTotal {0}";
+                    isString = false;
+                    break;
+
+                case SearchField.IBIValue:
+                    extraFrom = @" INNER JOIN VCalc_IBI I ON I.IdPropiedad = P.Id";
+                    sqlWhere = "I.IBI {0}";
+                    isString = false;
+                    break;
+            }
+
+            // Construir la parte del operador según el tipo de criterio
+            string apostrofes = isString ? "'" : "";
+            string operand = "";
+
+            switch (criteria.Operator)
+            {
+                case FilterOperator.Equal:
+                    operand = string.Format(@" = {0}{1}{0}", apostrofes, criteria.Value1);
+                    break;
+
+                case FilterOperator.GreaterThan:
+                    operand = string.Format(@" > {0}{1}{0}", apostrofes, criteria.Value1);
+                    break;
+
+                case FilterOperator.LessThan:
+                    operand = string.Format(@" < {0}{1}{0}", apostrofes, criteria.Value1);
+                    break;
+
+                case FilterOperator.Between:
+                    operand = string.Format(@" BETWEEN {0}{1}{0} AND {0}{2}{0}", apostrofes, criteria.Value1, criteria.Value2);
+                    break;
+
+                case FilterOperator.Like:
+                    operand = string.Format(@" LIKE '%{0}%'", criteria.Value1);
+                    break;
+            }
+
+            return string.Format(sqlWhere, operand);
         }
     }
 }

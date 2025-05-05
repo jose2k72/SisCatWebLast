@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Entities.NonPersistentTypes;
+using Entities.Parameters;
 
 namespace Contracts
 {
@@ -41,5 +42,16 @@ namespace Contracts
             , string? userId);
         Task<myTypes.clsPreviewPropiedad>? GetPropiedadPreview(int id, string? userId);
         Task<IEnumerable<myTypes.clsEncontradas>>? SearchPropiedadPorBarrio(int idBarrio, int? aInicial, int aFinal, int? idEstado, string userId);
+
+        Task<IEnumerable<myTypes.clsEncontradas>> SearchPropiedadesAvanzado(
+            AdvancedFilterCriteria criteria1,
+            AdvancedFilterCriteria? criteria2,
+            LogicalOperator? logicalOperator,
+            int? neighborhoodId,
+            int? stateId,
+            int? fiscalYearInitial,
+            int? fiscalYearFinal,
+            string? userId);
+      
     }
 }

@@ -243,5 +243,65 @@ namespace SisCatV5Api.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        [HttpPost]
+        [Route("advanced-search")]
+        public async Task<IActionResult> AdvancedSearch([FromBody] AdvancedSearchParameters parameters)
+        {
+            var cacheKey = CacheKeyBuilder.BuildCacheKey("advanced-search", parameters);
+            Console.WriteLine(cacheKey);
+            IEnumerable<clsEncontradas>? models = (IEnumerable<clsEncontradas>?)_cache.Get(cacheKey);
+            try
+            {
+                if (models is null)
+                {
+                    // Validar parámetros mínimos requeridos
+                    if (parameters.Criteria1 == null)
+                    {
+                        return BadRequest("Se requiere al menos un criterio de búsqueda");
+                    }
+
+                    // Validar si el segundo criterio tiene todos los datos necesarios
+                    if (parameters.Criteria2 != null && !parameters.LogicalOperator.HasValue)
+                    {
+                        return BadRequest("Se requiere un operador lógico cuando se especifican dos criterios");
+                    }
+
+                    // Validar que el valor de operador Between tenga el segundo valor
+                    if (parameters.Criteria1.Operator == FilterOperator.Between && string.IsNullOrEmpty(parameters.Criteria1.Value2))
+                    {
+                        return BadRequest("El operador 'Between' requiere dos valores para el primer criterio");
+                    }
+
+                    if (parameters.Criteria2 != null && parameters.Criteria2.Operator == FilterOperator.Between
+                        && string.IsNullOrEmpty(parameters.Criteria2.Value2))
+                    {
+                        return BadRequest("El operador 'Between' requiere dos valores para el segundo criterio");
+                    }
+
+                    models = await _service.Properties.SearchPropiedadesAvanzado(
+                        parameters.Criteria1,
+                        parameters.Criteria2,
+                        parameters.LogicalOperator,
+                        parameters.NeighborhoodId,
+                        parameters.StateId,
+                        parameters.InitialFiscalYear,
+                        parameters.FinalFiscalYear,
+                        ""
+                    );
+                    _cache.Add(cacheKey, models);
+                }
+                else
+                {
+                    Console.WriteLine("En Caché" + cacheKey);
+                }
+                return Ok(models);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Something went wrong inside AdvancedSearch action");
+                return StatusCode(500, "Internal server error");
+            }
+        }
     }
 }

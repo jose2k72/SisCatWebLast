@@ -143,4 +143,81 @@ namespace Entities.Parameters
         /// </summary>
         public string ids { get; set; }
     }
+    public enum FilterOperator
+    {
+        Equal,      // Igual a
+        GreaterThan, // Mayor que
+        LessThan,    // Menor que
+        Between,     // Entre
+        Like        // Similar a
+    }
+
+    public enum LogicalOperator
+    {
+        AND, // Se deben cumplir ambos criterios
+        OR   // Se debe cumplir al menos un criterio
+    }
+
+    public enum SearchField
+    {
+        None,             // <No filtro>
+        Codes,            // Códigos
+        Address,          // Dirección
+        Contributor,      // Contribuyente
+        Owner,            // Propietarios
+        LandArea,         // Superficie Terreno
+        BuiltArea,        // Superficie Construida
+        IBIValue          // Valor del I.B.I.
+    }
+
+    public class AdvancedFilterCriteria
+    {
+        /// <summary>
+        /// Campo por el que se filtra
+        /// </summary>
+        public SearchField Field { get; set; }
+
+        /// <summary>
+        /// Operador del filtro
+        /// </summary>
+        public FilterOperator Operator { get; set; }
+
+        /// <summary>
+        /// Primer valor o valor único
+        /// </summary>
+        public string Value1 { get; set; }
+
+        /// <summary>
+        /// Segundo valor (solo para operador Between)
+        /// </summary>
+        public string? Value2 { get; set; }
+    }
+
+    public class AdvancedSearchParameters : FiscalYearParameters
+    {
+        /// <summary>
+        /// Primer criterio de filtrado
+        /// </summary>
+        public AdvancedFilterCriteria Criteria1 { get; set; }
+
+        /// <summary>
+        /// Segundo criterio de filtrado (opcional)
+        /// </summary>
+        public AdvancedFilterCriteria? Criteria2 { get; set; }
+
+        /// <summary>
+        /// Operador lógico entre criterios (AND/OR)
+        /// </summary>
+        public LogicalOperator? LogicalOperator { get; set; }
+
+        /// <summary>
+        /// Barrio (opcional)
+        /// </summary>
+        public int? NeighborhoodId { get; set; }
+
+        /// <summary>
+        /// Estado de la propiedad (opcional)
+        /// </summary>
+        public int? StateId { get; set; }
+    }
 }
