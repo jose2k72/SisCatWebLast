@@ -148,11 +148,11 @@ namespace SCN5.Reports
             this.textBox80 = new Telerik.Reporting.TextBox();
             this.textBox79 = new Telerik.Reporting.TextBox();
             this.textBox85 = new Telerik.Reporting.TextBox();
+            this.textBox10 = new Telerik.Reporting.TextBox();
             this.Area3 = new Telerik.Reporting.DetailSection();
             this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
             this.reportHeaderSection1 = new Telerik.Reporting.ReportHeaderSection();
             this.textBox1 = new Telerik.Reporting.TextBox();
-            this.textBox10 = new Telerik.Reporting.TextBox();
             txtSujetoPasivo = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -2336,6 +2336,18 @@ namespace SCN5.Reports
             this.textBox85.Style.Visible = true;
             this.textBox85.Value = "=Format(\"{0:N2}\",Fields.IBI /2)";
             // 
+            // textBox10
+            // 
+            this.textBox10.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.798D));
+            this.textBox10.Name = "textBox10";
+            this.textBox10.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox10.Style.BackgroundColor = System.Drawing.Color.Transparent;
+            this.textBox10.Style.Font.Name = "Century";
+            this.textBox10.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
+            this.textBox10.ToolTip.Text = "= Fields.Procedencia";
+            this.textBox10.Value = "=IIf(Fields.Procedencia Is Null,\" \",Substr(Fields.Procedencia,0, IndexOfSubstr(Fi" +
+    "elds.Procedencia,\"/\")))  ";
+            // 
             // Area3
             // 
             this.Area3.Height = Telerik.Reporting.Drawing.Unit.Inch(0.052D);
@@ -2384,18 +2396,6 @@ namespace SCN5.Reports
             this.textBox1.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
             this.textBox1.Style.Visible = false;
             this.textBox1.Value = "No hay datos que mostrar ";
-            // 
-            // textBox10
-            // 
-            this.textBox10.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.798D));
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
-            this.textBox10.Style.BackgroundColor = System.Drawing.Color.Transparent;
-            this.textBox10.Style.Font.Name = "Century";
-            this.textBox10.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
-            this.textBox10.ToolTip.Text = "= Fields.Procedencia";
-            this.textBox10.Value = "=IIf(Fields.Procedencia Is Null,\" \",Substr(Fields.Procedencia,0, IndexOfSubstr(Fi" +
-    "elds.Procedencia,\"/\")))  ";
             // 
             // rptNotificacion_Dos_Años
             // 

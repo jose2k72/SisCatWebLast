@@ -214,7 +214,7 @@
       ,[Constancia]
       ,[Objetivo]
       ,[Proyecto]
-  FROM [SISCAT_V5].[dbo].[V_NOTIF_INDEM]
+  FROM [V_NOTIF_INDEM]
   WHERE  annoFiscal =@annofiscal AND EsIndemnizacion = 1  AND[Id] IN (@prediosID)</value>
   </data>
   <metadata name="$this.Zoom" type="System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

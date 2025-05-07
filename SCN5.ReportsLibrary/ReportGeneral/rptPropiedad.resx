@@ -172,7 +172,7 @@
       ,[ExencionTributaria]
       ,[esIndemnizacion]
       ,[NumTramite]
-  FROM [SISCAT_V5].[dbo].[VR_PREDIOS] 
+  FROM [VR_PREDIOS] 
  WHERE codigosiscat = @codigoSiscat AND annoFiscal = @annoFiscal </value>
   </data>
   <metadata name="$this.ShowSnapGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

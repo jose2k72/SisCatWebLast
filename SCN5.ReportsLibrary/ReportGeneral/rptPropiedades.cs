@@ -25,7 +25,7 @@ namespace SCN5.Reports
             //this.objectDataSource1.DataSource = PrediosToFind;
              rptPropiedades.PrediosToFind = this.GetPredios();
             ReportParam.SetVisibilityReportParameters(this);
-           // this.ReportParameters["propiedades"].AvailableValues.DataSource = PrediosToFind;
+            //this.ReportParameters["propiedades"].AvailableValues.DataSource = PrediosToFind;
             // entityDataSource1
             // 
 

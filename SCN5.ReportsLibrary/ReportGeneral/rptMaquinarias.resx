@@ -137,7 +137,7 @@
       ,[Fuente_Energia]
       ,[VALOR_NETO]
       ,[Estado_Conservacion]
-  FROM [SISCAT_V5].[dbo].[VR_MAQUINARIAS]
+  FROM [VR_MAQUINARIAS]
   where CodigoSisCat=@codigoSiscat</value>
   </data>
   <metadata name="$this.SnapToGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

@@ -169,9 +169,12 @@
       ,[ExencionTributaria]
       ,[esIndemnizacion]
       ,[NumTramite]
-  FROM [SISCAT_V5].[dbo].[VR_PREDIOS]
+  FROM [VR_PREDIOS]
 </value>
   </data>
+  <metadata name="sqlDataSource1.ParameterValues" xml:space="preserve">
+    <value>{"@prediosID":"2"}</value>
+  </metadata>
   <data name="sqlDataSource1.SelectCommand" xml:space="preserve">
     <value>SELECT  [IDPREDIO]
       ,[CODIGOSISCAT]
@@ -224,7 +227,7 @@
       ,[ExencionTributaria]
       ,[esIndemnizacion]
       ,[NumTramite]
-  FROM [SISCAT_V5].[dbo].[VR_PREDIOS] 
+  FROM [VR_PREDIOS] 
  WHERE [IDPREDIO] IN (@prediosID)</value>
   </data>
   <metadata name="$this.ShowSnapGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

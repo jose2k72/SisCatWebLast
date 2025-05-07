@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="sqlDataSource1.ParameterValues" xml:space="preserve">
+    <value>{"@idPropiedad":"2345"}</value>
+  </metadata>
   <data name="sqlDataSource1.SelectCommand" xml:space="preserve">
     <value>SELECT  [IdPropiedad]
       
@@ -125,7 +128,7 @@
       ,[Ref_Personeria]
       ,[PERSONERIA]
       ,[SIGPERSONERIA]
-  FROM [SISCAT_V5].[dbo].[VR_PROPIETARIOSTERRENO]
+  FROM [VR_PROPIETARIOSTERRENO]
   where [IdPropiedad]=@idPropiedad</value>
   </data>
 </root>

@@ -101,6 +101,7 @@ namespace SCN5.Reports
             this.VALORMEJORASEDIF1 = new Telerik.Reporting.TextBox();
             this.VALORMAQUINARIAS1 = new Telerik.Reporting.TextBox();
             this.VALORCULTIVOS1 = new Telerik.Reporting.TextBox();
+            this.objectDataSource1 = new Telerik.Reporting.ObjectDataSource();
             this.Text2 = new Telerik.Reporting.TextBox();
             this.Text3 = new Telerik.Reporting.TextBox();
             this.Picture1 = new Telerik.Reporting.PictureBox();
@@ -110,7 +111,6 @@ namespace SCN5.Reports
             this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
             this.reportHeaderSection1 = new Telerik.Reporting.ReportHeaderSection();
             this.textBox1 = new Telerik.Reporting.TextBox();
-            this.objectDataSource1 = new Telerik.Reporting.ObjectDataSource();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // Area7
@@ -1883,6 +1883,12 @@ namespace SCN5.Reports
             this.VALORCULTIVOS1.Style.Visible = true;
             this.VALORCULTIVOS1.Value = "=Format(\"{0:N2}\", If( Fields.ValorCultivos Is Null,0.00, Fields.ValorCultivos ))";
             // 
+            // objectDataSource1
+            // 
+            this.objectDataSource1.DataMember = "GetPredios";
+            this.objectDataSource1.DataSource = typeof(SCN5.Reports.ReportUtils);
+            this.objectDataSource1.Name = "objectDataSource1";
+            // 
             // Text2
             // 
             this.Text2.CanGrow = false;
@@ -2016,12 +2022,6 @@ namespace SCN5.Reports
             this.textBox1.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
             this.textBox1.Style.Visible = false;
             this.textBox1.Value = "No hay datos que mostrar ";
-            // 
-            // objectDataSource1
-            // 
-            this.objectDataSource1.DataMember = "GetPredios";
-            this.objectDataSource1.DataSource = typeof(SCN5.Reports.ReportUtils);
-            this.objectDataSource1.Name = "objectDataSource1";
             // 
             // rptPredioIndemnizacion
             // 

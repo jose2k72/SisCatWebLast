@@ -248,7 +248,7 @@ Fields.ValorCatastral1 * 0.8))</value>
       ,[CodigoSisCat_SCN4]
       ,[TipoValoracion]
       ,[esIndemnizacion]
-  FROM [SISCAT_V5].[dbo].[V_NOTIFICACION_MULTIANNO]
+  FROM [V_NOTIFICACION_MULTIANNO]
   WHERE codigosiscat = @codigoSiscat AND annoFiscal = @annoFiscal AND EsIndemnizacion = 0</value>
   </data>
   <metadata name="$this.ShowSnapGrid" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

@@ -719,7 +719,7 @@ namespace SCN5.Reports
             this.sqlDataSource1.Name = "sqlDataSource1";
             this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@codSisCat", System.Data.DbType.String, "= Parameters.codSisCat.Value"));
             this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@tasa", System.Data.DbType.Double, "= Parameters.tasa.Value"));
-            this.sqlDataSource1.SelectCommand = "SELECT * FROM dbo.udft_CBUPropiedad( @codSisCat, @tasa )\r\n";
+            this.sqlDataSource1.SelectCommand = "SELECT * FROM udft_CBUPropiedad( @codSisCat, @tasa )\r\n";
             // 
             // reportHeaderSection1
             // 

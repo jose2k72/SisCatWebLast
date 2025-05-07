@@ -130,7 +130,7 @@
       ,[CodVia]
       ,[ZonaValor]
       ,[IdVia]
-  FROM [SISCAT_V5].[dbo].[VR_VIASCOLINDANTES]
+  FROM [VR_VIASCOLINDANTES]
 where [IdPredio]=@idPredio</value>
   </data>
 </root>

@@ -45,6 +45,7 @@ namespace SCN5.Reports
             this.titleTextBox = new Telerik.Reporting.TextBox();
             this.Picture1 = new Telerik.Reporting.PictureBox();
             this.pictureBox1 = new Telerik.Reporting.PictureBox();
+            this.textBox45 = new Telerik.Reporting.TextBox();
             this.detail = new Telerik.Reporting.DetailSection();
             this.cedulaDataTextBox = new Telerik.Reporting.TextBox();
             this.rUCDataTextBox = new Telerik.Reporting.TextBox();
@@ -59,7 +60,6 @@ namespace SCN5.Reports
             this.totalDataTextBox = new Telerik.Reporting.TextBox();
             this.textBox2 = new Telerik.Reporting.TextBox();
             this.textBox4 = new Telerik.Reporting.TextBox();
-            this.textBox45 = new Telerik.Reporting.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // labelsGroupFooterSection
@@ -273,8 +273,8 @@ namespace SCN5.Reports
             this.sqlDataSource1.Name = "sqlDataSource1";
             this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@annoFiscal", System.Data.DbType.Int32, "= Parameters.annoFiscal.Value"));
             this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@codigoSiscatNuevo", System.Data.DbType.String, "= Parameters.codigoSiscatNuevo.Value"));
-            this.sqlDataSource1.SelectCommand = "SELECT * FROM dbo.udft_IBIHISTORIA(@annoFiscal) WHERE SISCAT_NUEVO = @codigoSisca" +
-    "tNuevo";
+            this.sqlDataSource1.SelectCommand = "SELECT * FROM udft_IBIHISTORIA(@annoFiscal) WHERE SISCAT_NUEVO = @codigoSiscatNue" +
+    "vo";
             // 
             // reportFooter
             // 
@@ -378,6 +378,31 @@ namespace SCN5.Reports
             this.pictureBox1.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Left;
             this.pictureBox1.Style.Visible = true;
             this.pictureBox1.Value = "";
+            // 
+            // textBox45
+            // 
+            this.textBox45.CanGrow = false;
+            this.textBox45.CanShrink = false;
+            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
+            formattingRule1.Style.Visible = true;
+            this.textBox45.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
+            formattingRule1});
+            this.textBox45.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.8D), Telerik.Reporting.Drawing.Unit.Inch(1.148D));
+            this.textBox45.Name = "textBox45";
+            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
+            this.textBox45.Style.BackgroundColor = System.Drawing.Color.White;
+            this.textBox45.Style.BorderColor.Default = System.Drawing.Color.Black;
+            this.textBox45.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
+            this.textBox45.Style.Color = System.Drawing.Color.Black;
+            this.textBox45.Style.Font.Bold = true;
+            this.textBox45.Style.Font.Italic = false;
+            this.textBox45.Style.Font.Name = "Century";
+            this.textBox45.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox45.Style.Font.Strikeout = false;
+            this.textBox45.Style.Font.Underline = false;
+            this.textBox45.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
+            this.textBox45.Style.Visible = false;
+            this.textBox45.Value = "No hay datos que mostrar ";
             // 
             // detail
             // 
@@ -563,31 +588,6 @@ namespace SCN5.Reports
             this.textBox4.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
             this.textBox4.StyleName = "Data";
             this.textBox4.Value = "= Fields.IBI_5 is Null?0:Fields.IBI_5";
-            // 
-            // textBox45
-            // 
-            this.textBox45.CanGrow = false;
-            this.textBox45.CanShrink = false;
-            formattingRule1.Filters.Add(new Telerik.Reporting.Filter("Count(1)", Telerik.Reporting.FilterOperator.Equal, "0"));
-            formattingRule1.Style.Visible = true;
-            this.textBox45.ConditionalFormatting.AddRange(new Telerik.Reporting.Drawing.FormattingRule[] {
-            formattingRule1});
-            this.textBox45.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.8D), Telerik.Reporting.Drawing.Unit.Inch(1.148D));
-            this.textBox45.Name = "textBox45";
-            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.65D), Telerik.Reporting.Drawing.Unit.Inch(0.163D));
-            this.textBox45.Style.BackgroundColor = System.Drawing.Color.White;
-            this.textBox45.Style.BorderColor.Default = System.Drawing.Color.Black;
-            this.textBox45.Style.BorderStyle.Default = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox45.Style.Color = System.Drawing.Color.Black;
-            this.textBox45.Style.Font.Bold = true;
-            this.textBox45.Style.Font.Italic = false;
-            this.textBox45.Style.Font.Name = "Century";
-            this.textBox45.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
-            this.textBox45.Style.Font.Strikeout = false;
-            this.textBox45.Style.Font.Underline = false;
-            this.textBox45.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Center;
-            this.textBox45.Style.Visible = false;
-            this.textBox45.Value = "No hay datos que mostrar ";
             // 
             // rptInmueble_6_Años
             // 

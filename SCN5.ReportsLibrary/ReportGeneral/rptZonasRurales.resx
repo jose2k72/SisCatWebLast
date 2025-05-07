@@ -129,7 +129,7 @@
       ,[CODVIA]
       ,[NOMBREVIA]
       ,[Id]
-  FROM [SISCAT_V5].[dbo].[VR_VIASCOLINDANTES_RURALES]
+  FROM [VR_VIASCOLINDANTES_RURALES]
    where [IdPredio]=@idPropiedad</value>
   </data>
 </root>

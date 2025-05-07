@@ -23,12 +23,12 @@ namespace SCN5.Reports.ReportGeneral
             this.annoDataTextBox = new Telerik.Reporting.TextBox();
             this.cantidadDataTextBox = new Telerik.Reporting.TextBox();
             this.unidadDataTextBox = new Telerik.Reporting.TextBox();
-            this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
-            this.textBox1 = new Telerik.Reporting.TextBox();
-            this.textBox2 = new Telerik.Reporting.TextBox();
-            this.textBox3 = new Telerik.Reporting.TextBox();
-            this.textBox4 = new Telerik.Reporting.TextBox();
             this.textBox5 = new Telerik.Reporting.TextBox();
+            this.textBox3 = new Telerik.Reporting.TextBox();
+            this.textBox2 = new Telerik.Reporting.TextBox();
+            this.textBox1 = new Telerik.Reporting.TextBox();
+            this.textBox4 = new Telerik.Reporting.TextBox();
+            this.sqlDataSource1 = new Telerik.Reporting.SqlDataSource();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // reportHeader
@@ -119,34 +119,16 @@ namespace SCN5.Reports.ReportGeneral
             this.unidadDataTextBox.StyleName = "Data";
             this.unidadDataTextBox.Value = "= Fields.SIGCALIDAD";
             // 
-            // sqlDataSource1
+            // textBox5
             // 
-            this.sqlDataSource1.ConnectionString = "CatalogReportConnectionString";
-            this.sqlDataSource1.Name = "sqlDataSource1";
-            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@IdEdificacion", System.Data.DbType.String, "= Parameters.IdEdificacion.Value"));
-            this.sqlDataSource1.SelectCommand = resources.GetString("sqlDataSource1.SelectCommand");
-            // 
-            // textBox1
-            // 
-            this.textBox1.CanGrow = true;
-            this.textBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.592D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
-            this.textBox1.Style.Font.Name = "Century";
-            this.textBox1.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
-            this.textBox1.StyleName = "Data";
-            this.textBox1.Value = "CALIDAD";
-            // 
-            // textBox2
-            // 
-            this.textBox2.CanGrow = true;
-            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.492D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
-            this.textBox2.Style.Font.Name = "Century";
-            this.textBox2.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
-            this.textBox2.StyleName = "Data";
-            this.textBox2.Value = "CANTIDAD";
+            this.textBox5.CanGrow = true;
+            this.textBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.013D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
+            this.textBox5.Style.Font.Name = "Century";
+            this.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox5.StyleName = "Data";
+            this.textBox5.Value = "SIG";
             // 
             // textBox3
             // 
@@ -159,6 +141,28 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox3.StyleName = "Data";
             this.textBox3.Value = "AÑO ";
             // 
+            // textBox2
+            // 
+            this.textBox2.CanGrow = true;
+            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.492D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
+            this.textBox2.Style.Font.Name = "Century";
+            this.textBox2.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox2.StyleName = "Data";
+            this.textBox2.Value = "CANTIDAD";
+            // 
+            // textBox1
+            // 
+            this.textBox1.CanGrow = true;
+            this.textBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.592D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
+            this.textBox1.Style.Font.Name = "Century";
+            this.textBox1.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
+            this.textBox1.StyleName = "Data";
+            this.textBox1.Value = "CALIDAD";
+            // 
             // textBox4
             // 
             this.textBox4.CanGrow = true;
@@ -170,16 +174,12 @@ namespace SCN5.Reports.ReportGeneral
             this.textBox4.StyleName = "Data";
             this.textBox4.Value = "MEJORA";
             // 
-            // textBox5
+            // sqlDataSource1
             // 
-            this.textBox5.CanGrow = true;
-            this.textBox5.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.013D), Telerik.Reporting.Drawing.Unit.Inch(0.027D));
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.052D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
-            this.textBox5.Style.Font.Name = "Century";
-            this.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(10D);
-            this.textBox5.StyleName = "Data";
-            this.textBox5.Value = "SIG";
+            this.sqlDataSource1.ConnectionString = "CatalogReportConnectionString";
+            this.sqlDataSource1.Name = "sqlDataSource1";
+            this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@IdEdificacion", System.Data.DbType.String, "= Parameters.IdEdificacion.Value"));
+            this.sqlDataSource1.SelectCommand = resources.GetString("sqlDataSource1.SelectCommand");
             // 
             // rptMejorasEdificaciones
             // 
