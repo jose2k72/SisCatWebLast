@@ -1,10 +1,14 @@
 import { createLazyFileRoute, useNavigate } from '@tanstack/react-router';
-import { useState, useRef } from 'react'; // Added useRef
+import { useState } from 'react';
 import { Button, Typography, Grid, Stack, Paper } from '@mui/material';
 import { Search, AddLocation, LocationDisabled } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { SaveIcon } from 'lucide-react';
-import MapPane, { MapPaneHandles } from '@/components/map/components/MapPane'; // Updated import
+import MapPane, {
+  addFence,
+  removeFence,
+  fetchData,
+} from '@/components/map/components/MapPane';
 import { useLocalStorage } from 'usehooks-ts';
 
 export const Route = createLazyFileRoute('/_privates/map')({
@@ -12,43 +16,25 @@ export const Route = createLazyFileRoute('/_privates/map')({
 })
 
 function RouteComponent() {
-  const navigate = useNavigate();
-  const [isLoading, setIsLoading] = useState(false);
-  const [isMapReady, setIsMapReady] = useState(false);
+  const navigate = useNavigate()
+  const [isLoading, setIsLoading] = useState(false)
   const [, setLocationIdentifiers] = useLocalStorage<number[]>(
     'locationIdentifiers',
     [],
-  );
-  const mapPaneRef = useRef<MapPaneHandles>(null); // Ref for MapPane
-
-  const handleMapReady = (ready: boolean) => {
-    setIsMapReady(ready);
-  };
-
-  const handleAddFence = () => {
-    mapPaneRef.current?.addFence();
-  };
-
-  const handleRemoveFence = () => {
-    mapPaneRef.current?.removeFence();
-  };
+  )
 
   const findLocationIds = async () => {
-    if (!mapPaneRef.current) return;
-    setIsLoading(true);
-    const ids = await mapPaneRef.current.fetchDataFromFence();
-    setIsLoading(false);
+    setIsLoading(true)
+    const ids = await fetchData()
+
+    setIsLoading(false)
     if (!ids) {
-      alert('Error obteniendo las propiedades o no se encontraron elementos.'); // Adjusted message
-      return;
+      alert('Error obteniendo las propiedades')
+      return
     }
-    if (ids.length === 0) {
-      alert('No se encontraron elementos dentro del cercado.');
-      return;
-    }
-    setLocationIdentifiers(ids);
-    navigate({ to: '/map-search' });
-  };
+    setLocationIdentifiers(ids)
+    navigate({ to: '/map-search' })
+  }
 
   return (
     <Grid container sx={{ height: '100vh' }}>
@@ -77,25 +63,23 @@ function RouteComponent() {
             </Typography>
             <Button
               startIcon={<AddLocation />}
-              onClick={handleAddFence} // Use handler
+              onClick={addFence}
               variant="contained"
               color="primary"
-              disabled={!isMapReady || isLoading}
             >
               Poner Cercado
             </Button>
             <Button
               startIcon={<LocationDisabled />}
-              onClick={handleRemoveFence} // Use handler
+              onClick={removeFence}
               variant="contained"
               color="secondary"
-              disabled={!isMapReady || isLoading}
             >
               Quitar Cercado
             </Button>
             <Button
               color="primary"
-              disabled={!isMapReady || isLoading}
+              disabled={isLoading}
               onClick={findLocationIds}
               startIcon={isLoading ? <SaveIcon /> : <Search />}
               variant="outlined"
@@ -106,9 +90,8 @@ function RouteComponent() {
         </Paper>
       </Grid>
       <Grid item xs={12}>
-        {/* Pass ref and onMapReady to MapPane */}
-        <MapPane ref={mapPaneRef} onMapReady={handleMapReady} />
+        <MapPane />
       </Grid>
     </Grid>
-  );
+  )
 }
