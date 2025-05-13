@@ -15,8 +15,9 @@ export const loadConfig = async (): Promise<AppConfig> => {
     if (!config.API_BASE_URL || typeof config.API_BASE_URL !== "string") {
         throw new Error("Falta o es incorrecto API_BASE_URL");
     }
-    if (typeof config.FEATURE_FLAG !== "boolean") {
-        throw new Error("Falta o es incorrecto FEATURE_FLAG");
+
+    if (!config.MAP_URL || typeof config.MAP_URL !== "string") {
+        throw new Error("Falta o es incorrecto MAP_URL");
     }
 
     cachedConfig = config;
