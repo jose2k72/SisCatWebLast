@@ -156,7 +156,7 @@ Fields.ValorCatastral1 * 0.8))</value>
     <value>El IBI puede pagarse en cajas de Recaudación Centro Cívico Edif.”F", Delegaciones Distritales, Cajas en SERVIGOB que citan de Plaza Inter. 1½&amp;nbsp;c. N. a través de Internet a &amp;lt;&lt;a&gt;https://pagos.managua.gob.ni/&lt;/a&gt;&amp;gt;&amp;nbsp;&amp;nbsp;y Telepagos con: BAC Telf. 1-800-1524,&amp;nbsp;FICOHSA Telf. 1-800-1122, BANPRO&amp;nbsp; Telf.1-800-1530. Para cualquier consulta llamar al&amp;nbsp;Telf. 2252-7604 ext. 4118, 4119, 4127.</value>
   </data>
   <metadata name="sqlDataSource1.ParameterValues" xml:space="preserve">
-    <value>{"@codigosiscat":"1003_U511001048034","@annoFiscal":"2023"}</value>
+    <value>{"@codigosiscat":"U11005800061338400","@annoFiscal":"2024"}</value>
   </metadata>
   <data name="sqlDataSource1.SelectCommand" xml:space="preserve">
     <value>SELECT  [Id]

@@ -32,7 +32,7 @@ namespace SCN5.Reports
             //
             this.Picture1.Value = SCN5.Reports.Properties.Resources.Picture1_Value;
             this.pictureBox3.Value = SCN5.Reports.Properties.Resources.Logo_ALMA_Managua_2025;
-            (this.PageSettings.Watermarks[0]as Telerik.Reporting.Drawing.PictureWatermark).Image = SCN5.Reports.Properties.Resources.Arbolito96dpi_140pc;
+            this.pictBaclground.Value = Resources.Arbolito96dpi_140pc1;
         }
 
         public static string Siscatcode { get;  set; }

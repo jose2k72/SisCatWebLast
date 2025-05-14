@@ -14,7 +14,6 @@ namespace SCN5.Reports
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rptNotificacion_Dos_Años));
             Telerik.Reporting.Drawing.FormattingRule formattingRule1 = new Telerik.Reporting.Drawing.FormattingRule();
             Telerik.Reporting.Group group1 = new Telerik.Reporting.Group();
-            Telerik.Reporting.Drawing.PictureWatermark pictureWatermark1 = new Telerik.Reporting.Drawing.PictureWatermark();
             Telerik.Reporting.ReportParameter reportParameter1 = new Telerik.Reporting.ReportParameter();
             Telerik.Reporting.ReportParameter reportParameter2 = new Telerik.Reporting.ReportParameter();
             this.Area7 = new Telerik.Reporting.GroupFooterSection();
@@ -533,14 +532,13 @@ namespace SCN5.Reports
             // 
             // pictBaclground
             // 
-            this.pictBaclground.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(0D), Telerik.Reporting.Drawing.Unit.Cm(5.634D));
+            this.pictBaclground.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(0D), Telerik.Reporting.Drawing.Unit.Cm(3.81D));
             this.pictBaclground.MimeType = "";
             this.pictBaclground.Name = "pictBaclground";
-            this.pictBaclground.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(20.142D), Telerik.Reporting.Drawing.Unit.Cm(15.956D));
+            this.pictBaclground.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(20.142D), Telerik.Reporting.Drawing.Unit.Cm(17.78D));
             this.pictBaclground.Style.BackgroundImage.MimeType = "";
             this.pictBaclground.Style.Color = System.Drawing.Color.Transparent;
             this.pictBaclground.Style.Font.Name = "Century";
-            this.pictBaclground.Value = "=SCN5.Reports.rptNotificacion_IBI.BackgroundImage(Fields.IdMarcaAgua)";
             // 
             // Text44
             // 
@@ -2419,8 +2417,6 @@ namespace SCN5.Reports
             this.PageSettings.Landscape = false;
             this.PageSettings.Margins = new Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.16D), Telerik.Reporting.Drawing.Unit.Inch(0.233D), Telerik.Reporting.Drawing.Unit.Inch(0.16D), Telerik.Reporting.Drawing.Unit.Inch(0.16D));
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.Letter;
-            pictureWatermark1.Position = Telerik.Reporting.Drawing.WatermarkPosition.Front;
-            this.PageSettings.Watermarks.Add(pictureWatermark1);
             reportParameter1.Name = "codigoSiscat";
             reportParameter1.Text = "Código Siscat";
             reportParameter1.Value = "U11005800061338400";

@@ -560,15 +560,15 @@ namespace SCN5.Reports
             // 
             // pictBackground
             // 
-            this.pictBackground.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(0D), Telerik.Reporting.Drawing.Unit.Cm(2.71D));
+            this.pictBackground.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Cm(0D), Telerik.Reporting.Drawing.Unit.Cm(3.81D));
             this.pictBackground.MimeType = "";
             this.pictBackground.Name = "pictBackground";
-            this.pictBackground.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(19.88D), Telerik.Reporting.Drawing.Unit.Cm(19.642D));
+            this.pictBackground.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Cm(19.88D), Telerik.Reporting.Drawing.Unit.Cm(18.542D));
             this.pictBackground.Style.BackgroundImage.MimeType = "";
             this.pictBackground.Style.Color = System.Drawing.Color.Transparent;
             this.pictBackground.Style.Font.Name = "Century";
-            this.pictBackground.Value = "=SCN5.Reports.rptNotificacion_IBI_Multiples_Años.BackgroundImage(Fields.IdMarcaAg" +
-    "ua)";
+            this.pictBackground.Value = "=SCN5.Reports.rptNotificacion_IBI.BackgroundImage(Fields.IdMarcaAgua)\r\n   \r\n ";
+
             // 
             // Text44
             // 

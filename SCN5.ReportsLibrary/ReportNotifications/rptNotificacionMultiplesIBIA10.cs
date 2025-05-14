@@ -27,6 +27,7 @@ namespace SCN5.Reports
             //
             this.Picture1.Value = SCN5.Reports.Properties.Resources.Picture1_Value;
             this.pictureBox3.Value = SCN5.Reports.Properties.Resources.Logo_ALMA_Managua_2025;
+            
             ReportParam.SetVisibilityReportParameters(this);
             //this.ReportParameters["codigoSiscat"].Value = Siscatcode;
             //this.ReportParameters["annofiscal"].Value = AnnoFiscal;
@@ -37,9 +38,9 @@ namespace SCN5.Reports
         public static System.Drawing.Image BackgroundImage(string enTramite)
         {
             
-            if (enTramite.ToUpper() == "TRAMITE") return (System.Drawing.Image)SCN5.Reports.Properties.Resources.ResourceManager.GetObject("EnTramite96dpi_140pc");
-            else if (enTramite.ToUpper() == "DIRAC") return (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("EnTramiteDIRAC");
-            else return (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("Arbolito96dpi_140pc");
+            if (enTramite.ToUpper() == "TRAMITE") return Properties.Resources.EnTramite96dpi_140pc;
+            else if (enTramite.ToUpper() == "DIRAC") return Properties.Resources.EnTramiteDIRAC;
+            else return Properties.Resources.Arbolito96dpi_140pc;
         }
 
 

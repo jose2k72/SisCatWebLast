@@ -53,10 +53,11 @@ namespace SCN5.Reports
 
         public static System.Drawing.Image BackgroundImage(string enTramite)
         {
-            if (enTramite.ToUpper() == "TRAMITE") return (System.Drawing.Image)SCN5.Reports.Properties.Resources.ResourceManager.GetObject("EnTramite96dpi_140pc");
-            else if (enTramite.ToUpper() == "DIRAC") return (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("EnTramiteDIRAC");
-            else if (enTramite.ToUpper() == "DISUP") return (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("Bloqueado_DISUP");
-            else return (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("Arbolito96dpi_140pc");
+            if (enTramite.ToUpper() == "TRAMITE") return (System.Drawing.Image)Properties.Resources.EnTramite96dpi_140pc;
+            else if (enTramite.ToUpper() == "DIRAC") return (System.Drawing.Image)Properties.Resources.EnTramiteDIRAC;
+            else if (enTramite.ToUpper() == "DISUP") return (System.Drawing.Image)Properties.Resources.Bloqueado_DISUP;
+            else return Properties.Resources.Arbolito96dpi_140pc1;
+                   
         }
     }
 }
