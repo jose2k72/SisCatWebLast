@@ -278,12 +278,12 @@ namespace SisCatV5Api.Controllers
         /// <response code="200">Retorna la lista de propiedades encontradas</response>
         /// <response code="400">Parámetros de búsqueda inválidos</response>
         /// <response code="500">Error interno del servidor</response>
-        [HttpPost]
+        [HttpGet]
         [Route("advanced-search")]
         [ProducesResponseType(typeof(IEnumerable<clsEncontradas>), 200)]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public async Task<IActionResult> AdvancedSearch([FromBody] AdvancedSearchParameters parameters)
+        public async Task<IActionResult> AdvancedSearch([FromQuery] AdvancedSearchParameters parameters)
         {
             try
             {
