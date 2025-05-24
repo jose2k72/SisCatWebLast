@@ -7,7 +7,7 @@ import { NuqsAdapter } from 'nuqs/adapters/react'
 import { routeTree } from './routeTree.gen.ts'
 import theme from './lib/theme';
 import CssBaseline from '@mui/material/CssBaseline';
-import { getBasePath } from './lib/utils/api.ts';
+import { getBasePath } from './lib/utils/path-utils.ts';
 import { ToastContainer } from "react-toastify"
 
 const queryClient = new QueryClient({
