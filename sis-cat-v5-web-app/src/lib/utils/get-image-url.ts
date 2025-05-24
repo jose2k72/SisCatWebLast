@@ -1,6 +1,14 @@
-export function getImageUrl(imageName: string) {
-    const basePath = import.meta.env.BASE_URL; // obtener el base path configurado en vite.config
-    const imageUrl = new URL(`${basePath}${imageName}`, import.meta.url).href;
-    console.log(basePath, imageUrl);
-    return imageUrl;
+import { getAppUrl } from './path-utils';
+
+/**
+ * Constructs a full URL for an image asset based on the current application's base URL.
+ * Assumes that image assets are located in an "assets" subdirectory at the app root.
+ *
+ * @param {string} imageName - The image file name (e.g., "home.jpg").
+ * @returns {string} The complete URL to access the image (e.g., "http://localhost/siscat/assets/home.jpg").
+ */
+export function getImageUrl(imageName: string): string {
+  const imageUrl = `${getAppUrl()}/${imageName}`;
+  console.log('Base App URL:', getAppUrl(), 'Image URL:', imageUrl);
+  return imageUrl;
 }

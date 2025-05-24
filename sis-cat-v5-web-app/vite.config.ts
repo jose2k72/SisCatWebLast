@@ -35,6 +35,7 @@ const BASE_PATH = '/SisCat5Web';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+    base: env.NODE_ENV === 'development' ? '/siscat' : './',
     plugins: [
         react(),
         TanStackRouterVite(),
