@@ -7,7 +7,7 @@
     <Platforms>AnyCPU;x64</Platforms>
 	<SpaRoot>..\sis-cat-v5-web-app</SpaRoot>
 	<SpaProxyLaunchCommand>npm run dev</SpaProxyLaunchCommand>
-	<SpaProxyServerUrl>https://localhost:5173</SpaProxyServerUrl>
+	<SpaProxyServerUrl>http://localhost:5173</SpaProxyServerUrl>
 	<GenerateDocumentationFile>True</GenerateDocumentationFile>
   </PropertyGroup>
 

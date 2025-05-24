@@ -14,7 +14,7 @@ const baseFolder =
         : `${env.HOME}/.aspnet/https`;
 
 const certificateName = "sis-cat-v5-web-app";
-const certFilePath = path.join(baseFolder, `${certificateName}.pem`);
+/* const certFilePath = path.join(baseFolder, `${certificateName}.pem`);
 const keyFilePath = path.join(baseFolder, `${certificateName}.key`);
 
 if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
@@ -29,7 +29,7 @@ if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
     ], { stdio: 'inherit', }).status) {
         throw new Error("Could not create certificate.");
     }
-}
+} */
 
 const BASE_PATH = '/SisCat5Web';
 
@@ -45,10 +45,10 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./src', import.meta.url))
         }
     },
-    server: {
+ /*    server: {
         https: {
             key: fs.readFileSync(keyFilePath),
             cert: fs.readFileSync(certFilePath),
         }
-    }
+    } */
 })
