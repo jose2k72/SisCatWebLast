@@ -1,4 +1,7 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Runtime.Serialization;
+using System.Text.Json.Serialization;
 
 namespace Entities.Parameters
 {
@@ -143,31 +146,77 @@ namespace Entities.Parameters
         /// </summary>
         public string ids { get; set; }
     }
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum FilterOperator
     {
-        Equal,      // Igual a
-        GreaterThan, // Mayor que
-        LessThan,    // Menor que
-        Between,     // Entre
-        Like        // Similar a
+        [EnumMember(Value = "Equal")]
+        [Description("Igual a")]
+        Equal,
+
+        [EnumMember(Value = "GreaterThan")]
+        [Description("Mayor que")]
+        GreaterThan,
+
+        [EnumMember(Value = "LessThan")]
+        [Description("Menor que")]
+        LessThan,
+
+        [EnumMember(Value = "Between")]
+        [Description("Entre")]
+        Between,
+
+        [EnumMember(Value = "Like")]
+        [Description("Similar a")]
+        Like
     }
 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum LogicalOperator
     {
-        AND, // Se deben cumplir ambos criterios
-        OR   // Se debe cumplir al menos un criterio
+        [EnumMember(Value = "AND")]
+        [Description("Se deben cumplir ambos criterios")]
+        AND,
+
+        [EnumMember(Value = "OR")]
+        [Description("Se debe cumplir al menos un criterio")]
+        OR
     }
 
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum SearchField
     {
-        None,             // <No filtro>
-        Codes,            // Códigos
-        Address,          // Dirección
-        Contributor,      // Contribuyente
-        Owner,            // Propietarios
-        LandArea,         // Superficie Terreno
-        BuiltArea,        // Superficie Construida
-        IBIValue          // Valor del I.B.I.
+        [EnumMember(Value = "None")]
+        [Description("<No filtro>")]
+        None,
+
+        [EnumMember(Value = "Codes")]
+        [Description("Códigos")]
+        Codes,
+
+        [EnumMember(Value = "Address")]
+        [Description("Dirección")]
+        Address,
+
+        [EnumMember(Value = "Contributor")]
+        [Description("Contribuyente")]
+        Contributor,
+
+        [EnumMember(Value = "Owner")]
+        [Description("Propietarios")]
+        Owner,
+
+        [EnumMember(Value = "LandArea")]
+        [Description("Superficie Terreno")]
+        LandArea,
+
+        [EnumMember(Value = "BuiltArea")]
+        [Description("Superficie Construida")]
+        BuiltArea,
+
+        [EnumMember(Value = "IBIValue")]
+        [Description("Valor del I.B.I.")]
+        IBIValue
     }
 
     public class AdvancedFilterCriteria

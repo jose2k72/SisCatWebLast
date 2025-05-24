@@ -372,7 +372,7 @@ namespace Services
             string sqlBase = "";
             string sqlWhere = "";
             string extraFrom = "";
-            string sqlFiltro = "ISNULL(EsIndemnizacion, 0) = 0";
+            string sqlFiltro = "ISNULL(P.EsIndemnizacion, 0) = 0";
 
             // Añadir filtros básicos
             if (neighborhoodId != null) { sqlFiltro += string.Format(@" AND P.IdBarrio = {0}", neighborhoodId); }
