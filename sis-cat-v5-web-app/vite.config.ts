@@ -31,8 +31,6 @@ if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
     }
 } */
 
-const BASE_PATH = '/SisCat5Web';
-
 // https://vitejs.dev/config/
 export default defineConfig({
     base: env.NODE_ENV === 'development' ? '/siscat' : './',
