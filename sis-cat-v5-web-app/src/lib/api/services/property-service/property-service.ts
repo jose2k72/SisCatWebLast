@@ -6,8 +6,9 @@ import {
   NeighborhoodPropertiesParams, 
   SearchByContribuyenteParams, 
   SearchByPropietarioParams, 
-  SearchByContribuyenteOrPropietarioParams 
-} from '@/lib/utils/property-search-params';
+  SearchByContribuyenteOrPropietarioParams,
+  AdvancedSearchParams
+} from '@/components/property/property-search-params';
 
 export class PropertyService {
   public static readonly searchProperties = (params: SearchPropertiesParams): Promise<Property[]> => {
@@ -62,6 +63,37 @@ export class PropertyService {
       url: PropertyEndpoints.getMapProperties(),
       method: 'POST',
       data: { ids },
+    });
+  };
+
+  public static readonly advancedSearch = (params: AdvancedSearchParams): Promise<Property[]> => {
+    // Convertir el objeto de búsqueda avanzada al formato esperado por el backend
+    const backendParams = {
+      InitialFiscalYear: params.InitialFiscalYear,
+      FinalFiscalYear: params.FinalFiscalYear,
+      StateId: params.StateId,
+      NeighborhoodId: params.NeighborhoodId,
+      
+      // Criterio 1 (obligatorio)
+      'Criteria1.Field': params.Criteria1.Field,
+      'Criteria1.Operator': params.Criteria1.Operator,
+      'Criteria1.Value1': params.Criteria1.Value,
+      'Criteria1.Value2': params.Criteria1.Value2,
+      
+      // Criterio 2 (opcional)
+      ...params.Criteria2 && {
+        'Criteria2.Field': params.Criteria2.Field,
+        'Criteria2.Operator': params.Criteria2.Operator,
+        'Criteria2.Value1': params.Criteria2.Value,
+        'Criteria2.Value2': params.Criteria2.Value2,
+        'LogicalOperator': params.LogicalOperator
+      }
+    };
+
+    return request({
+      url: PropertyEndpoints.advancedSearch(),
+      method: 'GET',
+      params: backendParams,
     });
   };
 }

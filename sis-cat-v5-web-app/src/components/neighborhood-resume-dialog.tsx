@@ -37,7 +37,7 @@ import {
   BarrioEdificaciones2Info,
   BarrioEdificaciones3Info,
   BarrioEdificaciones4Info
-} from '@/lib/api/services/neighborhood-statics/types';
+} from '@/lib/api/services/shared/types';
 
 interface TabPanelProps {
   children?: React.ReactNode;

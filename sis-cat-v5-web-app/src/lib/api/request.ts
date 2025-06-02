@@ -1,19 +1,20 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
-import { loadConfig } from "@/lib/config";
+import { getAppUrl } from "@/lib/utils/path-utils";
 
 /**
- * A singleton instance of an Axios client configured with default headers.
- * 
- * The client is created using the Axios `create` method, which allows for
- * custom configuration of the Axios instance. The default headers include
- * an `Accept` header that specifies the types of responses that the client
- * can handle.
+ * Creates a singleton Axios client instance with default headers and base URL.
+ *
+ * The base URL is determined by the environment:
+ * - In production (`import.meta.env.PROD`), it uses the value returned by `getAppUrl()`.
+ * - In development, it defaults to `https://localhost:5032`.
+ *
+ * @returns {Promise<import("axios").AxiosInstance>} A promise that resolves to a configured Axios instance.
  */
 const createClient = async () => {
-    const config = await loadConfig();
-
+    const backendBaseURL = import.meta.env.PROD ? getAppUrl() : 'https://localhost:5032';
+    console.log('Backend Base URL:', backendBaseURL);
     return axios.create({
-      baseURL: config.API_BASE_URL,
+    baseURL: backendBaseURL,
       headers: {
         Accept: "application/json, text/plain, */*",
       },

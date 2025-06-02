@@ -18,7 +18,6 @@ export function getBasePath(): string {
  * @returns {string} The full application URL.
  */
 export function getAppUrl(): string {
-  const ad = import.meta.env.PROD
   return `${window.location.origin}${getBasePath()}`;
 }
 

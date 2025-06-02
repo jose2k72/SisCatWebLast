@@ -1,64 +1,25 @@
-export interface PropertyGroupQueryParams {
-  IdProps: string; // Lista de IDs separados por coma
-  AnnoFiscal?: number;
-}
-
-// Interfaces para estadísticas de grupo de propiedades
-export interface GrupoGenerales {
-  // No tiene nombre a diferencia de BarrioGenerales
-  cantTotal?: number;
-  superficieTotal?: number;
-  superficiePredioPromedio?: number;
-  superficiePredioMasPequenno?: number;
-  superficiePredioMasGrande?: number;
-  cantViviendas?: number;
-  cantUnknown?: number;
-  cantOtrosUsos?: number;
-  cantJubilados?: number;
-  cantCasaHabitacion?: number;
-  cantExentos?: number;
-}
-
-export interface GrupoIBIInfo {
-  valorTotalIBI?: number;
-  valorTotalIBIPotencial?: number;
-  valorTotalTerreno?: number;
-  valorTotalEdificaciones?: number;
-  valorTotalMaquinarias?: number;
-}
-
-export interface GrupoTerrenoInfo {
-  // No tiene cbuPredominante ni cbuPredominanteCant
-  cbuTerrenoBajo?: number;
-  cbuTerrenoMedio?: number;
-  cbuTerrenoAlto?: number;
-  baldios?: number;
-}
-
-export interface GrupoEdificacionesInfo {
-  cbuEdificioBajo?: number;
+/**
+ * Información sobre el CBU predominante de las edificaciones.
+ */
+export interface BarrioEdificacionesInfo {
+  /**
+   * CBU Predominante C$ (Texto completo: "CBU Predominante C$ ... Cantidad de Edificaciones alrededor del CBU")
+   */
+  cbuEdifPredominante?: number;
+  /**
+   * Cantidad de Edificaciones alrededor del CBU (Texto completo: "CBU Predominante C$ ... Cantidad de Edificaciones alrededor del CBU")
+   */
+  cbuEdifPredominanteCant?: number;
+    /**
+   * con Tipologia Baja (< C$ 2500)
+   */
+  cbuEdificioBajo?: number; 
+   /**
+   * con Tipologia Media (entre C$ 2,500 y 5,074)
+   */
   cbuEdificioMedio?: number;
+    /**
+   * con Tipologia Alta (> C$ 5,074)
+   */
   cbuEdificioAlto?: number;
-}
-
-export interface GrupoDeudasInfo {
-  cbuNoCalculado?: number;
-  deudaTotal?: number;
-  cantDeudores?: number;
-  cantSolventes?: number;
-}
-
-// Tipos para propiedades en listas
-export interface Property {
-  id: number;
-  codigoSisCat?: string;
-  codigoSisCat_SCN4?: string;
-  mpIneter?: string;
-  ncIneter?: string;
-  annoFiscal?: number;
-  estado?: string;
-  nombreContribuyente?: string;
-  // Campos adicionales para deudores/solventes
-  deuda?: number;
-  ibi?: number;
 }

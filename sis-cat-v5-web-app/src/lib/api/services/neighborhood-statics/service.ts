@@ -10,7 +10,7 @@ import {
   BarrioEdificaciones4Info,
   BarrioDeudasInfo,
   Property
-} from './types';
+} from '@/lib/api/services/shared/types';
 import { NeighborhoodStaticsSearchParams } from './search-params';
 
 export class NeighborhoodStaticsService {

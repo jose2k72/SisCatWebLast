@@ -1,12 +1,12 @@
 import type React from "react"
 import { Button, Grid, Select, MenuItem, FormControl, InputLabel, Box, Tooltip } from "@mui/material"
 import { useQueryStates } from "nuqs"
-import { propertySearchParams } from "@/lib/utils/property-search-params"
+import { propertySearchParams } from "@/components/property/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates, useNomenclatorNeighborhoods } from "@/lib/api/services/nomenclator-service/queries"
 import { Search, FileBarChart } from "lucide-react"
 import { useState } from "react"
-import NeighborhoodResumeDialog from "./neighborhood-resume-dialog"
+import NeighborhoodResumeDialog from "@/components/statistics/dialogs/NeighborhoodResumeDialog"
 import YearInput from "@/components/inputs/year-input"
 
 interface NeighborhoodSearchFormProps {

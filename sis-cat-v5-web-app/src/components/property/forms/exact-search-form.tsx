@@ -1,7 +1,7 @@
 import type React from "react"
 import { TextField, Button, Grid, Select, MenuItem, FormControl, InputLabel, Box } from "@mui/material"
 import { useQueryStates } from "nuqs"
-import { propertySearchParams } from "@/lib/utils/property-search-params"
+import { propertySearchParams } from "@/components/property/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates, useNomenclatorNeighborhoods } from "@/lib/api/services/nomenclator-service/queries"
 import { Search } from "lucide-react"

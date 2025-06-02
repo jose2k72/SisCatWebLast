@@ -12,7 +12,7 @@ import {
   Box
 } from "@mui/material"
 import { useQueryStates } from "nuqs"
-import { propertySearchParams } from "@/lib/utils/property-search-params"
+import { propertySearchParams, SearchType } from "@/components/property/property-search-params"
 import { toast } from "react-toastify"
 import { useNomenclatorStates } from "@/lib/api/services/nomenclator-service/queries"
 import { Search } from "lucide-react"
@@ -39,9 +39,17 @@ export default function PersonSearchForm({ onComplete }: PersonSearchFormProps) 
       return
     }
 
+    // Determinar el tipo de búsqueda basado en los checkboxes
+    let searchType: SearchType = "propietario-contribuyente";
+    if (data.IsContributor === "on" && data.IsOwner !== "on") {
+      searchType = "contribuyente";
+    } else if (data.IsContributor !== "on" && data.IsOwner === "on") {
+      searchType = "propietario";
+    }
+
     setQuery({
       ...data,
-      SearchType: "person",
+      SearchType: searchType,
       InitialFiscalYear: data.InitialFiscalYear ? Number.parseInt(data.InitialFiscalYear as string) : null,
       FinalFiscalYear: data.FinalFiscalYear ? Number.parseInt(data.FinalFiscalYear as string) : null,
       StateId: data.StateId ? Number.parseInt(data.StateId as string) : null,

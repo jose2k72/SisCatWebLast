@@ -7,7 +7,7 @@ import {
 } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { useProperties } from '../../lib/api/services/property-service/queries';
+import { useUnifiedPropertySearch } from '../../lib/api/services/property-service/queries';
 import { Property } from '../../lib/api/services/property-service/types';
 import DetailedView from './detailed-view';
 import { FileBarChart, AlertCircle } from 'lucide-react';
@@ -97,7 +97,8 @@ export default function PropertiesTable() {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-  const { data: rows, isLoading, error } = useProperties();
+  // Usamos el hook unificado para todas las búsquedas
+  const { data: rows, isLoading, error } = useUnifiedPropertySearch();
 
   const handleChangePage = (event: unknown, newPage: number) => {
     setPage(newPage);
