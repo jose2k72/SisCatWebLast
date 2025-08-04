@@ -99,7 +99,7 @@ export default function MapSearchTable() {
         open={showStatsDialog}
         onClose={() => setShowStatsDialog(false)}
         params={{
-          IdProps: locationIdentifiers.join(','),
+          IdProps: locationIdentifiers, // Enviar como array de números
           AnnoFiscal: new Date().getFullYear()
         }}
         title="Propiedades del Mapa"

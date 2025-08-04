@@ -247,6 +247,14 @@ SisCatV5Api/
 - ⚠️ Solo errores se escriben a archivo, información general va a consola
 - 📊 Logging estructurado con Serilog para mejor análisis
 
+### **Configuración de Mapas y CORS**
+- 🗺️ **Proxy de Vite configurado** para desarrollo sin problemas de CORS
+- 🔧 **Configuración dual**: `config.development.json` (desarrollo) y `config.json` (producción)
+- 🌐 **Detección automática** de entorno (desarrollo vs producción)
+- 📍 **Servidor de mapas**: `https://186.1.2.117/MapServer/`
+- 🔄 **URL de desarrollo**: `/mapserver/` (a través del proxy)
+- 📚 Ver `sis-cat-v5-web-app/CORS_PROXY_SETUP.md` para detalles técnicos
+
 ### **API y Respuestas**
 - ✅ La API está configurada para retornar códigos de estado HTTP apropiados
 - 📚 Swagger UI disponible tanto en desarrollo como en producción

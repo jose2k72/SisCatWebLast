@@ -1,11 +1,15 @@
-import { parseAsInteger, parseAsString, type inferParserType } from 'nuqs';
-
 /**
  * Parámetros para consultas de grupo de propiedades por IDs
  */
-export const idsGroupStaticsSearchParams = {
-  IdProps: parseAsString.withDefault(""), // Lista de IDs separada por comas
-  AnnoFiscal: parseAsInteger.withDefault(new Date().getFullYear()),
-};
+export interface IdsGroupStaticsSearchParams {
+  IdProps: number[]; // Array de IDs de propiedades
+  AnnoFiscal: number; // Año fiscal
+}
 
-export type IdsGroupStaticsSearchParams = inferParserType<typeof idsGroupStaticsSearchParams>;
+export const createIdsGroupStaticsSearchParams = (
+  idProps: number[], 
+  annoFiscal: number = new Date().getFullYear()
+): IdsGroupStaticsSearchParams => ({
+  IdProps: idProps,
+  AnnoFiscal: annoFiscal,
+});

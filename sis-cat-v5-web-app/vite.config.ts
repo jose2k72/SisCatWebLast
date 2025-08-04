@@ -43,10 +43,32 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./src', import.meta.url))
         }
     },
- /*    server: {
+    server: {
+        proxy: {
+            // Proxy para el servidor de mapas en desarrollo local
+            '/mapserver': {
+                target: 'https://186.1.2.117',
+                changeOrigin: true,
+                secure: false, // Para manejar certificados SSL autofirmados
+                rewrite: (path) => path.replace(/^\/mapserver/, '/MapServer'),
+                configure: (proxy, _options) => {
+                    proxy.on('error', (err, _req, _res) => {
+                        console.log('Proxy error:', err);
+                    });
+                    proxy.on('proxyReq', (proxyReq, req, _res) => {
+                        console.log('Sending Request to the Target:', req.method, req.url);
+                    });
+                    proxy.on('proxyRes', (proxyRes, req, _res) => {
+                        console.log('Received Response from the Target:', proxyRes.statusCode, req.url);
+                    });
+                }
+            }
+        }
+        /*
         https: {
             key: fs.readFileSync(keyFilePath),
             cert: fs.readFileSync(certFilePath),
         }
-    } */
+        */
+    }
 })
