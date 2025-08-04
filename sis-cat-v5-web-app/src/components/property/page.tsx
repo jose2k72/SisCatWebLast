@@ -89,13 +89,29 @@ export function SearchPage() {
         sx={{ 
           p: 3, 
           mb: 3, 
-          borderRadius: 2, 
-          backgroundColor: 'primary.main',
-          color: 'primary.contrastText'
+          borderRadius: 3, 
+          background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
+          color: 'white',
+          boxShadow: '0 8px 32px rgba(6, 32, 96, 0.3)',
+          position: 'relative',
+          overflow: 'hidden',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: `
+              url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='dots' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='20' cy='20' r='2' fill='rgba(107, 224, 215, 0.1)'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23dots)' /%3E%3C/svg%3E")
+            `,
+            opacity: 0.3,
+            pointerEvents: 'none'
+          }
         }}
       >
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography variant="h5" fontWeight="bold">
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, position: 'relative', zIndex: 1 }}>
+          <Typography variant="h5" fontWeight="bold" sx={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)' }}>
             Búsqueda de Propiedades
           </Typography>
           
@@ -122,7 +138,9 @@ export function SearchPage() {
           display: 'flex', 
           justifyContent: 'flex-end', 
           gap: { xs: 1, sm: 2 },
-          flexWrap: 'wrap'
+          flexWrap: 'wrap',
+          position: 'relative',
+          zIndex: 1
         }}>
           <Tooltip title="Búsqueda exacta por código SisCat, SCN4, etc.">
             <Button 
@@ -130,11 +148,15 @@ export function SearchPage() {
               startIcon={<Search size={18} />}
               onClick={() => handleOpenForm('exact')}
               sx={{
-                backgroundColor: 'common.white',
-                color: 'primary.main',
+                background: 'rgba(255, 255, 255, 0.2)',
+                color: 'white',
+                backdropFilter: 'blur(10px)',
+                fontWeight: 'bold',
+                textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
                 '&:hover': {
-                  backgroundColor: 'common.white',
-                  opacity: 0.9
+                  background: 'rgba(255, 255, 255, 0.3)',
+                  transform: 'translateY(-1px)',
+                  boxShadow: '0 4px 12px rgba(255, 255, 255, 0.2)'
                 }
               }}
             >
@@ -147,11 +169,15 @@ export function SearchPage() {
               startIcon={<Users size={18} />}
               onClick={() => handleOpenForm('person')}
               sx={{
-                backgroundColor: 'common.white',
-                color: 'primary.main',
+                background: 'rgba(255, 255, 255, 0.2)',
+                color: 'white',
+                backdropFilter: 'blur(10px)',
+                fontWeight: 'bold',
+                textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
                 '&:hover': {
-                  backgroundColor: 'common.white',
-                  opacity: 0.9
+                  background: 'rgba(255, 255, 255, 0.3)',
+                  transform: 'translateY(-1px)',
+                  boxShadow: '0 4px 12px rgba(255, 255, 255, 0.2)'
                 }
               }}
             >
@@ -164,11 +190,15 @@ export function SearchPage() {
               startIcon={<MapPin size={18} />}
               onClick={() => handleOpenForm('neighborhood')}
               sx={{
-                backgroundColor: 'common.white',
-                color: 'primary.main',
+                background: 'rgba(255, 255, 255, 0.2)',
+                color: 'white',
+                backdropFilter: 'blur(10px)',
+                fontWeight: 'bold',
+                textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
                 '&:hover': {
-                  backgroundColor: 'common.white',
-                  opacity: 0.9
+                  background: 'rgba(255, 255, 255, 0.3)',
+                  transform: 'translateY(-1px)',
+                  boxShadow: '0 4px 12px rgba(255, 255, 255, 0.2)'
                 }
               }}
             >
@@ -181,11 +211,15 @@ export function SearchPage() {
               startIcon={<FilterIcon size={18} />}
               onClick={() => handleOpenForm('advanced')}
               sx={{
-                backgroundColor: 'common.white',
-                color: 'primary.main',
+                background: 'rgba(255, 255, 255, 0.2)',
+                color: 'white',
+                backdropFilter: 'blur(10px)',
+                fontWeight: 'bold',
+                textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
                 '&:hover': {
-                  backgroundColor: 'common.white',
-                  opacity: 0.9
+                  background: 'rgba(255, 255, 255, 0.3)',
+                  transform: 'translateY(-1px)',
+                  boxShadow: '0 4px 12px rgba(255, 255, 255, 0.2)'
                 }
               }}
             >
@@ -244,7 +278,7 @@ export function SearchPage() {
           alignItems: 'center',
           borderBottom: '1px solid',
           borderColor: 'divider',
-          backgroundColor: 'primary.main',
+          background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
           color: 'primary.contrastText',
           mb: 3,
         }}>

@@ -52,7 +52,7 @@ const PropertyStaticsFilters = () => {
       sx={{ 
         borderRadius: 3, 
         overflow: 'hidden',
-        background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
+        background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
         color: 'white',
         mb: 3
       }}
@@ -188,11 +188,16 @@ const PropertyStaticsFilters = () => {
                   px: 4,
                   py: 1.5,
                   borderRadius: 2,
-                  background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
-                  boxShadow: '0 4px 15px rgba(46, 125, 50, 0.3)',
+                  background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(4, 22, 66) 100%)',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
+                  boxShadow: '0 4px 15px rgba(6, 32, 96, 0.3)',
                   '&:hover': {
-                    background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
-                    boxShadow: '0 6px 20px rgba(46, 125, 50, 0.4)',
+                    background: 'linear-gradient(135deg, rgb(46, 60, 71) 0%, rgba(255, 255, 255, 0.2) 100%)',
+                    color: 'white',
+                    boxShadow: '0 6px 20px rgba(6, 32, 96, 0.4)',
+                    transform: 'translateY(-2px)',
                   }
                 }}
               >

@@ -66,7 +66,7 @@ export default function StaticsGroupFilters() {
       sx={{ 
         borderRadius: 3, 
         overflow: 'hidden',
-        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+        background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
         color: 'white',
         mb: 3
       }}
@@ -153,12 +153,12 @@ export default function StaticsGroupFilters() {
             />
           </Grid>
 
-          {/* Filtros Geográficos */}
+          {/* Filtros Adicionales */}
           <Grid item xs={12}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2, mt: 2 }}>
               <MapPin size={20} color="#1976d2" />
               <Typography variant="subtitle1" fontWeight="bold" color="primary.main">
-                Filtros Geográficos
+                Filtros Estado y Barrio
               </Typography>
             </Stack>
           </Grid>
@@ -197,11 +197,16 @@ export default function StaticsGroupFilters() {
                   px: 4,
                   py: 1.5,
                   borderRadius: 2,
-                  background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                  boxShadow: '0 4px 15px rgba(25, 118, 210, 0.3)',
+                  background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(4, 22, 66) 100%)',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
+                  boxShadow: '0 4px 15px rgba(6, 32, 96, 0.3)',
                   '&:hover': {
-                    background: 'linear-gradient(135deg, #1565c0 0%, #1976d2 100%)',
-                    boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                    background: 'linear-gradient(135deg, rgb(46, 60, 71) 0%, rgba(255, 255, 255, 0.2) 100%)',
+                    color: 'white',
+                    boxShadow: '0 6px 20px rgba(6, 32, 96, 0.4)',
+                    transform: 'translateY(-2px)',
                   }
                 }}
               >

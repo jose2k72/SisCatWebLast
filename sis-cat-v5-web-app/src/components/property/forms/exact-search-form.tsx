@@ -107,8 +107,21 @@ export default function ExactSearchForm({ onComplete }: ExactSearchFormProps) {
         </Alert>
       )}
 
-      <form onSubmit={onSubmit}>
-        <Grid container spacing={3}>
+      <Paper
+        elevation={3}
+        sx={{
+          background: `
+            linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(107, 224, 215, 0.05) 100%)
+          `,
+          backdropFilter: 'blur(15px)',
+          borderRadius: 3,
+          border: '1px solid rgba(107, 224, 215, 0.3)',
+          overflow: 'hidden',
+          boxShadow: '0 8px 32px rgba(6, 32, 96, 0.1)'
+        }}
+      >
+        <form onSubmit={onSubmit}>
+        <Grid container spacing={3} sx={{ p: 3 }}>
           {/* Códigos de identificación */}
           <Grid item xs={12}>
             <Typography variant="subtitle2" gutterBottom color="primary">
@@ -271,7 +284,21 @@ export default function ExactSearchForm({ onComplete }: ExactSearchFormProps) {
                 color="primary" 
                 startIcon={<Search />}
                 size="large"
-                sx={{ px: 4 }}
+                sx={{ 
+                  px: 4,
+                  background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(4, 22, 66) 100%)',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
+                  boxShadow: '0 4px 15px rgba(6, 32, 96, 0.3)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    background: 'linear-gradient(135deg, rgb(46, 60, 71) 0%, rgba(255, 255, 255, 0.2) 100%)',
+                    color: 'white',
+                    boxShadow: '0 6px 20px rgba(6, 32, 96, 0.4)',
+                    transform: 'translateY(-2px)',
+                  }
+                }}
               >
                 Buscar Propiedades
               </Button>
@@ -279,6 +306,7 @@ export default function ExactSearchForm({ onComplete }: ExactSearchFormProps) {
           </Grid>
         </Grid>
       </form>
+      </Paper>
     </Box>
   )
 }

@@ -93,7 +93,7 @@ export default function StatisticsDialogBase({
       }}
     >
       <DialogTitle sx={{ 
-        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+          background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
         color: 'white',
         position: 'relative',
         pb: 3

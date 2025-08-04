@@ -34,7 +34,6 @@ export default function HomePage() {
           width: '100%',
           overflow: 'hidden',
           borderRadius: 3,
-          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.1)',
         }}
       >
         <Grid container>

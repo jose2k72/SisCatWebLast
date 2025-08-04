@@ -69,12 +69,19 @@ export const StaticsTable = ({ name, columns, data, onOpenChart }: {
     // Convertir a número si es posible
     const numValue = Number(value);
     if (!isNaN(numValue) && typeof value !== 'boolean') {
-      if (numValue >= 1000000) {
-        return `${(numValue / 1000000).toFixed(1)}M`;
-      } else if (numValue >= 1000) {
-        return `${(numValue / 1000).toFixed(1)}K`;
+      // Si es un número entero (como años), no usar decimales
+      if (Number.isInteger(numValue)) {
+        return numValue.toLocaleString('es-NI', { 
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0 
+        });
       }
-      return numValue.toLocaleString('es-NI', { maximumFractionDigits: 2 });
+      
+      // Para números decimales, mostrar valores exactos sin abreviaciones
+      return numValue.toLocaleString('es-NI', { 
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2 
+      });
     }
     
     return String(value);
@@ -97,7 +104,7 @@ export const StaticsTable = ({ name, columns, data, onOpenChart }: {
           p: 3, 
           borderBottom: '1px solid', 
           borderColor: 'divider',
-          background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+          background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(86, 179, 172) 100%)',
           color: 'white'
         }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
