@@ -1,11 +1,10 @@
 import React, { FormEvent } from 'react';
-import Grid from '@mui/material/Grid';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
+import { 
+  Grid, TextField, Button, Paper, Typography, Box, Chip, Stack 
+} from '@mui/material';
 import { useQueryStates } from 'nuqs';
 import { motion } from 'framer-motion';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
+import { Home, Calendar, BarChart3, TrendingUp } from 'lucide-react';
 import { propertyStaticsSearchParams, PropertyStaticsSearchParams } from '@/lib/api/services/statics/statics-search-params';
 
 /**
@@ -48,71 +47,162 @@ const PropertyStaticsFilters = () => {
   };
 
   return (
-    <form onSubmit={onSubmit}>
-      <Grid item container spacing={2} alignItems='center' justifyContent='center'>
-        <Paper
-          component={motion.div}
-          elevation={3}
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          sx={{
-            maxWidth: 950,
-            width: '100%',
-            padding: 1,
-          }}
-        >
-          <Grid item container spacing={2}>
-            <Grid item xs={12}>
-              <Typography variant="h6" gutterBottom>
-                Filtros Aplicados:
+    <Paper 
+      elevation={3}
+      sx={{ 
+        borderRadius: 3, 
+        overflow: 'hidden',
+        background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
+        color: 'white',
+        mb: 3
+      }}
+    >
+      {/* Header */}
+      <Box sx={{ p: 3, pb: 2 }}>
+        <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+          <Home size={28} />
+          <Typography variant="h5" fontWeight="bold">
+            Estadísticas de Propiedad Individual
+          </Typography>
+          <Chip 
+            label="Histórico" 
+            size="small" 
+            sx={{ 
+              bgcolor: 'rgba(255,255,255,0.2)', 
+              color: 'white',
+              fontWeight: 'bold'
+            }} 
+          />
+        </Stack>
+        <Typography variant="body1" sx={{ opacity: 0.9 }}>
+          Analice la evolución histórica de una propiedad específica
+        </Typography>
+      </Box>
+
+      {/* Form */}
+      <Paper 
+        component={motion.form}
+        onSubmit={onSubmit}
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        sx={{ 
+          p: 3, 
+          m: 3, 
+          borderRadius: 2,
+          background: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(10px)'
+        }}
+      >
+        <Grid container spacing={3}>
+          {/* Información de la Propiedad */}
+          <Grid item xs={12}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+              <Home size={20} color="#2e7d32" />
+              <Typography variant="subtitle1" fontWeight="bold" color="success.main">
+                Propiedad Seleccionada
               </Typography>
-            </Grid>
-            <Grid item xs={4}>
-              <TextField
-                size="small"
-                defaultValue={query.SisCat}
-                disabled
-                fullWidth
-                label="SisCat"
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              />
-            </Grid>
-            <Grid item xs={2}>
-              <TextField
-                size="small"
-                defaultValue={query.FinalFiscalYear}
-                disabled
-                fullWidth
-                label="Año Fiscal Propiedad"
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              />
-            </Grid>
-            <Grid item xs={2}>
-              <TextField
-                size="small"
-                name="AnalysisStartYear"
-                defaultValue={query.InitialFiscalYear}
-                fullWidth
-                label="Analizar Desde"
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              />
-            </Grid>
-            <Grid item xs={2} alignSelf="center">
-              <Button type="submit" variant="contained">
-                Buscar
-              </Button>
-            </Grid>
+            </Stack>
           </Grid>
-        </Paper>
-      </Grid>
-    </form>
+          
+          <Grid item xs={12} sm={6}>
+            <TextField
+              size="small"
+              defaultValue={query.SisCat}
+              disabled
+              fullWidth
+              label="Código SisCat"
+              variant="filled"
+              InputLabelProps={{ shrink: true }}
+              sx={{
+                '& .MuiFilledInput-root': {
+                  borderRadius: 2,
+                  backgroundColor: 'grey.100',
+                  '&:hover': {
+                    backgroundColor: 'grey.200',
+                  }
+                }
+              }}
+            />
+          </Grid>
+          
+          <Grid item xs={12} sm={6}>
+            <TextField
+              size="small"
+              defaultValue={query.FinalFiscalYear}
+              disabled
+              fullWidth
+              label="Año Fiscal de la Propiedad"
+              variant="filled"
+              InputLabelProps={{ shrink: true }}
+              sx={{
+                '& .MuiFilledInput-root': {
+                  borderRadius: 2,
+                  backgroundColor: 'grey.100',
+                  '&:hover': {
+                    backgroundColor: 'grey.200',
+                  }
+                }
+              }}
+            />
+          </Grid>
+
+          {/* Configuración del Análisis */}
+          <Grid item xs={12}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2, mt: 2 }}>
+              <Calendar size={20} color="#2e7d32" />
+              <Typography variant="subtitle1" fontWeight="bold" color="success.main">
+                Configuración del Análisis
+              </Typography>
+            </Stack>
+          </Grid>
+          
+          <Grid item xs={12} sm={6}>
+            <TextField
+              size="small"
+              name="AnalysisStartYear"
+              defaultValue={query.InitialFiscalYear}
+              fullWidth
+              label="Analizar Desde (Año)"
+              variant="outlined"
+              type="number"
+              inputProps={{ min: 2000, max: new Date().getFullYear() }}
+              InputLabelProps={{ shrink: true }}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                }
+              }}
+            />
+          </Grid>
+
+          {/* Botón de búsqueda */}
+          <Grid item xs={12}>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', pt: 2 }}>
+              <Button 
+                type="submit" 
+                variant="contained"
+                size="large"
+                startIcon={<BarChart3 size={20} />}
+                sx={{
+                  px: 4,
+                  py: 1.5,
+                  borderRadius: 2,
+                  background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
+                  boxShadow: '0 4px 15px rgba(46, 125, 50, 0.3)',
+                  '&:hover': {
+                    background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
+                    boxShadow: '0 6px 20px rgba(46, 125, 50, 0.4)',
+                  }
+                }}
+              >
+                Generar Análisis
+              </Button>
+            </Box>
+          </Grid>
+        </Grid>
+      </Paper>
+    </Paper>
   );
 };
 
