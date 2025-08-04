@@ -38,7 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\SCN5.ReportLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj" />
+    <ProjectReference Include="..\..\SCN5.ReportsLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj" />
     <ProjectReference Include="..\Cache\Cache.csproj" />
     <ProjectReference Include="..\GlobalFilters\Nomenclators.csproj" />
     <ProjectReference Include="..\Services\DapperQueries.csproj" />

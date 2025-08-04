@@ -15,13 +15,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Nomenclators", "GlobalFilte
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Cache", "Cache\Cache.csproj", "{7DE83AF6-CA05-45B9-BD34-8578088FBA55}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService", "ReportService\ReportService.csproj", "{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SCN5.Reports", "..\SCN5.ReportLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj", "{D8356AFB-6401-4F5F-93BA-73504664B60A}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Utils", "Utils\Utils.csproj", "{69208FEE-23F5-421F-996C-455EFEDF50E9}"
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "sis-cat-v5-web-app", "sis-cat-v5-web-app\sis-cat-v5-web-app.esproj", "{BC9BC3B0-5986-4722-9AF4-F006A7C746D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCN5.Reports", "..\SCN5.ReportsLibrary\NET8\SCN5.Reports\SCN5.Reports.csproj", "{36F2A79B-E476-3B95-F662-15672F08ED41}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -79,22 +77,6 @@ Global
 		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Release|x64.ActiveCfg = Release|Any CPU
 		{7DE83AF6-CA05-45B9-BD34-8578088FBA55}.Release|x64.Build.0 = Release|Any CPU
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Debug|x64.ActiveCfg = Debug|x64
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Debug|x64.Build.0 = Debug|x64
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Release|Any CPU.Build.0 = Release|Any CPU
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Release|x64.ActiveCfg = Release|x64
-		{96CA95E0-4413-45DB-AE3B-C9A0EFEE8DD0}.Release|x64.Build.0 = Release|x64
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Debug|x64.Build.0 = Debug|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|x64.ActiveCfg = Release|Any CPU
-		{D8356AFB-6401-4F5F-93BA-73504664B60A}.Release|x64.Build.0 = Release|Any CPU
 		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{69208FEE-23F5-421F-996C-455EFEDF50E9}.Debug|x64.ActiveCfg = Debug|Any CPU
@@ -115,6 +97,14 @@ Global
 		{BC9BC3B0-5986-4722-9AF4-F006A7C746D0}.Release|x64.ActiveCfg = Release|Any CPU
 		{BC9BC3B0-5986-4722-9AF4-F006A7C746D0}.Release|x64.Build.0 = Release|Any CPU
 		{BC9BC3B0-5986-4722-9AF4-F006A7C746D0}.Release|x64.Deploy.0 = Release|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Debug|x64.Build.0 = Debug|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Release|x64.ActiveCfg = Release|Any CPU
+		{36F2A79B-E476-3B95-F662-15672F08ED41}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
