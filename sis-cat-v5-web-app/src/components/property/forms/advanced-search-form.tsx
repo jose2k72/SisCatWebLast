@@ -13,8 +13,12 @@ import {
   FormHelperText,
   IconButton,
   Tooltip,
+  Alert,
+  Paper,
+  Stack,
+  Chip
 } from "@mui/material";
-import { Search, Plus, Minus, HelpCircle } from "lucide-react";
+import { Search, Plus, Minus, HelpCircle, Shield, Filter } from "lucide-react";
 import { toast } from "react-toastify";
 import { useQueryStates } from "nuqs";
 import { useNomenclatorStates, useNomenclatorNeighborhoods } from "@/lib/api/services/nomenclator-service/queries";
@@ -24,6 +28,8 @@ import {
   FilterOperator, 
   LogicalOperator
 } from "@/components/property/property-search-params";
+import { useFiscalYearDefaults } from "@/lib/hooks/use-fiscal-year-defaults";
+import { usePropertyPermissions } from "@/lib/hooks/use-property-permissions";
 
 // Componentes internos para una mejor organización
 import { CriteriaFieldset } from "./advanced-search/CriteriaFieldset";
@@ -138,6 +144,11 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
   const [queryParams, setQueryParams] = useQueryStates(propertySearchParams);
   const { data: states, isLoading: loadingStates } = useNomenclatorStates();
   const { data: neighborhoods, isLoading: loadingNeighborhoods } = useNomenclatorNeighborhoods();
+  const { defaultInitialYear, defaultFinalYear } = useFiscalYearDefaults();
+  const { canAdvancedSearch, getActiveRestrictions } = usePropertyPermissions();
+  
+  const restrictions = getActiveRestrictions();
+  const hasRestrictions = restrictions.length > 0;
 
   // Estado inicial
   const initialState: FormState = {
@@ -153,7 +164,7 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
     criteria2Value2: "",
     stateId: "",
     neighborhoodId: "",
-    initialFiscalYear: new Date().getFullYear().toString(),
+    initialFiscalYear: defaultInitialYear.toString(),
     finalFiscalYear: "",
     isSubmitting: false
   };
@@ -212,6 +223,12 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
+    // Verificar permisos primero
+    if (!canAdvancedSearch()) {
+      toast.error("No tiene permisos para realizar búsquedas avanzadas");
+      return;
+    }
+    
     if (!validateForm()) return;
     
     dispatch({ type: 'SET_SUBMITTING', payload: true });
@@ -250,10 +267,47 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
   };
   
   return (
-    <form onSubmit={handleSubmit}>
-      <Grid container spacing={3}>
-        {/* Criterio 1 */}
-        <CriteriaFieldset
+    <Box>
+      {/* Alertas de permisos */}
+      {hasRestrictions && (
+        <Alert severity="warning" sx={{ mb: 3 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Shield size={16} />
+            <Typography variant="body2">
+              <strong>Acceso limitado:</strong> Sin permisos para: {restrictions.join(', ')}
+            </Typography>
+          </Box>
+        </Alert>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <Grid container spacing={3}>
+          {/* Header de criterios */}
+          <Grid item xs={12}>
+            <Paper elevation={1} sx={{ p: 2, bgcolor: 'primary.light', color: 'primary.contrastText', borderRadius: 2 }}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Filter size={20} />
+                <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                  Criterios de Búsqueda
+                </Typography>
+                <Chip 
+                  label="Avanzado" 
+                  size="small" 
+                  sx={{ 
+                    bgcolor: 'primary.dark', 
+                    color: 'white',
+                    fontWeight: 'bold'
+                  }} 
+                />
+              </Stack>
+              <Typography variant="body2" sx={{ mt: 1, opacity: 0.9 }}>
+                Combine múltiples criterios para búsquedas específicas y precisas
+              </Typography>
+            </Paper>
+          </Grid>
+
+          {/* Criterio 1 */}
+          <CriteriaFieldset
           title="Criterio 1"
           fieldValue={state.criteria1Field}
           setFieldValue={(value) => dispatch({ type: 'SET_CRITERIA1_FIELD', payload: value })}
@@ -267,33 +321,47 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
         
         {/* Operador lógico y toggle para segundo criterio */}
         <Grid item xs={12}>
-          <Box sx={{ display: "flex", justifyContent: "flex-start", alignItems: "center", mt: 1 }}>
-            <Button
-              variant="outlined"
-              startIcon={state.useCriteria2 ? <Minus size={16} /> : <Plus size={16} />}
-              onClick={() => dispatch({ type: 'TOGGLE_CRITERIA2' })}
-              color={state.useCriteria2 ? "error" : "primary"}
-              size="small"
-              sx={{ mr: 2 }}
-            >
-              {state.useCriteria2 ? "Quitar criterio" : "Agregar criterio"}
-            </Button>
-            
-            {state.useCriteria2 && (
-              <FormControl sx={{ minWidth: 120 }}>
-                <Select
-                  value={state.logicalOperator}
-                  onChange={(e) => dispatch({ type: 'SET_LOGICAL_OPERATOR', payload: e.target.value as LogicalOperator })}
-                  displayEmpty
-                  size="small"
-                >
-                  <MenuItem value={LogicalOperator.AND}>Y</MenuItem>
-                  <MenuItem value={LogicalOperator.OR}>O</MenuItem>
-                </Select>
-                <FormHelperText>Operador lógico</FormHelperText>
-              </FormControl>
-            )}
-          </Box>
+          <Paper elevation={0} sx={{ p: 2, bgcolor: 'grey.50', borderRadius: 2, border: '1px dashed', borderColor: 'grey.300' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }}>
+              <Button
+                variant={state.useCriteria2 ? "contained" : "outlined"}
+                startIcon={state.useCriteria2 ? <Minus size={16} /> : <Plus size={16} />}
+                onClick={() => dispatch({ type: 'TOGGLE_CRITERIA2' })}
+                color={state.useCriteria2 ? "error" : "primary"}
+                size="medium"
+                sx={{ 
+                  minWidth: 180,
+                  fontWeight: 'bold'
+                }}
+              >
+                {state.useCriteria2 ? "Quitar criterio adicional" : "Agregar criterio adicional"}
+              </Button>
+              
+              {state.useCriteria2 && (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500 }}>
+                    Combinar con:
+                  </Typography>
+                  <FormControl sx={{ minWidth: 120 }}>
+                    <Select
+                      value={state.logicalOperator}
+                      onChange={(e) => dispatch({ type: 'SET_LOGICAL_OPERATOR', payload: e.target.value as LogicalOperator })}
+                      size="small"
+                      sx={{ bgcolor: 'white' }}
+                    >
+                      <MenuItem value={LogicalOperator.AND}>
+                        <Chip label="Y (AND)" size="small" color="primary" />
+                      </MenuItem>
+                      <MenuItem value={LogicalOperator.OR}>
+                        <Chip label="O (OR)" size="small" color="secondary" />
+                      </MenuItem>
+                    </Select>
+                    <FormHelperText>Operador lógico entre criterios</FormHelperText>
+                  </FormControl>
+                </Box>
+              )}
+            </Stack>
+          </Paper>
         </Grid>
         
         {/* Criterio 2 - Solo visible cuando está activado */}
@@ -369,6 +437,7 @@ export default function AdvancedSearchForm({ onComplete }: AdvancedSearchFormPro
           </Box>
         </Grid>
       </Grid>
-    </form>
+      </form>
+    </Box>
   );
 }

@@ -43,40 +43,25 @@ export interface NeighborhoodPropertiesParams extends FiscalYearParams {
   StateId?: number | null
 }
 
-export enum FilterField {
-  None = "None",
-  Codes = "Codes",
-  Address = "Address",
-  Contributor = "Contributor",
-  Owner = "Owner",
-  LandArea = "LandArea",
-  BuiltArea = "BuiltArea",
-  IBIValue = "IBIValue"
-}
+// Importar enums y tipos desde el servicio de propiedades
+import { 
+  SearchField, 
+  FilterOperator, 
+  LogicalOperator,
+  type AdvancedFilterCriteria
+} from '@/lib/api/services/property-service/types';
 
-export enum FilterOperator {
-  Equal = "Equal",
-  GreaterThan = "GreaterThan",
-  LessThan = "LessThan",
-  Between = "Between",
-  Like = "Like"
-}
-
-export enum LogicalOperator {
-  AND = "AND",
-  OR = "OR"
-}
-
-export interface SearchCriteria {
-  Field: FilterField;
-  Operator: FilterOperator;
-  Value: string;
-  Value2?: string; // Only used for Between operator
-}
+// Re-exportar con nombres consistentes
+export { 
+  SearchField as FilterField, 
+  FilterOperator, 
+  LogicalOperator,
+  type AdvancedFilterCriteria as SearchCriteria
+};
 
 export interface AdvancedSearchParams {
-  Criteria1: SearchCriteria;
-  Criteria2?: SearchCriteria;
+  Criteria1: AdvancedFilterCriteria;
+  Criteria2?: AdvancedFilterCriteria;
   LogicalOperator?: LogicalOperator;
   StateId?: number | null;
   NeighborhoodId?: number | null;
@@ -88,11 +73,15 @@ const searchType = ["exact", "contribuyente", "propietario", "propietario-contri
  
 export type SearchType = (typeof searchType)[number]
 
-// Configuración para nuqs con los parsers adecuados
+/**
+ * Configuración para nuqs con los parsers adecuados.
+ * NOTA: Los valores por defecto de años fiscales se establecen dinámicamente
+ * desde el contexto de autenticación, no como valores estáticos aquí.
+ */
 export const propertySearchParams = {
-  // Parámetros comunes
-  InitialFiscalYear: parseAsInteger.withDefault(new Date().getFullYear() - 1),
-  FinalFiscalYear: parseAsInteger.withDefault(new Date().getFullYear()),
+  // Parámetros comunes - Sin valores por defecto estáticos para años fiscales
+  InitialFiscalYear: parseAsInteger,
+  FinalFiscalYear: parseAsInteger,
   StateId: parseAsInteger,
   NeighborhoodId: parseAsInteger,
   
@@ -112,11 +101,11 @@ export const propertySearchParams = {
   IsOwner: parseAsBoolean.withDefault(false),
   
   // Parámetros para búsqueda avanzada
-  Field1: parseAsStringEnum<FilterField>(Object.values(FilterField)),
+  Field1: parseAsStringEnum<SearchField>(Object.values(SearchField)),
   Operator1: parseAsStringEnum<FilterOperator>(Object.values(FilterOperator)),
   Value1: parseAsString,
   Value1b: parseAsString,
-  Field2: parseAsStringEnum<FilterField>(Object.values(FilterField)),
+  Field2: parseAsStringEnum<SearchField>(Object.values(SearchField)),
   Operator2: parseAsStringEnum<FilterOperator>(Object.values(FilterOperator)),
   Value2: parseAsString,
   Value2b: parseAsString,

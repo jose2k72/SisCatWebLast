@@ -1,13 +1,13 @@
 import { Box, Paper, Typography, Button, Dialog, DialogTitle, DialogContent, Tooltip, IconButton, useTheme, useMediaQuery, } from "@mui/material"
 import { useState } from "react"
-import PropertiesTable from "../../components/property/properties-table"
+import ResponsivePropertiesTable from "../../components/property/responsive-properties-table"
 import { useQueryStates } from "nuqs"
 import { propertySearchParams } from "./property-search-params"
 import ExactSearchForm from "@/components/property/forms/exact-search-form"
 import NeighborhoodSearchForm from "@/components/property/forms/neighborhood-search-form"
 import PersonSearchForm from "@/components/property/forms/person-search-form"
 import AdvancedSearchForm from "@/components/property/forms/advanced-search-form"
-import { Search, Users, MapPin, X, FilterIcon } from "lucide-react"
+import { Search, Users, MapPin, X, FilterIcon, Info } from "lucide-react"
 
 export function SearchPage() {
   const theme = useTheme();
@@ -44,23 +44,46 @@ export function SearchPage() {
     }
   }
 
-  const renderFormTitle = () => {
+  const getFormInfo = () => {
     switch (activeForm) {
       case 'exact':
-        return "Búsqueda Exacta"
+        return {
+          title: "Búsqueda Exacta",
+          description: 'Busque propiedades usando códigos específicos, direcciones o identificadores únicos'
+        }
       case 'person':
-        return "Búsqueda por Persona"
+        return {
+          title: "Búsqueda por Persona",
+          description: 'Busque propiedades por nombre o identificación del contribuyente o propietario'
+        }
       case 'neighborhood':
-        return "Búsqueda por Barrio"
+        return {
+          title: "Búsqueda por Barrio",
+          description: 'Busque todas las propiedades ubicadas en un barrio o sector específico'
+        }
       case 'advanced':
-        return "Búsqueda Avanzada"
+        return {
+          title: "Búsqueda Avanzada",
+          description: 'Realice búsquedas personalizadas combinando múltiples criterios con operadores lógicos'
+        }
       default:
-        return "Búsqueda"
+        return {
+          title: "Búsqueda",
+          description: 'Información de búsqueda'
+        }
     }
   }
 
+  const formInfo = getFormInfo()
+
   return (
-    <Box component="main" sx={{ p: 3, height: '100%', width: isMobile ? 300 : 1200 }}>
+    <Box component="main" sx={{ 
+      p: { xs: 2, sm: 3 }, 
+      height: '100%', 
+      width: '100%',
+      maxWidth: { xs: '100%', lg: 1400 }, // Más espacio en pantallas grandes
+      margin: '0 auto' // Centrar el contenido
+    }}>
       <Paper 
         elevation={3} 
         sx={{ 
@@ -77,7 +100,7 @@ export function SearchPage() {
           </Typography>
           
           {/* Botón para resetear filtros - solo visible cuando hay filtros activos */}
-          {!!propertyParams.SearchType && (
+          {Boolean(propertyParams.SearchType) && (
             <Button 
               variant="contained"
               color="error"
@@ -95,7 +118,12 @@ export function SearchPage() {
           )}
         </Box>
         
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+        <Box sx={{ 
+          display: 'flex', 
+          justifyContent: 'flex-end', 
+          gap: { xs: 1, sm: 2 },
+          flexWrap: 'wrap'
+        }}>
           <Tooltip title="Búsqueda exacta por código SisCat, SCN4, etc.">
             <Button 
               variant="contained"
@@ -167,9 +195,15 @@ export function SearchPage() {
         </Box>
       </Paper>
       
-      <Paper elevation={3} sx={{ p: 0, borderRadius: 2, width: '100%', minHeight: '400px' }}>
+      <Paper elevation={3} sx={{ 
+        p: 0, 
+        borderRadius: 2, 
+        width: '100%', 
+        minHeight: { xs: '300px', md: '500px' },
+        overflow: 'hidden' // Para mejor manejo del contenido
+      }}>
         {!!propertyParams.SearchType ? (
-          <PropertiesTable />
+          <ResponsivePropertiesTable />
         ) : (
           <Box 
             sx={{ 
@@ -211,16 +245,24 @@ export function SearchPage() {
           borderBottom: '1px solid',
           borderColor: 'divider',
           backgroundColor: 'primary.main',
-          color: 'primary.contrastText'
+          color: 'primary.contrastText',
+          mb: 3,
         }}>
-          <Typography variant="h6">
-            {renderFormTitle()}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography variant="h6">
+              {formInfo.title}
+            </Typography>
+            <Tooltip title={formInfo.description} arrow>
+              <IconButton size="small" sx={{ color: 'primary.contrastText' }}>
+                <Info size={18} />
+              </IconButton>
+            </Tooltip>
+          </Box>
           <IconButton onClick={handleCloseForm} size="small" sx={{ color: 'primary.contrastText' }}>
             <X />
           </IconButton>
         </DialogTitle>
-        <DialogContent sx={{ pt: 3, pb: 3, mt: 1 }}>
+        <DialogContent sx={{ pb: 3 }}>
           {renderFormContent()}
         </DialogContent>
       </Dialog>

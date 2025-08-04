@@ -77,14 +77,14 @@ export class PropertyService {
       // Criterio 1 (obligatorio)
       'Criteria1.Field': params.Criteria1.Field,
       'Criteria1.Operator': params.Criteria1.Operator,
-      'Criteria1.Value1': params.Criteria1.Value,
+      'Criteria1.Value1': params.Criteria1.Value1,
       'Criteria1.Value2': params.Criteria1.Value2,
       
       // Criterio 2 (opcional)
       ...params.Criteria2 && {
         'Criteria2.Field': params.Criteria2.Field,
         'Criteria2.Operator': params.Criteria2.Operator,
-        'Criteria2.Value1': params.Criteria2.Value,
+        'Criteria2.Value1': params.Criteria2.Value1,
         'Criteria2.Value2': params.Criteria2.Value2,
         'LogicalOperator': params.LogicalOperator
       }
