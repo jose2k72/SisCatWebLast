@@ -46,5 +46,14 @@ namespace SisCatV5Api.Extensions
         {
             services.AddSingleton(Log.Logger);
         }
+
+        public static void ConfigureGlobalUserContext(this IServiceCollection services, IConfiguration configuration)
+        {
+            services.AddScoped<IConfigurationService, ConfigurationService>(builder =>
+            {
+                var connectionString = configuration.GetConnectionString("SQLDB");
+                return new ConfigurationService(connectionString!);
+            });
+        }
     }
 }
