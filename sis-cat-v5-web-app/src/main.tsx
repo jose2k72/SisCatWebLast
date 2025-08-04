@@ -9,6 +9,8 @@ import theme from './lib/theme';
 import CssBaseline from '@mui/material/CssBaseline';
 import { getBasePath } from './lib/utils/path-utils.ts';
 import { ToastContainer } from "react-toastify"
+import { AuthProvider } from '@/lib/contexts/auth-context'
+import 'react-toastify/dist/ReactToastify.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,23 +46,25 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <QueryClientProvider client={queryClient}>
-        <CssBaseline />
-        <NuqsAdapter>
-          <RouterProvider router={router} />
-        </NuqsAdapter>
+        <AuthProvider>
+          <CssBaseline />
+          <NuqsAdapter>
+            <RouterProvider router={router} />
+          </NuqsAdapter>
+          <ToastContainer
+            position="top-right"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="colored"
+          />
+        </AuthProvider>
       </QueryClientProvider>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="colored"
-      />
     </ThemeProvider>
   </StrictMode>,
 )

@@ -5,8 +5,12 @@ import Paper from '@mui/material/Paper'
 import Grid from '@mui/material/Grid'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
+import CircularProgress from '@mui/material/CircularProgress'
+import Alert from '@mui/material/Alert'
 import { motion } from 'framer-motion'
-import { getImageUrl } from '@/lib/utils/get-image-url'
+import { getImageUrl } from '@/lib/utils/path-utils'
+import { useAuth } from '@/lib/contexts/auth-context'
+import { useState, useEffect } from 'react'
 
 export const Route = createLazyFileRoute('/')({
   component: HomeComponent,
@@ -14,16 +18,40 @@ export const Route = createLazyFileRoute('/')({
 
 export function HomeComponent() {
   const navigate = useNavigate()
+  const { login, isLoading, isAuthenticated } = useAuth()
+  const [loginError, setLoginError] = useState<string>('')
+  
+  // Si ya está autenticado, redirigir a la página principal
+  useEffect(() => {
+    if (isAuthenticated) {
+      // Usar window.location para evitar problemas de tipado estricto del router
+      navigate({ to: '/home' });
+    }
+  }, [isAuthenticated])
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    setLoginError('')
+    
     const data = new FormData(event.currentTarget)
+    const username = data.get('username') as string
+    const password = data.get('password') as string
 
-    console.log(data.get('username'), data.get('password'))
-    if (
-      data.get('username') === 'Admin' &&
-      data.get('password') === 'password'
-    ) {
-      navigate({ to: '/home' })
+    if (!username || !password) {
+      setLoginError('Por favor, complete todos los campos')
+      return
+    }
+
+    try {
+      const success = await login({ username, password })
+      
+      if (success) {
+        navigate({ to: '/home' })
+      } else {
+        setLoginError('Credenciales inválidas. Use admin/admin')
+      }
+    } catch (error) {
+      setLoginError('Error de conexión. Intente nuevamente.')
     }
   }
 
@@ -102,16 +130,27 @@ export function HomeComponent() {
               SisCat
             </Typography>
           </Grid>
+          
+          {/* Mostrar error si existe */}
+          {loginError && (
+            <Grid item xs={12}>
+              <Alert severity="error" sx={{ mb: 1 }}>
+                {loginError}
+              </Alert>
+            </Grid>
+          )}
+          
           <Grid item xs={12}>
             <TextField
               required
               fullWidth
-              id="email"
+              id="username"
               label="Usuario"
               name="username"
-              defaultValue="Admin"
+              defaultValue="admin"
               autoFocus
               variant="outlined"
+              disabled={isLoading}
             />
           </Grid>
           <Grid item xs={12}>
@@ -122,8 +161,9 @@ export function HomeComponent() {
               label="Contraseña"
               type="password"
               id="password"
-              defaultValue="password"
+              defaultValue="admin"
               variant="outlined"
+              disabled={isLoading}
             />
           </Grid>
           <Grid item xs={12}>
@@ -132,6 +172,7 @@ export function HomeComponent() {
               fullWidth
               variant="contained"
               size="large"
+              disabled={isLoading}
               sx={{
                 mt: 2,
                 py: 1.5,
@@ -141,9 +182,19 @@ export function HomeComponent() {
                   transform: 'translateY(-2px)',
                   boxShadow: '0 6px 12px rgba(107, 224, 215, 0.2)',
                 },
+                '&:disabled': {
+                  opacity: 0.6,
+                },
               }}
             >
-              Ingresar
+              {isLoading ? (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <CircularProgress size={20} color="inherit" />
+                  Ingresando...
+                </Box>
+              ) : (
+                'Ingresar'
+              )}
             </Button>
           </Grid>
         </Grid>
