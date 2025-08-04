@@ -202,10 +202,30 @@ Sistema de autenticación (temporal):
 ### **URLs de Desarrollo**
 - **API Backend:** `https://localhost:5032/swagger/index.html`
 - **Frontend SPA:** `http://localhost:5173`
+- **Health Check:** `https://localhost:5032/health`
 
 ### **Credenciales de Prueba**
 - **Usuario:** `admin`
 - **Contraseña:** `admin`
+
+## 📚 **Gestión de Dependencias Externas**
+
+### **SCN5.ReportsLibrary (Git Subtree)**
+El proyecto incluye la librería de reportes como un Git Subtree para independizar el deployment:
+
+```bash
+# Actualizar librería de reportes
+.\scripts\update-reports.ps1
+
+# Ver documentación completa
+# docs/adr/ADR-001-subtree-scn5-reports.md
+# docs/SUBTREES_GUIDE.md
+```
+
+**Beneficios:**
+- ✅ **Deployment independiente** - No requiere acceso al repo externo
+- ✅ **Actualizaciones automatizadas** - Script PowerShell incluido
+- ✅ **Documentación completa** - ADR y guías de uso
 
 ## 📁 Estructura Detallada del Workspace
 
@@ -226,6 +246,8 @@ SisCatV5Api/
 ├── 📁 GlobalFilters/            # Filtros y nomenclaturas
 ├── 📁 Cache/                    # Servicios de caché
 ├── 📁 Utils/                    # Utilidades compartidas
+├── 📁 SCN5.ReportsLibrary/      # 🔄 Git Subtree - Librería de reportes
+│   └── NET8/SCN5.Reports/       # Proyecto de reportes integrado
 ├── 📁 sis-cat-v5-web-app/       # Frontend React + TypeScript
 │   ├── src/
 │   │   ├── components/          # Componentes reutilizables
@@ -236,6 +258,11 @@ SisCatV5Api/
 │   │   │   └── types/          # Tipos TypeScript
 │   │   └── routes/             # Páginas y rutas
 │   └── package.json
+├── 📁 docs/                     # Documentación del proyecto
+│   ├── adr/                     # Architecture Decision Records
+│   └── SUBTREES_GUIDE.md        # Guía de gestión de subtrees
+├── 📁 scripts/                  # Scripts de automatización
+│   └── update-reports.ps1       # Script de actualización de reportes
 └── SisCatV5Api.sln             # Archivo de solución
 ```
 
