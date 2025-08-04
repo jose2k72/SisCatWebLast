@@ -357,6 +357,19 @@ bun run preview     # Preview del build
 - 🔒 Protección de rutas sensibles
 - 📝 Logging de accesos y operaciones críticas
 
+## 📚 Documentación Adicional
+
+Para documentación detallada sobre aspectos específicos del proyecto:
+
+- 📖 **[Índice de Documentación](./docs/INDEX.md)** - Navegación completa de toda la documentación
+- 🌐 **[Configuración de URLs Dinámicas](./docs/DEPLOYMENT_URL_CONFIGURATION.md)** - Sistema completo para despliegue en IIS con prefijos dinámicos
+- 📋 **[ADR-001: Git Subtree SCN5.ReportsLibrary](./docs/adr/ADR-001-subtree-scn5-reports.md)** - Decisión arquitectural sobre gestión de dependencias
+- 🔄 **[Guía de Git Subtrees](./docs/SUBTREES_GUIDE.md)** - Procedimientos operacionales para manejo de dependencias externas
+- ✅ **[Correcciones Implementadas](./sis-cat-v5-web-app/CORRECCIONES_FINALES_IMPLEMENTADAS.md)** - Historial detallado de mejoras y fixes
+
+### Herramientas de Automatización
+- 🤖 **[Script de Actualización de Reportes](./scripts/update-reports.ps1)** - Automatización completa para updates de SCN5.ReportsLibrary
+
 ---
 
 **Desarrollado para sistemas de gestión catastral municipal con tecnologías modernas y escalables.**
