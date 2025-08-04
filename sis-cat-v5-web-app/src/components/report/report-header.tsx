@@ -10,8 +10,14 @@ const reportOptions: { value: ReportType; description: string }[] = [
   { value: "rptNotificacion_IBI_Multiples_Años", description: "Notificación IBI Múltiples Años" },
   { value: "rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD", description: "CBU Terreno Edificio por Propiedad" },
   { value: "rptInmueble_6_Años", description: "Inmueble 6 Años" },
-  { value: "rptPropiedades", description: "Propiedades" },
-  { value: "rptConsolidado_Barrio", description: "Consolidado Barrio" },
+  { value: "rptMora_Deudas_Por_Propiedad", description: "Mora Deudas por Propiedad" },
+  { value: "rptPropiedad", description: "Reporte de Propiedad" },
+  { value: "rptPropiedades", description: "Reporte de Propiedades" },
+  { value: "rptConsolidado_Barrio", description: "Consolidado por Barrio" },
+  { value: "rptPredioIndemnizacion", description: "Predio Indemnización" },
+  { value: "rptConsolidadoManzana", description: "Consolidado por Manzana" },
+  { value: "rptMaquinarias", description: "Reporte de Maquinarias" },
+  { value: "rptEdificaciones", description: "Reporte de Edificaciones" },
 ]
 
 export function ReportHeader() {
