@@ -1,0 +1,109 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\SCN5.ReportsLibrary\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\ReportCatalog.cs" Link="ReportCatalog\ReportCatalog.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\ReportCatalog.Designer.cs" Link="ReportCatalog\ReportCatalog.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatReportCatalog.cs" Link="ReportCatalog\SiscatReportCatalog.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatReportCatalog.Designer.cs" Link="ReportCatalog\SiscatReportCatalog.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatSubReportCatalog.cs" Link="ReportCatalog\SiscatSubReportCatalog.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatSubReportCatalog.Designer.cs" Link="ReportCatalog\SiscatSubReportCatalog.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.cs" Link="rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.Designer.cs" Link="rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptInmueble_6_.Años.cs" Link="rptInmueble_6_.Años.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptInmueble_6_.Años.Designer.cs" Link="rptInmueble_6_.Años.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptMora_Deudas_Por_Propiedad.cs" Link="rptMora_Deudas_Por_Propiedad.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptMora_Deudas_Por_Propiedad.Designer.cs" Link="rptMora_Deudas_Por_Propiedad.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\PropietariosPredios.cs" Link="PropietariosPredios.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\PropietariosPredios.Designer.cs" Link="PropietariosPredios.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoManzana.cs" Link="rptConsolidadoManzana.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoManzana.Designer.cs" Link="rptConsolidadoManzana.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoMaquinarias.cs" Link="rptConsolidadoMaquinarias.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoMaquinarias.Designer.cs" Link="rptConsolidadoMaquinarias.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidado_Barrio.cs" Link="rptConsolidado_Barrio.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidado_Barrio.Designer.cs" Link="rptConsolidado_Barrio.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptEdificaciones.cs" Link="rptEdificaciones.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptEdificaciones.Designer.cs" Link="rptEdificaciones.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMaquinarias.cs" Link="rptMaquinarias.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMaquinarias.Designer.cs" Link="rptMaquinarias.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasEdificaciones.cs" Link="rptMejorasEdificaciones.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasEdificaciones.Designer.cs" Link="rptMejorasEdificaciones.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasTerreno.cs" Link="rptMejorasTerreno.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasTerreno.Designer.cs" Link="rptMejorasTerreno.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedad.cs" Link="rptPropiedad.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedad.Designer.cs" Link="rptPropiedad.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedades.cs" Link="rptPropiedades.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedades.Designer.cs" Link="rptPropiedades.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptViasColindantes.cs" Link="rptViasColindantes.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptViasColindantes.Designer.cs" Link="rptViasColindantes.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptZonasRurales.cs" Link="rptZonasRurales.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptZonasRurales.Designer.cs" Link="rptZonasRurales.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportManager.cs" Link="ReportManager.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacion2Year.cs" Link="ReportNotifications\rptNotificacion2Year.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacion2Year.Designer.cs" Link="ReportNotifications\rptNotificacion2Year.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionIBIA10.cs" Link="ReportNotifications\rptNotificacionIBIA10.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionIBIA10.Designer.cs" Link="ReportNotifications\rptNotificacionIBIA10.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionIBIA101.Designer.cs" Link="ReportNotifications\rptNotificacionIBIA101.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionMultiplesIBIA10.cs" Link="ReportNotifications\rptNotificacionMultiplesIBIA10.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionMultiplesIBIA10.Designer.cs" Link="ReportNotifications\rptNotificacionMultiplesIBIA10.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptPredioIndemnizacion.cs" Link="rptPredioIndemnizacion.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptPredioIndemnizacion.Designer.cs" Link="rptPredioIndemnizacion.Designer.cs" />
+    <Compile Include="..\..\SCN5.ReportsLibrary\ReportProvider.cs" Link="ReportProvider.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\Properties\Resources.resx" Link="Properties\Resources.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportCatalog\ReportCatalog.resx" Link="ReportCatalog\ReportCatalog.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatReportCatalog.resx" Link="ReportCatalog\SiscatReportCatalog.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportCatalog\SiscatSubReportCatalog.resx" Link="ReportCatalog\SiscatSubReportCatalog.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.resx" Link="rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptInmueble_6_.Años.resx" Link="rptInmueble_6_.Años.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportFinanciero\rptMora_Deudas_Por_Propiedad.resx" Link="rptMora_Deudas_Por_Propiedad.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\PropietariosPredios.resx" Link="PropietariosPredios.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoManzana.resx" Link="rptConsolidadoManzana.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidadoMaquinarias.resx" Link="rptConsolidadoMaquinarias.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptConsolidado_Barrio.resx" Link="rptConsolidado_Barrio.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptEdificaciones.resx" Link="rptEdificaciones.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMaquinarias.resx" Link="rptMaquinarias.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasEdificaciones.resx" Link="rptMejorasEdificaciones.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptMejorasTerreno.resx" Link="rptMejorasTerreno.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedad.resx" Link="rptPropiedad.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptPropiedades.resx" Link="rptPropiedades.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptViasColindantes.resx" Link="rptViasColindantes.resx" />
+   
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportGeneral\rptZonasRurales.resx" Link="rptZonasRurales.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacion2Year.resx" Link="ReportNotifications\rptNotificacion2Year.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionIBIA10.resx" Link="ReportNotifications\rptNotificacionIBIA10.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptNotificacionMultiplesIBIA10.resx" Link="ReportNotifications\rptNotificacionMultiplesIBIA10.resx" />
+    <EmbeddedResource Include="..\..\SCN5.ReportsLibrary\ReportNotifications\rptPredioIndemnizacion.resx" Link="rptPredioIndemnizacion.resx" />
+  </ItemGroup>
+
+ 
+
+  <ItemGroup>
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <PackageReference Include="Telerik.Reporting" Version="17.1.23.718" />
+  </ItemGroup>
+
+</Project>
