@@ -22,7 +22,7 @@ namespace Entities.NonPersistentTypes
             Cartografia = 256,
             CasosEspeciales = 512,
             PermisosExtras = 1024,
-            Arriendo = 2048,        //DEPRECATED
+            ForzarRecalculoTotal = 2048,        //NUEVO
             IniciarTramites = 4096,        //DEPRECATED
             FinalizarTramites = 8192,        //DEPRECATED
             PrintNotificacionEnTramite = 16384,
@@ -50,6 +50,11 @@ namespace Entities.NonPersistentTypes
             public int? annoFiscal { get; set; }
             public string? dbVersion { get; set; }
             public string? webVersion { get; set; }
+            
+            // Nuevas propiedades para usuario autenticado
+            public string? userName { get; set; }
+            public SisCatPermisos userPermissions { get; set; } = SisCatPermisos.Admin; // Por defecto Admin
+            public bool isAuthenticated { get; set; } = true; // Por defecto siempre autenticado
         }
 
         //Informacion a mostrar como resultado de una busqueda de propiedad en el datagrid
