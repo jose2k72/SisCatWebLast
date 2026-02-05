@@ -28,6 +28,7 @@ builder.Services.ConfigureIISIntegration();
 builder.Services.ConfigureServiceWrapper();
 builder.Services.ConfigureNomenclators();
 builder.Services.ConfigureLogger();
+builder.Services.ConfigureGlobalUserContext(builder.Configuration);
 
 builder.Services.AddControllers();
 

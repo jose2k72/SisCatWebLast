@@ -7,8 +7,13 @@ export const reportNames = [
   'rptCBU_TRERRENO_EDIFICIO_POR_PROPIEDAD',
   'rptInmueble_6_Años',
   'rptMora_Deudas_Por_Propiedad',
+  'rptPropiedad',
   'rptPropiedades',
   'rptConsolidado_Barrio',
+  'rptPredioIndemnizacion',
+  'rptConsolidadoManzana',
+  'rptMaquinarias',
+  'rptEdificaciones',
 ] as const;
 
 // Optional: extract the type from them

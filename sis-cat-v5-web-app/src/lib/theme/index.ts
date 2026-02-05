@@ -31,22 +31,36 @@ const theme = createTheme({
           textTransform: 'none',
           fontWeight: 'bold',
           boxShadow: 'none',
+          transition: 'all 0.3s ease',
           '&:hover': {
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+            transform: 'translateY(-1px)',
           },
         },
         containedPrimary: {
-          backgroundColor: 'rgb(107, 224, 215)', // Botones turquesa
-          color: 'rgb(6, 32, 96)', // Texto azul oscuro en botones turquesa
+          background: 'linear-gradient(135deg, rgb(6, 32, 96) 0%, rgb(4, 22, 66) 100%)',
+          color: 'white',
+          fontWeight: 'bold',
+          textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
+          boxShadow: '0 4px 15px rgba(6, 32, 96, 0.3)',
           '&:hover': {
-            backgroundColor: 'rgb(86, 179, 172)', // Turquesa más oscuro en hover
+            background: 'linear-gradient(135deg, rgb(46, 60, 71) 0%, rgba(255, 255, 255, 0.2) 100%)',
+            color: 'white',
+            boxShadow: '0 6px 20px rgba(6, 32, 96, 0.4)',
+            transform: 'translateY(-2px)',
           },
         },
         containedSecondary: {
-          backgroundColor: 'rgb(6, 32, 96)', // Botones azul oscuro
-          color: 'rgb(245, 245, 245)', // Texto blanco humo en botones azul oscuro
+          background: 'linear-gradient(135deg, rgb(86, 179, 172) 0%, rgb(107, 224, 215) 100%)',
+          color: 'rgb(6, 32, 96)',
+          fontWeight: 'bold',
+          textShadow: '1px 1px 2px rgba(6, 32, 96, 0.3)',
+          boxShadow: '0 4px 15px rgba(86, 179, 172, 0.3)',
           '&:hover': {
-            backgroundColor: 'rgb(4, 22, 66)', // Azul más oscuro en hover
+            background: 'linear-gradient(135deg, rgb(137, 234, 227) 0%, rgba(255, 255, 255, 0.3) 100%)',
+            color: 'rgb(6, 32, 96)',
+            boxShadow: '0 6px 20px rgba(107, 224, 215, 0.4)',
+            transform: 'translateY(-2px)',
           },
         },
       },
@@ -71,9 +85,14 @@ const theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: 'rgb(255, 255, 255)', // Fondo blanco para tarjetas
+          backgroundColor: 'rgb(255, 255, 255)',
           borderRadius: 12,
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: '0 8px 25px rgba(0, 0, 0, 0.1)',
+          },
         },
       },
     },
@@ -97,7 +116,20 @@ const theme = createTheme({
     MuiPaper: {
       styleOverrides: {
         root: {
-          backgroundColor: 'rgb(255, 255, 255)', // Fondo blanco para componentes Paper
+          backgroundColor: 'rgb(255, 255, 255)',
+          transition: 'all 0.3s ease',
+          '&.MuiPaper-elevation1': {
+            boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+          },
+          '&.MuiPaper-elevation2': {
+            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.12)',
+          },
+          '&.MuiPaper-elevation3': {
+            boxShadow: '0 6px 12px rgba(0, 0, 0, 0.15)',
+          },
+          '&.MuiPaper-elevation4': {
+            boxShadow: '0 8px 16px rgba(0, 0, 0, 0.18)',
+          },
         },
       },
     },

@@ -17,7 +17,7 @@ export function useGrupoDeudores(params: IdsGroupStaticsSearchParams) {
   return useQuery({
     queryKey: [GRUPO_DEUDORES_QUERY_KEY, params],
     queryFn: () => IdsGroupStaticsService.getGrupoDeudores(params),
-    enabled: Boolean(params.IdProps),
+    enabled: Boolean(params.IdProps && params.IdProps.length > 0),
   });
 }
 
@@ -25,7 +25,7 @@ export function useGrupoSolventes(params: IdsGroupStaticsSearchParams) {
   return useQuery({
     queryKey: [GRUPO_SOLVENTES_QUERY_KEY, params],
     queryFn: () => IdsGroupStaticsService.getGrupoSolventes(params),
-    enabled: Boolean(params.IdProps),
+    enabled: Boolean(params.IdProps && params.IdProps.length > 0),
   });
 }
 
@@ -33,7 +33,7 @@ export function useGrupoPropsAltoValor(params: IdsGroupStaticsSearchParams) {
   return useQuery({
     queryKey: [GRUPO_PROPS_ALTO_VALOR_QUERY_KEY, params],
     queryFn: () => IdsGroupStaticsService.getGrupoPropsAltoValor(params),
-    enabled: Boolean(params.IdProps),
+    enabled: Boolean(params.IdProps && params.IdProps.length > 0),
   });
 }
 
@@ -46,27 +46,27 @@ export function usePropertyGroupGeneralDataQueries(params: IdsGroupStaticsSearch
       {
         queryKey: [GRUPO_GENERALES_QUERY_KEY, params],
         queryFn: () => IdsGroupStaticsService.getGrupoGenerales(params),
-        enabled: Boolean(params.IdProps),
+        enabled: Boolean(params.IdProps && params.IdProps.length > 0),
       },
       {
         queryKey: [GRUPO_IBI_INFO_QUERY_KEY, params],
         queryFn: () => IdsGroupStaticsService.getGrupoIBIInfo(params),
-        enabled: Boolean(params.IdProps),
+        enabled: Boolean(params.IdProps && params.IdProps.length > 0),
       },
       {
         queryKey: [GRUPO_DEUDAS_INFO_QUERY_KEY, params],
         queryFn: () => IdsGroupStaticsService.getGrupoDeudasInfo(params),
-        enabled: Boolean(params.IdProps),
+        enabled: Boolean(params.IdProps && params.IdProps.length > 0),
       },
       {
         queryKey: [GRUPO_TERRENO_INFO_QUERY_KEY, params],
         queryFn: () => IdsGroupStaticsService.getGrupoTerrenoInfo(params),
-        enabled: Boolean(params.IdProps),
+        enabled: Boolean(params.IdProps && params.IdProps.length > 0),
       },
       {
         queryKey: [GRUPO_EDIFICACIONES_INFO_QUERY_KEY, params],
         queryFn: () => IdsGroupStaticsService.getGrupoEdificacionesInfo(params),
-        enabled: Boolean(params.IdProps),
+        enabled: Boolean(params.IdProps && params.IdProps.length > 0),
       }
     ]
   });

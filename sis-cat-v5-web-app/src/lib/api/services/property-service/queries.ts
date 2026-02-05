@@ -16,19 +16,49 @@ import {
 import { isNotEmpty } from "../../../utils/is-not-empty";
 import { useQueryStates } from "nuqs";
 import { useLocalStorage } from "usehooks-ts";
+import { useFiscalYearDefaults } from '@/lib/hooks/use-fiscal-year-defaults';
+import { useAuthUtils } from '@/lib/hooks/use-auth-utils';
+import { usePropertyPermissions } from '@/lib/hooks/use-property-permissions';
 
+// Claves de query organizadas y con versionado
 export const PROPERTIES_QUERY_KEY = "PROPERTIES_QUERY_KEY";
 export const PROPERTY_PREVIEW_QUERY_KEY = "PROPERTY_PREVIEW_QUERY_KEY";
 export const MAP_QUERY_KEY = "MAP_QUERY_KEY";
+
+// Configuración de cache optimizada para diferentes tipos de queries
+const QUERY_CONFIG = {
+  // Búsquedas de propiedades - datos que cambian ocasionalmente
+  properties: {
+    staleTime: 1000 * 60 * 5, // 5 minutos
+    gcTime: 1000 * 60 * 10,   // 10 minutos (antes cacheTime)
+  },
+  // Detalles de propiedad - datos más estables
+  propertyPreview: {
+    staleTime: 1000 * 60 * 10, // 10 minutos
+    gcTime: 1000 * 60 * 30,    // 30 minutos
+  },
+  // Datos de mapa - generalmente estables
+  map: {
+    staleTime: 1000 * 60 * 15, // 15 minutos
+    gcTime: 1000 * 60 * 60,    // 1 hora
+  },
+} as const;
 
 /**
  * Hook unificado que maneja todos los tipos de búsqueda de propiedades, 
  * incluyendo la búsqueda avanzada.
  * 
+ * Mejoras implementadas:
+ * - Integra valores por defecto del año fiscal del sistema
+ * - Optimiza configuración de cache por tipo de búsqueda
+ * - Valida permisos de usuario para búsquedas específicas
+ * 
  * @returns El resultado de la consulta, incluidos los datos obtenidos y el estado de la consulta.
  */
 export function useUnifiedPropertySearch() {
   const [propertyParams] = useQueryStates(propertySearchParams);
+  const { defaultInitialYear, defaultFinalYear } = useFiscalYearDefaults();
+  const { canSearchProperties, canAdvancedSearch } = usePropertyPermissions();
   const searchType = propertyParams.SearchType;
   
   // Preparar los parámetros según el tipo de consulta
@@ -46,7 +76,7 @@ export function useUnifiedPropertySearch() {
         const criteria1: SearchCriteria = {
           Field: propertyParams.Field1 as FilterField,
           Operator: propertyParams.Operator1 as FilterOperator,
-          Value: propertyParams.Value1,
+          Value1: propertyParams.Value1,
         };
         
         // Si el operador es Between, agregar Value2
@@ -54,10 +84,10 @@ export function useUnifiedPropertySearch() {
           criteria1.Value2 = propertyParams.Value1b;
         }
         
-        // Configuración básica de búsqueda avanzada
+        // Configuración básica de búsqueda avanzada con valores por defecto inteligentes
         const advancedParams: AdvancedSearchParams = {
           Criteria1: criteria1,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
         };
         
         // Agregar el segundo criterio si está presente
@@ -65,7 +95,7 @@ export function useUnifiedPropertySearch() {
           const criteria2: SearchCriteria = {
             Field: propertyParams.Field2 as FilterField,
             Operator: propertyParams.Operator2 as FilterOperator,
-            Value: propertyParams.Value2,
+            Value1: propertyParams.Value2,
           };
           
           if (propertyParams.Operator2 === FilterOperator.Between && propertyParams.Value2b) {
@@ -85,9 +115,8 @@ export function useUnifiedPropertySearch() {
           advancedParams.NeighborhoodId = propertyParams.NeighborhoodId;
         }
         
-        if (propertyParams.FinalFiscalYear) {
-          advancedParams.FinalFiscalYear = propertyParams.FinalFiscalYear;
-        }
+        // Usar año final del parámetro o valor por defecto del sistema
+        advancedParams.FinalFiscalYear = propertyParams.FinalFiscalYear || defaultFinalYear;
         
         return advancedParams;
       }
@@ -98,8 +127,8 @@ export function useUnifiedPropertySearch() {
           Siscat4: propertyParams.Siscat4,
           Ineter: propertyParams.Ineter,
           Address: propertyParams.Address,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
-          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear || defaultFinalYear,
           NeighborhoodId: propertyParams.NeighborhoodId,
           StateId: propertyParams.StateId
         } as SearchPropertiesParams;
@@ -107,8 +136,8 @@ export function useUnifiedPropertySearch() {
       case 'neighborhood':
         return {
           NeighborhoodId: propertyParams.NeighborhoodId,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
-          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear || defaultFinalYear,
           StateId: propertyParams.StateId
         } as NeighborhoodPropertiesParams;
         
@@ -116,8 +145,8 @@ export function useUnifiedPropertySearch() {
         return {
           Name: propertyParams.Name,
           Identification: propertyParams.Identification,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
-          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear || defaultFinalYear,
           StateId: propertyParams.StateId
         } as SearchByContribuyenteParams;
         
@@ -125,8 +154,8 @@ export function useUnifiedPropertySearch() {
         return {
           Name: propertyParams.Name,
           Identification: propertyParams.Identification,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
-          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear || defaultFinalYear,
           StateId: propertyParams.StateId
         } as SearchByPropietarioParams;
         
@@ -134,8 +163,8 @@ export function useUnifiedPropertySearch() {
         return {
           Name: propertyParams.Name,
           Identification: propertyParams.Identification,
-          InitialFiscalYear: propertyParams.InitialFiscalYear,
-          FinalFiscalYear: propertyParams.FinalFiscalYear,
+          InitialFiscalYear: propertyParams.InitialFiscalYear || defaultInitialYear,
+          FinalFiscalYear: propertyParams.FinalFiscalYear || defaultFinalYear,
           StateId: propertyParams.StateId
         } as SearchByContribuyenteOrPropietarioParams;
         
@@ -171,13 +200,30 @@ export function useUnifiedPropertySearch() {
     }
   };
 
-  // Determinar si debemos ejecutar la consulta con validaciones específicas
+  // Determinar si debemos ejecutar la consulta (con verificaciones de permisos y validaciones)
   const shouldFetch = (() => {
     // Verificar si tenemos tipo de búsqueda y parámetros
     if (!searchType || !queryParams) return false;
     
-    // Verificar año fiscal inicial (requerido para todas las búsquedas)
-    if (!propertyParams.InitialFiscalYear) return false;
+    // Verificar permisos según el tipo de búsqueda PRIMERO
+    switch (searchType) {
+      case 'advanced':
+        if (!canAdvancedSearch()) return false;
+        break;
+      case 'exact':
+      case 'neighborhood':
+      case 'contribuyente':
+      case 'propietario':
+      case 'propietario-contribuyente':
+        if (!canSearchProperties()) return false;
+        break;
+      default:
+        return false;
+    }
+    
+    // Verificar año fiscal inicial (ahora se aplica el valor por defecto)
+    const hasValidFiscalYear = Boolean(propertyParams.InitialFiscalYear || defaultInitialYear);
+    if (!hasValidFiscalYear) return false;
     
     // Validaciones específicas por tipo de búsqueda
     switch (searchType) {
@@ -213,6 +259,7 @@ export function useUnifiedPropertySearch() {
     queryKey: [PROPERTIES_QUERY_KEY, queryParams, searchType],
     queryFn,
     enabled: shouldFetch,
+    ...QUERY_CONFIG.properties, // Aplicar configuración optimizada de cache
   });
 }
 
@@ -227,10 +274,23 @@ export function useUnifiedPropertySearch() {
  * @param {number} id - The ID of the property to fetch the preview for.
  * @returns The result of the query, including the property preview data.
  */
+/**
+ * Hook para obtener el preview/detalle de una propiedad por su ID.
+ * 
+ * Optimizado con cache de larga duración ya que los detalles de propiedades
+ * cambian con menos frecuencia que las listas de búsqueda.
+ *
+ * @param {number} id - ID de la propiedad a obtener
+ * @returns El resultado de la query con los datos del preview de la propiedad
+ */
 export function usePropertyPreview(id: number) {
+  const { canViewPropertyDetails } = usePropertyPermissions();
+  
   return useQuery({
     queryKey: [PROPERTY_PREVIEW_QUERY_KEY, id],
     queryFn: () => PropertyService.getPropertyById(id),
+    enabled: id > 0 && canViewPropertyDetails(), // Verificar permisos además del ID
+    ...QUERY_CONFIG.propertyPreview, // Cache optimizado para detalles
   });
 }
 
@@ -247,6 +307,7 @@ export function useMapProperties() {
     'locationIdentifiers',
     [],
   )
+  const { canViewMapData } = usePropertyPermissions();
   const batchSize = 100;
 
   const queries = useQueries({
@@ -257,7 +318,8 @@ export function useMapProperties() {
       return {
         queryKey: [MAP_QUERY_KEY, batchIds],
         queryFn: () => PropertyService.getMapProperties(`(${batchIds})`),
-        enabled: isNotEmpty(batchIds),
+        enabled: isNotEmpty(batchIds) && canViewMapData(), // Verificar permisos de mapa
+        ...QUERY_CONFIG.map, // Cache optimizado para datos de mapa
       };
     }),
   });

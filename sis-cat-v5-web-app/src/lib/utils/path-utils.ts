@@ -22,6 +22,19 @@ export function getAppUrl(): string {
 }
 
 /**
+ * Returns the backend API URL based on the environment.
+ * In production, it uses the same base as the frontend app.
+ * In development, it uses the local development server URL.
+ *
+ * @returns {string} The backend API base URL.
+ */
+export function getBackendUrl(): string {
+  const backendBaseURL = import.meta.env.PROD ? getAppUrl() : 'https://localhost:5032';
+  console.log('Backend Base URL:', backendBaseURL);
+  return backendBaseURL;
+}
+
+/**
  * Constructs a full URL for an image asset based on the current application's base URL.
  * Assumes that image assets are located in an "assets" subdirectory at the app root.
  *

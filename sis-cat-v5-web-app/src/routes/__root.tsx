@@ -10,8 +10,12 @@ function RootComponent() {
     return (
       <>
             <Outlet />
-            <ReactQueryDevtools />
-            <TanStackRouterDevtools />
+            {import.meta.env.DEV && (
+              <>
+                <ReactQueryDevtools />
+                <TanStackRouterDevtools />
+              </>
+            )}
       </>
     );
   }

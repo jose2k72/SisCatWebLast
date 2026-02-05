@@ -5,8 +5,10 @@ import {
   FormControl, 
   InputLabel, 
   SelectProps,
-  FormHelperText
+  FormHelperText,
+  SelectChangeEvent
 } from '@mui/material';
+import { useAuthUtils } from '@/lib/hooks/use-auth-utils';
 
 interface YearInputProps extends Omit<SelectProps, 'onChange'> {
   startYear?: number;
@@ -15,31 +17,39 @@ interface YearInputProps extends Omit<SelectProps, 'onChange'> {
   helperText?: string;
   required?: boolean;
   onChange?: (year: number | null) => void;
+  useSystemFiscalYear?: boolean; // Nueva prop para usar año fiscal del sistema como base
 }
 
 export default function YearInput({
   startYear = 2000,
-  endYear = new Date().getFullYear(),
+  endYear,
   label = "Año",
   helperText,
   required = false,
   value,
   onChange,
+  useSystemFiscalYear = false,
   ...selectProps
 }: YearInputProps) {
+  const { getAnnoFiscal } = useAuthUtils();
+  
+  // Usar año fiscal del sistema si se especifica, sino usar año actual
+  const defaultEndYear = useMemo(() => {
+    if (endYear !== undefined) return endYear;
+    return useSystemFiscalYear ? getAnnoFiscal() : new Date().getFullYear();
+  }, [endYear, useSystemFiscalYear, getAnnoFiscal]);
   
   // Generar el rango de años una sola vez
   const yearOptions = useMemo(() => {
     const years = [];
-    for (let year = endYear; year >= startYear; year--) {
+    for (let year = defaultEndYear; year >= startYear; year--) {
       years.push(year);
     }
     return years;
-  }, [startYear, endYear]);
+  }, [startYear, defaultEndYear]);
   
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleChange = (e: any) => {
-    const selectedValue = e.value;
+  const handleChange = (e: SelectChangeEvent<unknown>) => {
+    const selectedValue = e.target.value;
     if (onChange) {
       if (selectedValue === '') {
         onChange(null);

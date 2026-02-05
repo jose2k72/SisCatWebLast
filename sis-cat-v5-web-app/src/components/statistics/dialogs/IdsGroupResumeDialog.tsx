@@ -67,7 +67,7 @@ export default function IdsGroupResumeDialog({
   );
 
   // Count properties if available
-  const propertyCount = params.IdProps?.split(',').length || 0;
+  const propertyCount = params.IdProps?.length || 0;
   const subtitle = `${propertyCount} propiedades seleccionadas - Año Fiscal ${params.AnnoFiscal}`;
 
   return (
